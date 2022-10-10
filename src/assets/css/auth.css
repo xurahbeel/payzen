@@ -1,0 +1,162 @@
+.payzen-login-main{
+    height: 100vh;
+    width: 100%;
+    display: inline-block;
+    background-position: 100% 100%;
+    padding-bottom: 10px;
+    font-size: 14px;
+    background: url(../images/payzen_Background.png) center no-repeat;
+    background-size: cover;
+    /*padding-left: 20px;
+    padding-right: 20px;*/
+}
+.rgba-bg{
+  background: #36393f;
+  padding:20px 20px 20px;
+  border-radius: 10px;
+}
+.login-area-payzen{
+    margin: 50px 0 0;
+    text-align: center;
+}
+.center-frmlogin-payzen {
+    max-width: 744px;
+    margin: 0 auto;
+    display: inline-block;
+    width: 100%;
+    margin-top: 100px;
+}
+.center-frmlogin-payzenreg{max-width: 480px;margin-top: 50px;}
+.logo-login-payzen{
+  width: 85%;
+  margin: 0 auto;
+  text-align: left;
+}
+.logo-login-payzen a{
+  display: inline-block;
+}
+.logo-login-payzen a img{
+  max-width: 100%;
+  display: inline-block;
+}
+.title-login-payzen {
+    font-size: 25px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 25px;
+}
+.title-login-payzen2{margin-top: 0;}
+.signin-text{
+  font-size: 16px;
+    color: #8e9297;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.subtitle-payzen {
+    padding-bottom: 0px;
+    margin: 0px;
+    margin-bottom: 35px;
+    color: #a6a6a6;
+}
+.subtitle-payzen a.register_btn2 {
+    color: #0041af;
+    display: inline-block;
+}
+.no-padding {
+    padding: 0 !important;
+}
+.payzen-label{
+  font-size: 12px;
+    color: #8e9297;
+    font-weight: 400;
+    margin-bottom: 5px;
+    text-align: left;
+    width: 100%;
+    display: inline-block;
+}
+.payzen-label a{
+  color:  #738bd6;
+}
+.payzen-formgroup {
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding: 0 25px;
+    text-align: left;
+}
+.new-form-cntrl-payzen{
+    background-image: none !important;
+    background: #36393f;
+    border: 2px solid #232323 !important;
+    padding: 5px 10px;
+    font-size: 14px;
+    color: #8e9297 !important;
+    border-radius: 2px;
+    height: 40px;
+    width: 100%;
+}
+.new-form-cntrl-payzen:focus,
+.new-form-cntrl-payzen:active{
+   background: #36393f;
+    border: 2px solid #738bd6 !important;
+    box-shadow: none;
+}
+.new-form-cntrl-payzen2{
+  width: 60%;
+  display: inline-block;
+}
+.forgot-password-payzen{
+  display: inline-block;
+  color: #738bd6;
+  font-size: 12px;
+}
+.forgot-password-payzen:hover,.forgot-password-payzen:focus{
+  color: #738bd6;
+}
+.btn-login-payzen {
+    background: #738bd6;
+    padding: 5px 35px;
+    border-color: #738bd6;
+    outline: none !important;
+    width: 100%;
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+.btn-login-payzen:hover,.btn-login-payzen:focus,.btn-login-payzen:active{
+  background: #738bd6;
+  outline: none !important;
+  border: 1px solid #738bd6;
+}
+.qr-image-div{
+  text-align: center;
+}
+.qr-image-div img{
+  width: 150px;
+  display: inline-block;
+  margin-top: 80px;
+}
+.payzen-label2{
+  font-size: 14px;
+    color: #8e9297;
+    font-weight: 400;
+    margin-bottom: 5px;
+    width: 100%;
+    display: inline-block;
+}
+
+@media (max-width: 767px) {
+  .qr-image-div img{
+    margin-top: 0;
+  }
+  .center-frmlogin-payzen{
+    margin-top: 15px;
+  }
+}
+@media (max-width: 992px) {
+
+}
+@media (max-width: 768px) {
+  
+}

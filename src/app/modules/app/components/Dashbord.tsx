@@ -1,0 +1,133 @@
+import React, { useState, useEffect } from 'react'
+import { DashboardFilter } from '../models/DashboardFilter'
+import moment from 'moment';
+import { dt } from '../../../helpers/AppHelpers';
+import { getDashboardStats } from '../../../services/PsidService';
+
+export default function Dashbord() {
+    const _newDate = moment(new Date()).format(dt.dbDateFormat);
+    const [filter, setFilter] = useState<any>({
+        startDate: _newDate,
+        endDate: _newDate
+    })
+    const [totalTransactions, setTotalTransactions] = useState<Number>(0);
+    const [totalRevenue, setTotalRevenue] = useState<Number>(0);
+    const [stats, setStats] = useState([]);
+
+    
+    useEffect(() => {
+        getStats();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [])
+
+    const _initFilters = () => {
+        setFilter({
+            startDate: _newDate,
+            endDate: _newDate
+        })
+        getStats()
+    }
+
+    const onChangeStartDate = (e: any) => {
+        setFilter( (filter: any) => ({
+            ...filter,
+            startDate: e.target.value,
+        }))
+    }
+
+    const onChangeEndDate = (e: any) => {
+        setFilter( (filter: any) => ({
+            ...filter,
+            endDate: e.target.value,
+        }))
+    }
+
+    const getStats = async () => {
+        const payload: DashboardFilter = { startDate: filter.startDate, endDate: filter.endDate };
+        const response = await getDashboardStats(payload)
+        if (response.status === 200) {
+            setStats(response.data.content?.length ? response.data.content[0] : [])
+            prepareStats()
+        }
+    }
+
+    const prepareStats = () => {
+        let totalTransactions = 0
+        let totalRevenue = 0
+        if (stats.length > 0) {
+            stats.forEach((s: any) => {
+                totalTransactions += Number(s.transactionCount);
+                totalRevenue += parseFloat(s.transactionAmount);
+
+            })
+            // totalRevenue = totalRevenue;
+        }
+        setTotalTransactions(totalTransactions);
+        setTotalRevenue(totalRevenue);
+    }
+
+    // const numberWithCommas = (x:number) => {
+    //     return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+    // }
+
+
+
+    return (
+        <div className="dashboard-middle-content">
+            <div className="row">
+                <div className="col-md-4">
+                    <div className="dashboard-top-filter">
+                        <label className="from-date">From Date</label>
+                        <input className="dashboard-top-filter-input" type="date" value={filter?.startDate} onChange={onChangeStartDate} />
+                    </div>
+                </div>
+                <div className="col-md-4">
+                    <div className="dashboard-top-filter">
+                        <label className="from-date">To Date</label>
+                        <input className="dashboard-top-filter-input" type="date" value={filter?.endDate} onChange={onChangeEndDate}/>
+                    </div>
+                </div>
+                <div className="col-md-4">
+                    <div className="dashboard-top-filter dashboard-top-filter2">
+                        <button className="dashboard-filter-buttonblue" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={getStats}>Filter</button>
+                        <button className="dashboard-filter-buttongrey" data-aos="flip-right" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={_initFilters}>Reset</button>
+                    </div>
+                </div>
+            </div>
+            <div className="row">
+                <div className="col-md-4">
+                    <div className="dashboard-dashboardboxes-main">
+                        <div className="services-heading">Number Of Transaction</div>
+                        <div className="dashboard-dashboardboxes">
+                            <div data-aos="fade-left" data-aos-duration="2000" className="amount-trans">{totalTransactions.toString()}</div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div className="col-md-4">
+                    <div className="dashboard-dashboardboxes-main">
+                        <div className="services-heading">Revenue Collected</div>
+                        <div className="dashboard-dashboardboxes dashboard-dashboardboxes-gradient">
+                            <div data-aos="fade-left" data-aos-duration="2000" className="amount-trans"> PKR {totalRevenue.toString()}</div>
+                        </div>
+                    </div>
+                </div>
+                { stats.map(( s: any ) => (
+                    <div className="col-md-4" v-for="s in stats" key={s.serviceId}>
+                        <div className="dashboard-dashboardboxes-main">
+                            <div className="services-heading">{s.serviceName}</div>
+                            <div className="dashboard-dashboardboxes dashboard-dashboardboxes-transparent">
+                                <div className="no-of-transdashboard">Number Of Transactions</div>
+                                <h3 className="nmbrs-amountdashboard mb-2">{s.transactionCount}</h3>
+                                <div className="no-of-transdashboard">Amount Collected</div>
+                                <h3 className="nmbrs-amountdashboard">PKR {s.transactionAmount}</h3>
+                                <div data-aos="flip-right" data-aos-duration="2000" className="services-icons"><img src="../../images/electricity.png" alt="logo" className="img-responsive" /></div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+                
+            </div>
+        </div>
+    )
+}

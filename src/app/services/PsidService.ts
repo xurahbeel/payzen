@@ -1,0 +1,37 @@
+import axios from "axios";
+import { Company, CompanyService } from "../modules/app/models";
+import { DashboardFilter } from "../modules/app/models/DashboardFilter";
+import { ICompany, ICompanyService, IPsidFilter } from "../modules/app/models/interfaces";
+// import PsidList from '../utils/PsidList.json'
+
+const API_URL = process.env.REACT_APP_API_URL
+
+export const DASHBOARD_STATS_URL = `${API_URL}/reporting/getDashboardStats`
+export const PAYMENT_TRASACTION_REPORT_URL = `${API_URL}/reporting/paymentTransactions`
+export const COMPANY_URL = `${API_URL}/companies`
+export const COMPANY_SERVICE_URL = `${API_URL}/getCompanyServices`
+
+export function getDashboardStats(payload: DashboardFilter | undefined) {
+    return axios.post(DASHBOARD_STATS_URL, payload)
+}
+
+export const getPaymentTransactions = (payload: IPsidFilter | undefined): Promise<any> => {
+    // console.log(payload);
+    return axios.post(PAYMENT_TRASACTION_REPORT_URL, payload)
+    // return Promise.resolve(PsidList)
+}
+
+export function getCompanies(): Promise<ICompany[]> {
+    return axios.get<ICompany[]>(COMPANY_URL)
+    .then((res: any) => res.data.content.map((d: any) => new Company(d)))
+    .catch(err => console.log(err)
+)
+}
+
+
+export function getCompanyServices(companyId: number): Promise<ICompanyService[]> {
+    return axios.post<ICompanyService[]>(COMPANY_SERVICE_URL, {companyId})
+            .then((res: any) => res.data.content.map((d: any) => new CompanyService(d)))
+            .catch(err => console.log(err)
+        )
+}

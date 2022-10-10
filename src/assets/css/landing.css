@@ -1,0 +1,653 @@
+html {scroll-behavior: smooth;}
+.navbar-wrapper{max-width: 1140px;margin: 0 auto;padding: 12px;}
+.navbar-payzen{z-index: 9;margin-top: 15px;}
+.navbar-nav-payzen .nav-link{
+  color: #fff;
+  font-size: 14px;
+  margin-right: 20px;
+}
+.navbar-padding-left{
+  padding-left: 120px;
+}
+.signin-btn{
+  color: #111;
+  font-weight: 600;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 20px;
+  padding:5px 30px;
+}
+.signin-btn:hover{
+  text-decoration: none;
+  color: #111;
+}
+.carousel-top{
+  margin-top: -100px;
+}
+.carousel-inner img {
+    width: 100%;
+    display: inline-block;
+  }
+  .carousel-control-prev {
+    display: none;
+}
+.carousel-control-next {
+  display: none;
+}
+  .banner-main{
+    position: absolute;
+    top: 23%;
+    left: 20px;
+    right: 0;
+  }
+  .banner-heading{
+    color: #fff;
+    font-weight: 600;
+    font-size: 60px;
+  }
+  .banner-paragraph{
+    color: #fff;
+    font-size: 16px;
+    margin: 25px 0 30px;
+  }
+  .get-started-btn{
+    display: inline-block;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    background: #111;
+    border-radius: 20px;
+    padding:8px 50px;
+    border: 1px solid transparent;
+  }
+  .get-started-btn:hover{
+    background: #fff;
+    color: #111;
+    border: 1px solid #111;
+    text-decoration: none;
+  }
+  /*========landing-main-content======*/
+  .landing-main-content{padding: 50px 0 0;}
+  .main-headings{
+    display: block;
+    color: #2c2d50;
+    font-size:40px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .main-paragraph{
+    color: #677393;
+    font-size: 20px;
+    margin: 10px 0 30px;
+    text-align: center;
+  }
+  .mt-pay{margin-top: 50px;}
+  .content_ways {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.content_ways img {
+    display: inline-block;
+}
+
+.content_ways .name {
+    font-weight: 700;
+    font-size: 22px;
+    color: #2c2d50;
+    margin: 20px 0;
+}
+.content_ways p{
+  color: #677393;
+    font-size: 20px;
+    text-align: center;
+}
+.about-payzen{
+  width: 100%;
+  display: inline-block;
+  padding: 130px 0;
+  margin: 50px 0;
+}
+.about-img{
+  background: linear-gradient(45deg, #1aa59b 0%, #36e4ec 100%);
+  text-align: center;
+  padding: 30px 0 40px;
+  border-radius: 15px;
+}
+.mrgn-btm-about{
+  margin-bottom: 70px;
+}
+.about-text{
+    color: #111;
+    font-size: 20px;
+    line-height: 34px;
+}
+.vision-img{
+  background: linear-gradient(45deg, #ed6b2a 0%, #fcc454 100%);
+}
+.who-uses-payzen{
+  width: 100%;
+  display: inline-block;
+  padding: 100px 0;
+      position: relative;
+    bottom: -68px;
+    z-index: 9;
+}
+.main-headings-white{color: #fff;}
+.main-paragraph-white{color: #fff;}
+.users-payzen{
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px 20px;
+}
+.user-logo{margin-bottom: 15px;}
+.user-logo img{display: inline-block;width: 50px;}
+.user-paragraph{
+  color: #111;
+    font-size: 14px;
+    font-weight: 600;
+}
+.users-text{text-align: right;color: #677393;font-size: 16px;}
+.how-does-payzen-works{
+  width: 100%;
+  display: inline-block;
+  padding: 172px 0;
+}
+.vedio-main{text-align: center;margin-top: 50px;}
+.vedio-main img{display: inline-block;}
+
+
+/*=====footer=======*/
+.footer_upper {
+    padding: 130px 0 30px;
+    color: #fff;
+}
+
+.footer_upper .form-control {
+    background: #fff;
+    color: #111;
+    border-color: #738bd6;
+    border-radius: 10px;
+    font-size: 14px;
+}
+.text-area{height: 100px !important;}
+.btn-login-payzen {
+    background: #738bd6;
+    padding: 5px 35px;
+    border-color: #738bd6;
+    outline: none !important;
+    width: 100%;
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+.footer_upper .heading {
+    font-weight: 700;
+    color: #738bd6;
+    font-size: 18px;
+    margin-bottom:7.5px;
+}
+.padding-left-form{
+  padding-left: 70px !important;
+}
+.social li {
+    margin: 0 0 15px;
+}
+
+.social li.social_icons {
+    margin: 0 0 10px;
+}
+
+.social li.social_icons:nth-child(4) {
+    margin: 0 0 30px;
+}
+
+.social li a {
+    color: #fff;
+    font-weight: 700;
+}
+
+.social li.social_icons a {
+    font-weight: 300;
+    font-size: 12px;
+}
+
+.social li img,
+.footer_upper .heading img {
+    max-width: 20px;
+    margin: 0 10px 0 0;
+}
+
+.contact-area p {
+    margin-left: 40px;
+}
+.footer-logo-main{
+  border-top: 1px solid #738bd6;
+  padding: 20px 0 0;
+  margin-top: 40px;
+}
+.footer {
+    padding: 15px 0;
+    background: #111;
+    color: #fff;
+}
+
+.carousel-caption {
+    position: absolute;
+    right: 15%;
+    top: 20%;
+    left: 15%;
+    z-index: 10;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    color: #fff;
+    text-align: left;
+}
+@media (max-width:992px){
+  .navbar-padding-left {
+    padding-left: 0;
+  }
+  .signin-btn{
+    padding: 5px 15px;
+  }
+  .banner-heading{font-size: 38px;}
+}
+@media (max-width:768px){
+  .navbar-payzen{margin-top: 0;}
+  .navbar-nav-payzen{float: none;}
+  .carousel-top {
+    margin-top: 0px !important;
+  }
+  .navbar-wrapper{background: #c28cef;padding: 0;}
+  .navbar-toggler-icon i{
+    color: #fff;
+    font-size: 30px;
+    margin-top: 3px;
+  }
+  .navbar-nav-payzen .nav-link{
+    margin-right: 0;
+    color: #fff;
+    margin-bottom: 8px;
+    padding: 5px 15px;
+  }
+  .navbar-nav-payzen .nav-link:hover{
+    background: #fff;
+    color: purple;
+  }
+  .navbar-nav-left{float: none;}
+  .navbar-padding-left {
+    background: #c28cef;
+  }
+  .signin-btn {
+    background: #1976d2;
+    color: #fff !important;
+    text-align: center;
+  }
+  .carousel-caption{top: 0;}
+  .main-headings{font-size: 30px;}
+  .about-payzen{margin: 0;}
+  .about-img{margin-bottom: 20px;}
+  .mrgn-btm-about {margin-bottom: 0px;}
+  .who-uses-payzen{padding: 100px 0;}
+  .users-payzen{margin-bottom: 20px;}
+  .vedio-main img {
+    width: 100%;
+    display: inline-block;
+  }
+  /* Icon 1 */
+
+.animated-icon1, .animated-icon2, .animated-icon3 {
+width: 30px;
+height: 20px;
+position: relative;
+margin: 0px;
+-webkit-transform: rotate(0deg);
+-moz-transform: rotate(0deg);
+-o-transform: rotate(0deg);
+transform: rotate(0deg);
+-webkit-transition: .5s ease-in-out;
+-moz-transition: .5s ease-in-out;
+-o-transition: .5s ease-in-out;
+transition: .5s ease-in-out;
+cursor: pointer;
+}
+
+.animated-icon1 span, .animated-icon2 span, .animated-icon3 span {
+display: block;
+position: absolute;
+height: 3px;
+width: 100%;
+border-radius: 9px;
+opacity: 1;
+left: 0;
+-webkit-transform: rotate(0deg);
+-moz-transform: rotate(0deg);
+-o-transform: rotate(0deg);
+transform: rotate(0deg);
+-webkit-transition: .25s ease-in-out;
+-moz-transition: .25s ease-in-out;
+-o-transition: .25s ease-in-out;
+transition: .25s ease-in-out;
+}
+
+.animated-icon1 span {
+background: #fff;
+}
+
+.animated-icon2 span {
+background: #e3f2fd;
+}
+
+.animated-icon3 span {
+background: #f3e5f5;
+}
+
+.animated-icon1 span:nth-child(1) {
+top: 0px;
+}
+
+.animated-icon1 span:nth-child(2) {
+top: 10px;
+}
+
+.animated-icon1 span:nth-child(3) {
+top: 20px;
+}
+
+.animated-icon1.open span:nth-child(1) {
+top: 11px;
+-webkit-transform: rotate(135deg);
+-moz-transform: rotate(135deg);
+-o-transform: rotate(135deg);
+transform: rotate(135deg);
+}
+
+.animated-icon1.open span:nth-child(2) {
+opacity: 0;
+left: -60px;
+}
+
+.animated-icon1.open span:nth-child(3) {
+top: 11px;
+-webkit-transform: rotate(-135deg);
+-moz-transform: rotate(-135deg);
+-o-transform: rotate(-135deg);
+transform: rotate(-135deg);
+}
+
+}
+@media (max-width:600px){
+  .banner-heading {
+    font-size: 30px;
+  }
+  .banner-paragraph {
+    color: #fff;
+    font-size: 16px;
+    margin: 0px 0 5px !important;
+  }
+  .get-started-btn {
+    font-size: 13px;
+    padding: 4px 23px;
+  }
+  .content_ways p {
+    font-size: 17px;
+  }
+  .main-paragraph {
+    font-size: 17px;
+  }
+  .about-text{font-size: 17px;}
+}
+
+.navbar-payzen{z-index: 9;margin-top: 15px;}
+.navbar-nav-payzen .nav-link{
+  color: #fff;
+  font-size: 14px;
+  margin-right: 20px;
+}
+.navbar-padding-left{
+  padding-left: 120px;
+}
+.signin-btn{
+  color: #111;
+  font-weight: 600;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 20px;
+  padding:5px 30px;
+}
+.signin-btn:hover{
+  text-decoration: none;
+  color: #111;
+}
+.carousel-inner img {
+    width: 100%;
+    display: inline-block;
+  }
+  .banner-main{
+    position: absolute;
+    top: 23%;
+    left: 20px;
+    right: 0;
+  }
+  .banner-heading{
+    color: #fff;
+    font-weight: 600;
+    font-size: 60px;
+  }
+  .banner-paragraph{
+    color: #fff;
+    font-size: 16px;
+    margin: 25px 0 30px;
+  }
+  .get-started-btn{
+    display: inline-block;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    background: #111;
+    border-radius: 20px;
+    padding:8px 50px;
+    border: 1px solid transparent;
+  }
+  .get-started-btn:hover{
+    background: #fff;
+    color: #111;
+    border: 1px solid #111;
+    text-decoration: none;
+  }
+  /*========landing-main-content======*/
+  .landing-main-content{padding: 50px 0 0;}
+  .main-headings{
+    display: block;
+    color: #2c2d50;
+    font-size:40px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .main-paragraph{
+    color: #677393;
+    font-size: 20px;
+    margin: 10px 0 30px;
+    text-align: center;
+  }
+  .mt-pay{margin-top: 50px;}
+  .content_ways {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.content_ways img {
+    display: inline-block;
+}
+
+.content_ways .name {
+    font-weight: 700;
+    font-size: 22px;
+    color: #2c2d50;
+    margin: 20px 0;
+}
+.content_ways p{
+  color: #677393;
+    font-size: 20px;
+    text-align: center;
+}
+.about-payzen{
+  width: 100%;
+  display: inline-block;
+  background: url(../images/greycurve.png)center no-repeat;
+  background-size: cover;
+  padding: 130px 0;
+  margin: 100px 0;
+}
+.about-img{
+  background: linear-gradient(45deg, #1aa59b 0%, #36e4ec 100%);
+  text-align: center;
+  padding: 30px 0 40px;
+  border-radius: 15px;
+}
+.mrgn-btm-about{
+  margin-bottom: 70px;
+}
+.about-text{
+    color: #111;
+    font-size: 20px;
+    line-height: 34px;
+}
+.vision-img{
+  background: linear-gradient(45deg, #ed6b2a 0%, #fcc454 100%);
+}
+.who-uses-payzen{
+  width: 100%;
+  display: inline-block;
+  background: url(../images/purplecurve.png)center no-repeat;
+  background-size: cover;
+  padding: 232px 0;
+      position: relative;
+    bottom: -68px;
+}
+.main-headings-white{color: #fff;}
+.main-paragraph-white{color: #fff;}
+.users-payzen{
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px 20px;
+}
+.user-logo{margin-bottom: 15px;}
+.user-logo img{display: inline-block;width: 50px;}
+.user-paragraph{
+  color: #111;
+    font-size: 14px;
+    font-weight: 600;
+}
+.users-text{text-align: right;color: #677393;font-size: 16px;}
+.how-does-payzen-works{
+  width: 100%;
+  display: inline-block;
+  background: url(../images/VideoBG.png)center no-repeat;
+  background-size: cover;
+  padding: 172px 0;
+}
+.vedio-main{text-align: center;margin-top: 50px;}
+.vedio-main img{display: inline-block;}
+
+
+/*=====footer=======*/
+.footer_upper {
+    background: url(../images/footerbg.jpg) center no-repeat;
+    background-size: cover;
+    padding: 30px 0;
+    color: #fff;
+}
+
+.footer_upper .form-control {
+    background: #fff;
+    color: #111;
+    border-color: #738bd6;
+    border-radius: 10px;
+    font-size: 14px;
+}
+.text-area{height: 100px !important;}
+.btn-login-payzen {
+    background: #738bd6;
+    padding: 5px 35px;
+    border-color: #738bd6;
+    outline: none !important;
+    width: 100%;
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+.footer_upper .heading {
+    font-weight: 700;
+    color: #738bd6;
+    font-size: 18px;
+}
+.padding-left-form{
+  padding-left: 70px !important;
+}
+.social li {
+    margin: 0 0 27px;
+}
+
+.social li.social_icons {
+    margin: 0 0 10px;
+}
+
+.social li.social_icons:nth-child(4) {
+    margin: 0 0 30px;
+}
+
+.social li a {
+    color: #fff;
+    font-weight: 700;
+}
+
+.social li.social_icons a {
+    font-weight: 300;
+    font-size: 12px;
+}
+
+.social li img,
+.footer_upper .heading img {
+    max-width: 20px;
+    margin: 0 10px 0 0;
+}
+
+.contact-area p {
+    margin-left: 40px;
+}
+.footer-logo-main{
+  border-top: 1px solid #738bd6;
+  padding: 20px 0 0;
+  margin-top: 40px;
+}
+.footer {
+    padding: 15px 0;
+    background: #111;
+    color: #fff;
+}
+
+.parallax-container {
+  position: relative;
+}
+.parallax-title {
+  position: absolute;
+  top: 15%;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  /* background: rgba(0, 0, 0, 0.6); */
+  color: white;
+  text-align: center;
+  z-index: 2;
+}
+.big-row {
+  height: 80vh;
+}
+.Masthead{z-index: 1 !important;}
