@@ -54,6 +54,12 @@ export default function AppLayout() {
                         <div id="report" className="collapse left-bar-main-collapse">
                             <Link className="left-bar-submenu" to="/app/payment-transaction">Payment Transactions</Link>
                         </div>
+                        <div data-toggle="collapse" data-target="#usermanagement" className="list-group-item-action-main cp"> User Management <i data-aos="fade-right" data-aos-duration="2000" className="fa fa-angle-down" aria-hidden="true"></i></div>
+                        <div id="usermanagement" className="collapse left-bar-main-collapse">
+                            <Link className="left-bar-submenu" to="/app/permissions">Permissions</Link>
+                            <Link className="left-bar-submenu" to="/app/interfaces">Interfaces</Link>
+                            <Link className="left-bar-submenu" to="/app/roles">Roles</Link>
+                        </div>
                     </div>
                 </div>
                 <div className="page-content-wrapper">

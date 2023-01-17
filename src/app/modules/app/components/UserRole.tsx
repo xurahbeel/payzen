@@ -1,0 +1,381 @@
+import { useFormik } from 'formik';
+import React, { useEffect, useState, useMemo, useCallback } from 'react'
+import * as Yup from 'yup'
+
+import { savePermissions, updatePermissionsStatus, updatePermissions, getInterfaces, updateInterfacesStatus, updateInterfaces, saveInterfaces, getPermissions, getRoles, updateRolesStatus, updateRoles, saveRoles } from './../../../services/UserService';
+import clsx from 'clsx';
+import { stat } from 'fs';
+import { count } from 'console';
+
+let styleObj = {
+    fontSize: 14,
+    color: "#4a54f1",
+    paddingTop: "100px"
+}
+
+let addInterfaceButtonStyle = {
+    marginTop: "36px"
+}
+
+let buttonStyles = {
+  fontSize: 14,
+  color:  "#4a54f1",
+  margin: 5
+}
+
+
+const submitScheme = Yup.object().shape({
+    roleType: Yup.string()
+    .min(3, 'Minimum 3 character')
+    .max(20, 'Maximum 20 character')
+    .required('Name is required'),
+    displayName: Yup.string()
+    .min(3, 'Minimum 3 symbols')
+    .max(20, 'Maximum 20 symbols')
+    .required('Link is required'),
+    interfaceName:Yup.string(),
+})
+
+const initialValues = {
+    roleType: '',
+    displayName: '',
+    interfaceName: '',
+}
+
+function UserRole(){
+    const [interfacesList, setInterfacesList] = useState<any>([])
+    const [permissionsList, setPermissionList] = useState<any>([])
+    const [roleList, setRoleList] = useState<any>([])
+    const [selectedInterfaces, setSelectedInterfaces] = useState<any>([])
+    const [selectedInterface, setSelectedInterface] = useState<any>({})
+    useEffect(() => {
+      getInterfacesList()
+    }, []);
+
+  useEffect(() => {
+    getPermissionsList()
+    }, []);
+
+    useEffect(() => {
+        getPermissionsList()
+        }, []);
+     useEffect(() => {
+        getRolesList()
+        }, []);
+    
+    const getInterfacesList = async () => {
+        const response = await getInterfaces();
+        setInterfacesList(response.data.content)
+    }
+
+  const getPermissionsList = async () => {
+    const response = await getPermissions();
+    var permiNew = prePareNewPermission(response.data.content)
+    setPermissionList(permiNew)
+  }
+
+  const prePareNewPermission = (perList:any)=>{
+
+    var newList = []
+    for (let i = 0; i < perList.length; i++) {
+        newList.push({
+            id:perList[i].id,
+            permissionType: perList[i].permissionType,
+            displayName: perList[i].displayName,
+            active: perList[i].active,
+            status:false
+        })
+    } 
+    return newList;
+  }
+
+  const getRolesList = async () => {
+    const response = await getRoles();
+    setRoleList(response.data.content)
+  }
+
+  const [isSending, setIsSending] = useState(false)
+  const sendStatusRequest = useCallback(async (id:any,status:any) => {
+    // don't send again while we are sending
+    if (isSending) return
+    const postdata = {
+      id: id,
+      active: status
+    }
+    // update state
+    setIsSending(true)
+    // send the actual request
+    await updateRolesStatus(postdata)
+    // once the request is sent, update state again
+    setIsSending(false)
+  }, [isSending]) // update the callback if the state changes
+
+
+    const [loading, setLoading] = useState(false)
+    const [isPermissionUpdate, setPermissionUpdate] = useState(false)
+    const [permissionId, setPermissionID] = useState(0)
+    
+    const formik = useFormik({
+        initialValues,
+        validationSchema: submitScheme,
+        onSubmit: async (values, {setStatus, setSubmitting}) => {
+          setLoading(true)
+          var perId = 0 ;
+          try {
+            if(isPermissionUpdate){
+              perId = permissionId
+            }
+            const postdata = {
+              id : perId,
+              roleType: values.roleType,
+              displayName : values.displayName,
+              departmentServices:"1",
+              companyId: 0,
+              rolePermissions: getListOfRolePermissions()
+          }
+          if(isPermissionUpdate){
+            const response = await updateRoles(postdata)
+          }else{
+            const response = await saveRoles(postdata)
+          }
+            setSubmitting(false)
+            setLoading(false)
+            getInterfacesList()
+            values.roleType = "";
+            values.displayName = "";
+            setPermissionUpdate(false)
+            setPermissionID(0)
+            
+          } catch (error) {
+            console.error(error)
+            // saveAuth(undefined)
+            setStatus('The fail to submit')
+            setSubmitting(false)
+            setLoading(false)
+            
+          }
+        },
+      })
+
+      const updateValues = (id:any,displayName:any,perType:any) =>{
+
+        formik.values.displayName = displayName;
+        formik.values.roleType = perType;
+        setPermissionUpdate(true);
+        setPermissionID(id);
+
+      }
+
+    
+    const updateStatus = async (id: any, status: any)=>{
+      const postData = {
+        id: id,
+        activated: status
+      }
+     const {data} = await updateRolesStatus(postData)
+     getRolesList()     
+    }
+
+    const getListOfRolePermissions = ()=>{
+      var listOfPermissions = []
+
+      for(var i= 0; i<selectedInterfaces.length; i++){
+        for(var j = 0; j<selectedInterfaces[i].permissions.length; j++){
+          var newPer = selectedInterfaces[i].permissions[j];
+          if(newPer.status){
+            listOfPermissions.push({"interfaceId":selectedInterfaces[i].id, "permissionId":newPer.id})
+          }
+        }
+      }
+      return listOfPermissions;
+    }
+
+    const onInterfaceChangeHandler = (e: any) => {
+        console.log("selected Value ",e);
+      let menuText = 0;
+       menuText = e.target.value
+      console.log("selected Object",interfacesList[menuText]);
+      setSelectedInterface(interfacesList[menuText]);
+    }
+
+    const addNewInterfaces = ()=>{
+       console.log("Selected Value Of Interface : ", selectedInterface)
+       const newObj = {
+        "id":selectedInterface.id,
+        "interfaceName": selectedInterface.interfaceType,
+        "permissions": Array.from(permissionsList)
+       }
+       console.log("saving object",newObj);
+       setSelectedInterfaces((count: any)=>[...count,newObj]);
+       console.log("Select interfaces Array ",selectedInterfaces);
+    }
+    const updatePermissionCheckBox = (indexInt:any,newInterface:any, newPer:any,index:any)=>{
+        newPer.status = newPer.status!
+        var newPerObj = newInterface.permissions[index];
+        newPerObj.status = !newPer.status;
+        console.log("new permission",newPerObj);
+        newInterface.permissions[index] = newPerObj;
+        console.log("new Interface Obj ",newInterface);
+        const currentSelectedInterfaces = selectedInterfaces;
+        currentSelectedInterfaces[indexInt] = newInterface;
+        console.log("new Interface Obj ",currentSelectedInterfaces);
+        setSelectedInterfaces(currentSelectedInterfaces);
+        
+    }
+    var rows = roleList && roleList.length > 0 && roleList.map((row:any,index:any)=>{
+      return  <tr key={index}>
+                <td>{index+1}</td>
+                <td>{row.id}</td>
+                <td>{row.displayName}</td>
+                <td>{row.roleType}</td>
+                <td>{row.active === true ? 'true': 'falses'}</td>
+                <td><button style={ buttonStyles} onClick={ async () => { await updateStatus(row.id,!row.active)}}>Update Status</button>
+                <button style={ buttonStyles} onClick={()=>updateValues(row.id,row.displayName,row.roleType)}>Update Role</button></td>
+            </tr>
+    })
+
+    var listItems = selectedInterfaces.map((newInterface:any,index:any) =>
+                            // console.log("this is new obje",newInterface.interfaceName)
+                             <li key={index}>{newInterface.interfaceName}
+                             <ul>
+                                {
+                                    newInterface.permissions.map((perObj:any,perIndex:any )=> (
+                                        <li key={perObj.id}>
+                                            <input type="checkbox" defaultChecked={perObj.status} onClick={()=>{updatePermissionCheckBox(index,newInterface,perObj,perIndex)}}/>
+                                            item{perObj.displayName}</li>
+                                    ))
+                                }
+                                </ul>
+                             </li>
+                             );
+
+    return(
+        <div className="container-fluid" style={styleObj}>
+             <h3>Roles</h3>
+            <div className="col-md-12">
+             <div className="white-bg">
+                <div className="float-right">
+                    <button className="btn btn-grey ButtonRaast BtnRaastRed" type="submit" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">Add Role</button>
+                </div>
+                <div className="collapse" id="collapseExample" style={{backgroundColor:'white',padding:'20px'}}>
+                  
+                <form
+                        onSubmit={formik.handleSubmit}
+                        noValidate
+                        id='login_form'
+                        >
+                        {formik.status ? (
+                            <div className='mb-lg-15 alert alert-danger'>
+                            <div className='alert-text font-weight-bold'>{formik.status}</div>
+                            </div>
+                        ) : (
+                            <>
+                            </>
+                        )}
+                        <div className="row">
+                            <div className="col-md-6 mb-3">
+                                <div><label className="labelName">Name</label></div>
+                                <input 
+                                className={
+                                    clsx('w-100','border:#24234f',
+                                        { 'is-invalid': formik.touched.displayName && formik.errors.displayName }, 
+                                        { 'is-valid': formik.touched.displayName && !formik.errors.displayName }
+                                    )
+                                }
+                                {...formik.getFieldProps('displayName')}
+                                type="text"
+                                id="displayName" 
+                                name="displayName" 
+                                autoComplete='off'/>
+                            {
+                                formik.touched.displayName && formik.errors.displayName && (
+                                    <div className='invalid-feedback'> {formik.errors.displayName} </div>
+                                )
+                            }
+                                {/* <input className="form-control RaastInput" type="text" placeholder="Name"/> */}
+                            </div>
+                            <div className="col-md-6 mb-3">
+                                <div><label className="labelName">Role Type</label></div>
+                                <input 
+                                className={ 
+                                    clsx('w-100',
+                                        { 'is-invalid': formik.touched.roleType && formik.errors.roleType }, 
+                                        { 'is-valid': formik.touched.roleType && !formik.errors.roleType }
+                                    )
+                                }
+                                {...formik.getFieldProps('roleType')}
+                                type="text"
+                                id="roleType" 
+                                name="roleType" 
+                                autoComplete='off'/>
+                                    {
+                                    formik.touched.roleType && formik.errors.roleType && (
+                                        <div className='invalid-feedback'> {formik.errors.roleType} </div>
+                                    )
+                                    }
+                            </div>
+                            <div  className="col-md-6 mb-3">
+                            <div><label className="labelName">Menu Location</label></div>
+                                
+                                <select className='form-control' id="interfaceName" name="interfaceName" onChange={onInterfaceChangeHandler}>
+                                    <option value="">Select Menu Location</option>
+                                    {
+                                        interfacesList.map((menuLocation:any,index:any) =>(<option key={index} value={index}>{menuLocation.interfaceType}</option>))
+                                    }
+                                </select>
+                            </div>
+                            <div className="col-md-6 mb-3"> <button  className='btn-login-payzen' style={addInterfaceButtonStyle} type='button' onClick={()=>addNewInterfaces()}>Add Interfaces</button>
+                            </div>
+                            <div className="col-md-6 mb-3">
+                               <ul >{listItems}</ul>
+                            </div>
+                            <div className="clearfix"></div>
+                            <div className="col-md-10">
+                              <div className="float-right mt-4">
+                                <button 
+                                  data-aos="flip-left"
+                                  data-aos-easing="ease-out-cubic"
+                                  data-aos-duration="2000"
+                                  type='submit'
+                                  id='sign_in_submit'
+                                  className='btn-login-payzen'
+                                  disabled={formik.isSubmitting || !formik.isValid}
+                                  >
+                                  {!loading && <span className='indicator-label'>Save</span>}
+                                  {loading && (
+                                      <span className='indicator-progress' style={{display: 'block'}}>
+                                      Please wait...
+                                      <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                                      </span>
+                                  )}
+                                </button>
+                                <button  className='btn-login-payzen' type='button' onClick={()=>{console.log("cancel button clicked")}}>Cancel</button>
+                              </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+              </div>
+            </div>
+            <div style={{margin:'20px'}}>
+                <table>
+                    <thead>
+                      <tr>
+                    <th>Sr. No</th>
+                    <th>Id</th>
+                    <th>Display Name</th>
+                    <th>Role Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                      {rows}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    )
+}
+
+export default UserRole
