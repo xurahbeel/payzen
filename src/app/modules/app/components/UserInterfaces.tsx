@@ -2,9 +2,8 @@ import { useFormik } from 'formik';
 import React, { useEffect, useState, useMemo, useCallback } from 'react'
 import * as Yup from 'yup'
 
-import { savePermissions, updatePermissionsStatus, updatePermissions, getInterfaces, updateInterfacesStatus, updateInterfaces, saveInterfaces } from './../../../services/UserService';
+import { getInterfaces, updateInterfacesStatus, updateInterfaces, saveInterfaces } from './../../../services/UserService';
 import clsx from 'clsx';
-import { stat } from 'fs';
 
 let styleObj = {
     fontSize: 14,
@@ -42,11 +41,11 @@ const initialValues = {
 function UserInterfaces(){
 
     
-    //const columns: any = useMemo(() => COLUMNS, [])
+    const menuLocations: any = useMemo(() => ["OTHER", "SIDEBAR", "TOPBAR", "MAINMENU"], [])
     const [interfaces, setInterfaces] = useState<any>([])
     const [menuLocationSelect, setMenuLocationSelect] = useState('')
 
-    const [menuLocations, setMenuLocation] = useState<any>(["OTHER", "SIDEBAR", "TOPBAR", "MAINMENU"])
+    // const [menuLocations] = useState<any>(["OTHER", "SIDEBAR", "TOPBAR", "MAINMENU"])
 
     useEffect(() => {
       console.log("Call permissions List");
@@ -56,7 +55,7 @@ function UserInterfaces(){
   }, []);
 
   const [isSending, setIsSending] = useState(false)
-  const sendStatusRequest = useCallback(async (id:any,status:any) => {
+  useCallback(async (id:any,status:any) => {
     // don't send again while we are sending
     if (isSending) return
     const postdata = {
@@ -94,9 +93,9 @@ function UserInterfaces(){
               menuLocation: menuLocationSelect
           }
           if(isPermissionUpdate){
-            const response = await updateInterfaces(postdata)
+            await updateInterfaces(postdata)
           }else{
-            const response = await saveInterfaces(postdata)
+            await saveInterfaces(postdata)
           }
             setSubmitting(false)
             setLoading(false)
@@ -135,7 +134,7 @@ function UserInterfaces(){
         id: id,
         activated: status
       }
-     const {data} = await updateInterfacesStatus(postData)
+     await updateInterfacesStatus(postData)
      getInterfacesList()     
     }
 

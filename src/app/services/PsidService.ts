@@ -8,6 +8,7 @@ const API_URL = process.env.REACT_APP_API_URL
 
 export const DASHBOARD_STATS_URL = `${API_URL}/reporting/getDashboardStats`
 export const PAYMENT_TRASACTION_REPORT_URL = `${API_URL}/reporting/paymentTransactions`
+export const PSID_LIST_URL = `${API_URL}/reporting/psids`
 export const COMPANY_URL = `${API_URL}/companies`
 export const COMPANY_SERVICE_URL = `${API_URL}/getCompanyServices`
 
@@ -19,6 +20,10 @@ export const getPaymentTransactions = (payload: IPsidFilter | undefined): Promis
     // console.log(payload);
     return axios.post(PAYMENT_TRASACTION_REPORT_URL, payload)
     // return Promise.resolve(PsidList)
+}
+
+export const getPsidList = (payload: IPsidFilter | undefined): Promise<any> => {
+    return axios.post(PSID_LIST_URL, payload)
 }
 
 export function getCompanies(): Promise<ICompany[]> {

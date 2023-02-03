@@ -5,5 +5,6 @@ export interface IPsidFilter {
     serviceId: string,
     pageIndex: number,
     pageSize: number,
-    search: string
+    search: string,
+    paymentStatus: string
 }

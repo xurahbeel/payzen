@@ -3,15 +3,23 @@ import AppLayout from '../layouts/AppLayout'
 import Dashbord from '../modules/app/components/Dashbord'
 import BasicTable from '../modules/app/components/reports/BasicTable'
 import PaymentTransaction from '../modules/app/components/reports/PaymentTransaction'
+import PsidList from '../modules/app/components/reports/PsidList'
 import UserInterfaces from '../modules/app/components/UserInterfaces'
 import UserPermissions from '../modules/app/components/UserPermissions'
 import UserRole from '../modules/app/components/UserRole'
+import CompanyService from '../modules/app/components/utilities/CompanyService'
+import GeneratePsid from '../modules/app/components/utilities/GeneratePsid'
+import RegisteredRequest from '../modules/app/components/utilities/RegisteredRequest'
 
 const PrivateRoutes = () => (
   <Routes>
     <Route element={<AppLayout />}>
       <Route path='dashboard' element={<Dashbord />} />
       <Route path='payment-transaction' element={<PaymentTransaction />} />
+      <Route path='psid-list' element={<PsidList />} />
+      <Route path='generate-psids' element={<GeneratePsid />} />
+      <Route path='compnay-services' element={<CompanyService />} />
+      <Route path='registered-requests' element={<RegisteredRequest />} />
       <Route path='permissions' element={<UserPermissions />} />
       <Route path='interfaces' element={<UserInterfaces />} />
       <Route path='roles' element={<UserRole />} />

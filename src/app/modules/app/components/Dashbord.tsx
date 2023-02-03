@@ -46,7 +46,9 @@ export default function Dashbord() {
         const payload: DashboardFilter = { startDate: filter.startDate, endDate: filter.endDate };
         const response = await getDashboardStats(payload)
         if (response.status === 200) {
-            setStats(response.data.content?.length ? response.data.content[0] : [])
+            console.log(response.data.content[0]);
+            
+            setStats(response.data.content?.length ? response.data.content : [])
             prepareStats()
         }
     }
@@ -62,6 +64,7 @@ export default function Dashbord() {
             })
             // totalRevenue = totalRevenue;
         }
+        console.log(stats);
         setTotalTransactions(totalTransactions);
         setTotalRevenue(totalRevenue);
     }
@@ -112,8 +115,9 @@ export default function Dashbord() {
                         </div>
                     </div>
                 </div>
+                <div className="col-md-4"></div>
                 { stats.map(( s: any ) => (
-                    <div className="col-md-4" v-for="s in stats" key={s.serviceId}>
+                    <div className="col-md-4" key={s.serviceId}>
                         <div className="dashboard-dashboardboxes-main">
                             <div className="services-heading">{s.serviceName}</div>
                             <div className="dashboard-dashboardboxes dashboard-dashboardboxes-transparent">

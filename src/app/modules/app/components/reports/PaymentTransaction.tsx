@@ -86,7 +86,8 @@ function PaymentTransaction() {
         serviceId: '0',
         pageIndex: currentPage-1,
         pageSize: 10,
-        search: ''
+        search: '',
+        paymentStatus: 'PAID'
     })
     const [paymentTransaction, setPaymentTransaction] = useState<IPaymentTransactionResponse>()
     // const [startDate, setStartDate] = useState('')
@@ -94,7 +95,7 @@ function PaymentTransaction() {
     // const [company, setCompany] = useState<ICompany>()
     // const [service, setService] = useState<ICompanyService>()
     useEffect(() => {
-        console.log(paymentTransaction);
+        // console.log(paymentTransaction);
         
         getCompanyList()
         // eslint-disable-next-line react-hooks/exhaustive-deps
