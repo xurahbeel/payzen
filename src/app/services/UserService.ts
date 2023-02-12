@@ -1,4 +1,6 @@
 import axios from "axios";
+import { CompanyRequest } from "../modules/app/models/CompanyRequest";
+import { ICompanyRequest } from "../modules/app/models/interfaces/ICompanyRequest";
 
 const API_URL = process.env.REACT_APP_API_URL
 
@@ -18,7 +20,14 @@ export const INTERFACE_STATUS = `${API_URL}/interfaces/status`
 export const ROLE_SAVE = `${API_URL}/roles/save`
 export const ROLE_UPDATE = `${API_URL}/roles/update`
 export const ROLE_GET = `${API_URL}/roles/`
+export const ROLE_FIND = `${API_URL}/roles/find`
 export const ROLE_STATUS = `${API_URL}/roles/status`
+
+
+// Company Requests 
+
+export const REGISTERED_REQUESTS_URL = `${API_URL}/user/getRegisteredRequests`
+export const APPROVAL_REQUEST_URL = `${API_URL}/user/sendApproval`
 
 
 //apis for permissions
@@ -64,7 +73,22 @@ export const updateRoles = (postdata:any | undefined): Promise<any> => {
 export const getRoles = (): Promise<any> => {
     return axios.get(ROLE_GET)
 }
+export const findRole = (id: number): Promise<any> => {
+    return axios.get(ROLE_FIND+'?id='+id)
+}
 export const updateRolesStatus = (postdata:any | undefined): Promise<any> => {
     return axios.post(ROLE_STATUS, postdata)
+}
+
+export const getRegisteredRequests = (payload: any = {}): Promise<ICompanyRequest[]> => {
+    return axios.get<ICompanyRequest[]>(REGISTERED_REQUESTS_URL, payload)
+            .then((res: any) => res.data.content.map((d: any) => new CompanyRequest(d)))
+            .catch(err => console.log(err)
+        )
+    // return axios.get(REGISTERED_REQUESTS_URL, payload)
+}
+
+export const sendApprovalRequest = (payload: any): Promise<any> => {
+    return axios.post(APPROVAL_REQUEST_URL, payload)
 }
 

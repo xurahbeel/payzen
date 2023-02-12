@@ -8,6 +8,7 @@ export class CompanyService implements ICompanyService {
     isAllowedPayment!: boolean;
     serviceCode!: string;
 
+
     // constructor(
     //     id: number,
     //     title: string,
@@ -32,6 +33,18 @@ export class CompanyService implements ICompanyService {
     }
     getServiceName(): string {
         return this.title;
+    }
+    getCompanyName(): string {
+        return this.companyName;
+    }
+    getBankAccountNumber(): string {
+        return this.bankAccountNumber;
+    }
+    getServiceCode(): string {
+        return this.serviceCode;
+    }
+    isPaymentAllowed(): string {
+        return this.isAllowedPayment ? 'Yes' : 'No';
     }
     
 }

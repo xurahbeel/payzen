@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import '../../assets/css/landing.css';
 
 function Landing() {
+    const dt = new Date();
+    
   return (
     <div>
       <header>
@@ -33,66 +35,66 @@ function Landing() {
             </div>
         </nav>
 			</div>
-      <div className="carousel-top text-left">
-        <Carousel>
-        <Carousel.Item>
-            <img
-            className="d-block w-100"
-            src="images/payzen_landingbanner-04.png"
-            alt="First slide"
-            />
-            <Carousel.Caption>
-                <div className="container">
-                    <div className="row">
+        <div className="carousel-top text-left">
+            <Carousel>
+                <Carousel.Item>
+                    <img
+                    className="d-block w-100"
+                    src="images/payzen_landingbanner-04.png"
+                    alt="First slide"
+                    />
+                    <Carousel.Caption>
+                        <div className="container">
+                            <div className="row">
+                                <div className="col-md-8">
+                                    <h1 className="banner-heading" data-aos="fade-up-right" data-aos-duration="2000">End To End <br />Payment With <br />Payzen</h1>
+                                    <p className="banner-paragraph">Centralized Payment Protocol for P2G, P2P, B2G & B2B Payments for Commercial and Government Receipts</p>
+                                    <a className="get-started-btn" href="/login" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">Get Started</a>
+                                </div>
+                            </div>
+                        </div>
+                    </Carousel.Caption>
+                </Carousel.Item>
+                <Carousel.Item>
+                    <img
+                    className="d-block w-100"
+                    src="images/payzen_landingbanner-04.png"
+                    alt="Second slide"
+                    />
+
+                    <Carousel.Caption>
+                    <div className="container">
+                        <div className="row">
                         <div className="col-md-8">
-                            <h1 className="banner-heading" data-aos="fade-up-right" data-aos-duration="2000">End To End <br />Payment With <br />Payzen</h1>
+                            <h1 className="banner-heading">End To End <br/>Payment With <br/>Payzen</h1>
                             <p className="banner-paragraph">Centralized Payment Protocol for P2G, P2P, B2G & B2B Payments for Commercial and Government Receipts</p>
-                            <a className="get-started-btn" href="/login" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">Get Started</a>
+                            <a className="get-started-btn" href="/login">Get Started</a>
+                        </div>
                         </div>
                     </div>
-                </div>
-            </Carousel.Caption>
-        </Carousel.Item>
-        <Carousel.Item>
-            <img
-            className="d-block w-100"
-            src="images/payzen_landingbanner-04.png"
-            alt="Second slide"
-            />
+                    </Carousel.Caption>
+                </Carousel.Item>
+                <Carousel.Item>
+                    <img
+                    className="d-block w-100"
+                    src="images/payzen_landingbanner-04.png"
+                    alt="Third slide"
+                    />
 
-            <Carousel.Caption>
-            <div className="container">
-                <div className="row">
-                <div className="col-md-8">
-                    <h1 className="banner-heading">End To End <br/>Payment With <br/>Payzen</h1>
-                    <p className="banner-paragraph">Centralized Payment Protocol for P2G, P2P, B2G & B2B Payments for Commercial and Government Receipts</p>
-                    <a className="get-started-btn" href="/login">Get Started</a>
-                </div>
-                </div>
-            </div>
-            </Carousel.Caption>
-        </Carousel.Item>
-        <Carousel.Item>
-            <img
-            className="d-block w-100"
-            src="images/payzen_landingbanner-04.png"
-            alt="Third slide"
-            />
-
-            <Carousel.Caption>
-                <div className="container">
-                    <div className="row">
-                    <div className="col-md-8">
-                        <h1 className="banner-heading">End To End <br/>Payment With <br/>Payzen</h1>
-                        <p className="banner-paragraph">Centralized Payment Protocol for P2G, P2P, B2G & B2B Payments for Commercial and Government Receipts</p>
-                        <a className="get-started-btn" href="/login">Get Started</a>
-                    </div>
-                    </div>
-                </div>
-            </Carousel.Caption>
-        </Carousel.Item>
-        </Carousel>
-            </div>
+                    <Carousel.Caption>
+                        <div className="container">
+                            <div className="row">
+                            <div className="col-md-8">
+                                <h1 className="banner-heading">End To End <br/>Payment With <br/>Payzen</h1>
+                                <p className="banner-paragraph">Centralized Payment Protocol for P2G, P2P, B2G & B2B Payments for Commercial and Government Receipts</p>
+                                <a className="get-started-btn" href="/login">Get Started</a>
+                            </div>
+                            </div>
+                        </div>
+                    </Carousel.Caption>
+                </Carousel.Item>
+            </Carousel>
+        </div>
 	</header>
     <div className="parallax-container">
     <div className="landing-main-content">
@@ -263,7 +265,7 @@ function Landing() {
                             <div className="heading form-group">
                                 <img src="images/contact.png" alt='contact' /> Address.
                             </div>
-                            <p>5th Floor Arfa Software Technology Park، 346-B Ferozepur Road, Lahore, Punjab 54000</p>
+                            <p>12th Floor Arfa Software Technology Park، 346-B Ferozepur Road, Lahore, Punjab 54000</p>
                             <div className="heading form-group">
                                 <img src="images/fax.png" alt='fax' /> Telephone
                             </div>
@@ -289,7 +291,7 @@ function Landing() {
                 </div>
                 </section>
                 <footer className="footer text-center">
-                    <div>&copy; 2022 - Powered by Punjab Information Technology Board</div>
+                    <div>&copy; { dt.getFullYear() } - Powered by Punjab Information Technology Board</div>
             </footer>
 	</div>
 </div>
