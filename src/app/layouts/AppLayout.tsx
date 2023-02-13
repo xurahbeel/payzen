@@ -56,6 +56,7 @@ export default function AppLayout() {
                         </div>
                         <div data-toggle="collapse" data-target="#usermanagement" className="list-group-item-action-main cp"> User Management <i data-aos="fade-right" data-aos-duration="2000" className="fa fa-angle-down" aria-hidden="true"></i></div>
                         <div id="usermanagement" className="collapse left-bar-main-collapse">
+                            <Link className="left-bar-submenu" to="/app/users">Users</Link>
                             <Link className="left-bar-submenu" to="/app/permissions">Permissions</Link>
                             <Link className="left-bar-submenu" to="/app/interfaces">Interfaces</Link>
                             <Link className="left-bar-submenu" to="/app/roles">Roles</Link>
@@ -90,7 +91,7 @@ export default function AppLayout() {
                     >
                         <Outlet />
                     </motion.div>
-                    <div className="pitb-footer">Powered By Punjab Information Technology Board @2021</div>
+                    <div className="pitb-footer">Powered By Punjab Information Technology Board @{ new Date().getFullYear() }</div>
                 </div>
             </div>
         </div>

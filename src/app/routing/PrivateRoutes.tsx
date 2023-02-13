@@ -4,6 +4,7 @@ import Dashbord from '../modules/app/components/Dashbord'
 import BasicTable from '../modules/app/components/reports/BasicTable'
 import PaymentTransaction from '../modules/app/components/reports/PaymentTransaction'
 import PsidList from '../modules/app/components/reports/PsidList'
+import Users from '../modules/app/components/user-management/Users'
 import UserInterfaces from '../modules/app/components/UserInterfaces'
 import UserPermissions from '../modules/app/components/UserPermissions'
 import UserRole from '../modules/app/components/UserRole'
@@ -23,6 +24,7 @@ const PrivateRoutes = () => (
       <Route path='permissions' element={<UserPermissions />} />
       <Route path='interfaces' element={<UserInterfaces />} />
       <Route path='roles' element={<UserRole />} />
+      <Route path='users' element={<Users />} />
       <Route path='basic-table' element={<BasicTable />} />
       <Route index element={<Dashbord />} />
     </Route>

@@ -84,7 +84,7 @@ function UserRole() {
     getRolesList()
   }, []);
 
-   
+
 
   // useEffect(() => {
   //   prepareSelectedInterfaces();
@@ -151,7 +151,7 @@ function UserRole() {
       try {
         const postdata = {
           id: formData.roleId,
-          roleType: values.roleType,
+          name: values.roleType,
           displayName: values.displayName,
           departmentServices: "1",
           companyId: 0,
@@ -199,11 +199,12 @@ function UserRole() {
     setTimeout(() => setShowRoleForm(true), 100)
   }
 
-  const updateValues = async (row: any) => {
+  const updateValues = (row: any) => {
     const formState: any = intialFormState
     formState.isRoleUpdate = true
-    const response = await findRole(row.id)
-    const role: any = response.data.content[0]
+    // const response = await findRole(row.id)
+    // const role: any = response.data.content[0]
+    const role: any = roleList.find((r: any) => r.id == row.id)
     formik.values.displayName = role.displayName;
     formik.values.roleType = role.roleType;
     formState.role = role
@@ -264,7 +265,7 @@ function UserRole() {
           permissionType: pl.permissionType
         }
         const val = isUpdate ? getInterfacePermissionStatus(it.id, pl.id, editRole) : false
-        if(val) {
+        if (val) {
           perm.selected = val
         } else {
           perm.selected = false
@@ -289,15 +290,15 @@ function UserRole() {
 
   const getInterfacePermissionStatus = (interfaceId: number, permissionId: number, editRole: any) => {
     const roleInterface = editRole.rolePermissions ? editRole.rolePermissions.find((rp: any) => rp.interfaceId === interfaceId) : null
-      if (roleInterface) {
-        const roleInterfacePermission = roleInterface.permissions.find((rip: any) => rip.id === permissionId);
-        return roleInterfacePermission ? true : false
-      } else {
-        return false
-      }
+    if (roleInterface) {
+      const roleInterfacePermission = roleInterface.permissions.find((rip: any) => rip.id === permissionId);
+      return roleInterfacePermission ? true : false
+    } else {
+      return false
+    }
   }
 
-  
+
 
   const addNewInterfaces = () => {
     console.log("Selected Value Of Interface : ", selectedInterface)
@@ -316,7 +317,7 @@ function UserRole() {
     newPerObj.selected = !newPer.selected;
     // console.log("new permission", newPerObj);
     newInterface.permissions[index] = newPerObj;
-    if(newPerObj.selected && !newInterface.selected) {
+    if (newPerObj.selected && !newInterface.selected) {
       newInterface.selected = true
     }
     // console.log("new Interface Obj ", newInterface);
@@ -335,7 +336,7 @@ function UserRole() {
     console.log(interfaces);
   }
 
-  
+
 
   var rows = roleList && roleList.length > 0 && roleList.map((row: any, index: any) => {
     return <tr key={index}>
@@ -344,10 +345,10 @@ function UserRole() {
       <td>{row.displayName}</td>
       <td>{row.roleType}</td>
       <td className='text-center'>
-        <button className={ row.active ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger'} onClick={async () => { await updateStatus(row.id, !row.active) }}>{ row.active ? 'Active' : 'Inactive' }</button>
+        <button className={row.active ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger'} onClick={async () => { await updateStatus(row.id, !row.active) }}>{row.active ? 'Active' : 'Inactive'}</button>
       </td>
       <td className='text-center'>
-        <button className='btn btn-sm btn-primary ml-3' onClick={() => updateValues(row)}>Edit Role</button>
+        <button className='btn btn-sm btn-primary ml-3' onClick={() => updateValues(row)}>Edit</button>
       </td>
     </tr>
   })
@@ -370,10 +371,10 @@ function UserRole() {
 
   // console.log("permission check",isPermissionUpdate, "intefaces check",selectedInterfaces)
   // setSelectedInterfaces(selectedInterfaces);
-  
+
 
   return (
-    <div className="container-fluid" style={styleObj}>
+    <div className="dashboard-middle-content">
       <h3>Roles</h3>
       <div className="col-md-12">
         <div className="white-bg">
@@ -540,7 +541,7 @@ function UserRole() {
       )}
     </div>
   )
-  
+
 }
 
 export default UserRole

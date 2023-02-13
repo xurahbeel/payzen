@@ -203,7 +203,7 @@ function UserInterfaces() {
       <td>{row.menuLocation}</td>
       <td className='text-center'><button className={ row.active ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger'} onClick={async () => { await updateStatus(row.id, !row.active) }}>{ row.active ? 'Active' : 'Inactive' }</button></td>
       <td className='text-center'>
-        <button className='btn btn-sm btn-primary ml-3' onClick={() => updateValues(row)}>Edit Interface</button>
+        <button className='btn btn-sm btn-info ml-3' onClick={() => updateValues(row)}>Edit</button>
       </td>
     </tr>
   })
@@ -214,7 +214,7 @@ function UserInterfaces() {
       <div className="col-md-12">
         <div className="white-bg">
           <div className="float-right">
-            {!interfaceForm && (<button className="btn btn-info ButtonRaast BtnRaastRed" onClick={showInterfaceForm}>Add Interface</button>)}
+            {!interfaceForm && (<button className="btn btn-sm btn-info mb-3" onClick={showInterfaceForm}>Add Interface</button>)}
           </div>
           {interfaceForm && (<div data-aos="fade-up" data-aos-easing="ease-out-cubic" data-aos-duration="1000" style={{ backgroundColor: 'white', padding: '20px' }}>
             <Formik
@@ -307,7 +307,7 @@ function UserInterfaces() {
 
                           type='submit'
                           id='sign_in_submit'
-                          className='btn btn-info'
+                          className='btn btn-sm btn-info'
                         >
                           {!loading && <span className='indicator-label'>Save</span>}
                           {loading && (
@@ -317,7 +317,7 @@ function UserInterfaces() {
                             </span>
                           )}
                         </button>
-                        <button className='btn btn-danger  ml-4' type='button' onClick={cancelRequest}>Cancel</button>
+                        <button className='btn btn-sm btn-danger ml-4' type='button' onClick={cancelRequest}>Cancel</button>
                       </div>
                     </div>
                   </div>

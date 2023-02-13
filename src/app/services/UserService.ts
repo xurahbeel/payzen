@@ -28,6 +28,11 @@ export const ROLE_STATUS = `${API_URL}/roles/status`
 
 export const REGISTERED_REQUESTS_URL = `${API_URL}/user/getRegisteredRequests`
 export const APPROVAL_REQUEST_URL = `${API_URL}/user/sendApproval`
+export const GET_USER_LIST = `${API_URL}/user/`
+export const SAVE_USER = `${API_URL}/user/save`
+export const UPDATE_USER = `${API_URL}/user/update`
+export const GET_USER = `${API_URL}/user/find`
+export const UPDATE_USER_STATUS = `${API_URL}/user/status`
 
 
 //apis for permissions
@@ -90,5 +95,21 @@ export const getRegisteredRequests = (payload: any = {}): Promise<ICompanyReques
 
 export const sendApprovalRequest = (payload: any): Promise<any> => {
     return axios.post(APPROVAL_REQUEST_URL, payload)
+}
+
+export const getUsers = (): Promise<any> => {
+    return axios.get(GET_USER_LIST)
+}
+
+export const updateUserStatus = (postdata:any | undefined): Promise<any> => {
+    return axios.post(UPDATE_USER_STATUS, postdata)
+}
+
+export const saveUser = (postdata: any | undefined): Promise<any> =>  {
+    return axios.post(SAVE_USER, postdata)
+}
+
+export const updateUser = (postdata:any | undefined): Promise<any> => {
+    return axios.post(UPDATE_USER, postdata)
 }
 
