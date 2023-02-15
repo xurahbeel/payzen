@@ -157,13 +157,13 @@ function UserPermissions() {
       <td>{row.permissionType}</td>
       <td className='text-center'><button className={ row.active ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger'} onClick={async () => { await updateStatus(row.id, !row.active) }}>{ row.active ? 'Active' : 'Inactive' }</button></td>
       <td className='text-center'>
-        <button className='btn btn-sm btn-primary ml-3' onClick={() => updateValues(row)}>Edit Permission</button>
+        <button className='btn btn-sm btn-primary ml-3' onClick={() => updateValues(row)}>Edit</button>
       </td>
     </tr>
   })
 
   return (
-    <div className="container-fluid" style={styleObj}>
+    <div className="dashboard-middle-content">
       <h3>Permissions</h3>
       <div className="col-md-12">
         <div className="white-bg">

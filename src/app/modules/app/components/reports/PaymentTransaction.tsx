@@ -1,5 +1,6 @@
 import moment from 'moment'
 import React, { useEffect, useState, useMemo } from 'react'
+import { useUpdateHeaderContext } from '../../../../contexts/HeaderContext'
 import { dt } from '../../../../helpers/AppHelpers'
 import { getCompanies, getCompanyServices, getPaymentTransactions } from '../../../../services/PsidService'
 // import { useTable } from 'react-table'
@@ -68,7 +69,7 @@ function PaymentTransaction() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const columns: any = useMemo(() => COLUMNS, [])
     // const data = useMemo(() => MOCK_DATA, [])
-
+    const updateHeaderContext = useUpdateHeaderContext()
     const _newDate = useMemo(() => moment(new Date()).format(dt.dbDateFormat), []);
     const [pageData, setPageData] = useState<any>({
         rowData: [],
@@ -96,13 +97,13 @@ function PaymentTransaction() {
     // const [service, setService] = useState<ICompanyService>()
     useEffect(() => {
         // console.log(paymentTransaction);
-        
+        updateHeaderContext({pageTitle: 'Payment Transactions'})
         getCompanyList()
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(()=> {
-        console.log('useEffect :', filter)
+        // console.log('useEffect :', filter)
         getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentPage])
@@ -199,15 +200,15 @@ function PaymentTransaction() {
             <div className="card mb-5 p-3">
                 <h6>Filters</h6>
                 <div className="row">
-                    <div className="col-md-4">
+                    <div className="col-md-3">
                         <label className="filter-label">Start date</label>
                         <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.startDate || ''} onChange={onChangeStartDate} />
                     </div>
-                    <div className="col-md-4">
+                    <div className="col-md-3">
                         <label className="filter-label">End date</label>
                         <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.endDate || ''} onChange={onChangeEndDate} />
                     </div>
-                    <div className="col-md-4" v-if="getUserRole == 'ROLE_ADMIN' || getUserRole == 'PITB_FINANCE'">
+                    <div className="col-md-3" v-if="getUserRole == 'ROLE_ADMIN' || getUserRole == 'PITB_FINANCE'">
                         <label className="filter-label">Company</label>
                         <select className='form-control' onChange={companyChangeHandler}>
                             <option value="">All Companies</option>
@@ -216,7 +217,7 @@ function PaymentTransaction() {
                             }
                         </select>
                     </div>
-                    <div className="col-md-4">
+                    <div className="col-md-3">
                         <label className="filter-label">Services</label>
                         <select className='form-control' onChange={serviceChangeHandler}>
                             <option value="">All Services</option>
@@ -225,6 +226,7 @@ function PaymentTransaction() {
                             }
                         </select>
                     </div>
+                    <div className="col-md-6"></div>
                     <div className="col-md-3">
                         <button className="mt-8 dashboard-filter-buttonblue" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={getReportData}>Filter</button>
                     

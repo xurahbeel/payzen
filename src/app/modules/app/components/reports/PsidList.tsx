@@ -6,6 +6,7 @@ import { IPsidResponse } from '../../models/interfaces/IPsidResponse';
 import { getCompanies, getCompanyServices, getPsidList } from '../../../../services/PsidService';
 import AppTable from '../table';
 import Pagination from '../table/pagination';
+import { useUpdateHeaderContext } from '../../../../contexts/HeaderContext';
 
 function PsidList() {
 
@@ -44,6 +45,8 @@ function PsidList() {
       }
   ];
 
+  
+  const updateHeaderContext = useUpdateHeaderContext()
   const columns: any = useMemo(() => COLUMNS, [])
   const paymentStatus: any = useMemo(() => ['PAID', 'UNPAID'], [])
   const _newDate = useMemo(() => moment(new Date()).format(dt.dbDateFormat), []);
@@ -70,7 +73,8 @@ function PsidList() {
   const [psid, setPsid] = useState<IPsidResponse[]>()
 
   useEffect(() => {
-      getCompanyList()
+        updateHeaderContext({pageTitle: 'Psid List'})
+        getCompanyList()
   }, []);
 
   useEffect(()=> {

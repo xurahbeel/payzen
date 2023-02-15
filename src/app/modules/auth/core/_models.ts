@@ -12,9 +12,7 @@ export interface jwtModel {
 export interface UserModel {
     username: string
     fullName: string
-    roleId: number
-    role?: string
-    roleName: string
+    role?: any
     companyId: number
     companyServices?: string
     companyName?: string

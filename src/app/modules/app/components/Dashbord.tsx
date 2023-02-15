@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import { DashboardFilter } from '../models/DashboardFilter'
 import moment from 'moment';
 import { dt } from '../../../helpers/AppHelpers';
 import { getDashboardStats } from '../../../services/PsidService';
+import { useUpdateHeaderContext } from '../../../contexts/HeaderContext';
 
 export default function Dashbord() {
+    const updateHeaderContext = useUpdateHeaderContext()
     const _newDate = moment(new Date()).format(dt.dbDateFormat);
     const [filter, setFilter] = useState<any>({
         startDate: _newDate,
@@ -18,6 +20,8 @@ export default function Dashbord() {
     useEffect(() => {
         getStats();
         // eslint-disable-next-line react-hooks/exhaustive-deps
+        
+        updateHeaderContext({pageTitle: 'Dasboard'})
       }, [])
 
     const _initFilters = () => {

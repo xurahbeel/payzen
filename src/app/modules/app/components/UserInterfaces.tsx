@@ -4,6 +4,7 @@ import * as Yup from 'yup'
 
 import { getInterfaces, updateInterfacesStatus, updateInterfaces, saveInterfaces } from './../../../services/UserService';
 import clsx from 'clsx';
+import { useUpdateHeaderContext } from '../../../contexts/HeaderContext';
 
 let styleObj = {
   fontSize: 14,
@@ -40,7 +41,7 @@ const initialValues = {
 
 function UserInterfaces() {
 
-
+  const updateHeaderContext = useUpdateHeaderContext()
   const menuLocations: any = useMemo(() => ["OTHER", "SIDEBAR", "TOPBAR", "MAINMENU"], [])
   const [interfaces, setInterfaces] = useState<any>([])
   const [menuLocationSelect, setMenuLocationSelect] = useState('')
@@ -49,7 +50,7 @@ function UserInterfaces() {
   // const [menuLocations] = useState<any>(["OTHER", "SIDEBAR", "TOPBAR", "MAINMENU"])
 
   useEffect(() => {
-    console.log("Call permissions List");
+    updateHeaderContext({pageTitle: 'User Interfaces'})
 
     getInterfacesList()
     // eslint-disable-next-line react-hooks/exhaustive-deps

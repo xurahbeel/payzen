@@ -33,7 +33,7 @@ const permissionListStyle = {
 const submitScheme = Yup.object().shape({
   roleType: Yup.string()
     .min(3, 'Minimum 3 symbols')
-    .max(20, 'Maximum 20 symbols')
+    .max(50, 'Maximum 20 symbols')
     .required('Role Type is required'),
   displayName: Yup.string()
     .min(3, 'Minimum 3 symbols')
@@ -108,13 +108,15 @@ function UserRole() {
 
     var newList = []
     for (let i = 0; i < perList.length; i++) {
-      newList.push({
-        id: perList[i].id,
-        permissionType: perList[i].permissionType,
-        displayName: perList[i].displayName,
-        active: perList[i].active,
-        selected: false
-      })
+      if (perList[i].active) {
+        newList.push({
+          id: perList[i].id,
+          permissionType: perList[i].permissionType,
+          displayName: perList[i].displayName,
+          active: perList[i].active,
+          selected: false
+        })
+      }
     }
     return newList;
   }
@@ -348,7 +350,7 @@ function UserRole() {
         <button className={row.active ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger'} onClick={async () => { await updateStatus(row.id, !row.active) }}>{row.active ? 'Active' : 'Inactive'}</button>
       </td>
       <td className='text-center'>
-        <button className='btn btn-sm btn-primary ml-3' onClick={() => updateValues(row)}>Edit</button>
+        <button className='btn btn-sm btn-info ml-3' onClick={() => updateValues(row)}>Edit</button>
       </td>
     </tr>
   })
@@ -379,7 +381,7 @@ function UserRole() {
       <div className="col-md-12">
         <div className="white-bg">
           <div className="float-right">
-            {!showRoleForm && (<button className="btn btn-primary mb-3" type="submit" data-aos="fade-up" data-aos-easing="ease-out-cubic" onClick={openRoleForm}>Add Role</button>)}
+            {!showRoleForm && (<button className="btn btn-sm btn-info mb-3" type="submit" data-aos="fade-up" data-aos-easing="ease-out-cubic" onClick={openRoleForm}>Add Role</button>)}
           </div>
           {showRoleForm && (
             <div data-aos="fade-up" data-aos-easing="ease-out-cubic" data-aos-duration="1500" style={{ backgroundColor: 'white', padding: '20px' }}>
@@ -499,7 +501,7 @@ function UserRole() {
                         data-aos-duration="2000"
                         type='submit'
                         id='sign_in_submit'
-                        className='btn btn-info'
+                        className='btn btn-sm btn-info'
                         disabled={formik.isSubmitting || !formik.isValid}
                       >
                         {!loading && <span className='indicator-label'>Save</span>}
@@ -510,7 +512,7 @@ function UserRole() {
                           </span>
                         )}
                       </button>
-                      <button className='btn btn-danger ml-4' type='button' onClick={cancelForm}>Cancel</button>
+                      <button className='btn btn-sm btn-danger ml-4' type='button' onClick={cancelForm}>Cancel</button>
                     </div>
                   </div>
                 </div>

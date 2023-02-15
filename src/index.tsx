@@ -6,11 +6,11 @@ import axios from 'axios';
 
 import 'bootstrap/dist/css/bootstrap.css';
 import "bootstrap";
-import { setupAxios } from './app/modules/auth/core/AuthHelpers';
 // import { QueryClient, QueryClientProvider } from 'react-query';
 // import { ReactQueryDevtools } from 'react-query/devtools'
 import { AppRoutes } from './app/routing/AppRoutes';
 import { AuthProvider } from './app/modules/auth/core/Auth';
+import { setupAxios } from './app/services/InitializeAxios';
 
 setupAxios(axios)
 
