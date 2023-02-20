@@ -1,8 +1,7 @@
 import React, { useEffect } from 'react'
-import { useHeaderContext, useUpdateHeaderContext } from '../../../../contexts/HeaderContext'
+import { useUpdateHeaderContext } from '../../../../contexts/HeaderContext'
 
 function GeneratePsid() {
-  const headerContext = useHeaderContext();
   const updateHeaderContext = useUpdateHeaderContext()
 
   useEffect(() => {
