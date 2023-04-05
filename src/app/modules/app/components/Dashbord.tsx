@@ -24,6 +24,10 @@ export default function Dashbord() {
         updateHeaderContext({pageTitle: 'Dasboard'})
       }, [])
 
+    useEffect(() => {
+        prepareStats()
+    }, [stats])
+
     const _initFilters = () => {
         setFilter({
             startDate: _newDate,
@@ -51,9 +55,8 @@ export default function Dashbord() {
         const response = await getDashboardStats(payload)
         if (response.status === 200) {
             console.log(response.data.content[0]);
-            
-            setStats(response.data.content?.length ? response.data.content : [])
-            prepareStats()
+            const stats = response.data.content?.length ? response.data.content : []
+            setStats(stats)
         }
     }
 
@@ -68,7 +71,6 @@ export default function Dashbord() {
             })
             // totalRevenue = totalRevenue;
         }
-        console.log(stats);
         setTotalTransactions(totalTransactions);
         setTotalRevenue(totalRevenue);
     }

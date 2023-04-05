@@ -10,9 +10,9 @@ import { HeaderContext, HeaderProvider } from '../contexts/HeaderContext';
 // setupAxios(axios)
 
 export default function AppLayout() {
-    const { auth, logout, setCurrentUser } = useAuth()
+    const { auth, logout } = useAuth()
 
-    const pageTitle = 'Page Title';
+    // const pageTitle = 'Page Title';
     const { pathname } = useLocation();
     const pageVariants = {
         initial: {
@@ -65,11 +65,6 @@ export default function AppLayout() {
         })
         interfaceList = interfaceList.sort((a, b) => (a.sequence < b.sequence) ? -1 : 1);
         setMenuLinks(interfaceList)
-        // role.menuLinks = interfaceList;
-        // const nAuth: any = auth;
-        // nAuth.role = role
-        // setCurrentUser(nAuth);
-        // console.log(interfaceList);
     }
 
     const menuClick = (menuType: string, menuObj: any, index: number, pid = 0) => {
