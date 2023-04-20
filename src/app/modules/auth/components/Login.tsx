@@ -20,8 +20,8 @@ const loginSchema = Yup.object().shape({
   })
 
   const initialValues = {
-    email: '03224444010',
-    password: '12345678',
+    email: '',
+    password: '',
   }
 
 function Login () {
@@ -110,9 +110,9 @@ function Login () {
                                 )
                             }
                         </div>
-                        <div className="col-sm-12 no-padding payzen-formgroup">
+                        {/* <div className="col-sm-12 no-padding payzen-formgroup">
                             <Link className='forgot-password-payzen' to='/auth/forgot-password'>Forgot Your Password?</Link>
-                        </div>
+                        </div> */}
                         <div className="clearfix"></div>
                         <div className="col-sm-12 no-padding">
                             <button 
@@ -134,11 +134,11 @@ function Login () {
                             </button>
                             
                         </div>
-                        <div className="col-sm-12 no-padding">
+                        {/* <div className="col-sm-12 no-padding">
                             <label className="payzen-label">Need an account? 
                                 <Link to="/auth/register">REGISTER</Link>
                             </label>
-                        </div>    
+                        </div>     */}
                     </form>
                 </div>
                 {/* <div className="offset-md-2 col-md-8">

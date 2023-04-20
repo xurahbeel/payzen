@@ -3,16 +3,17 @@ import React, { useEffect, useState, useMemo } from 'react'
 import { useUpdateHeaderContext } from '../../../../contexts/HeaderContext'
 import { dt } from '../../../../helpers/AppHelpers'
 import { getCompanies, getCompanyServices, getPaymentTransactions } from '../../../../services/PsidService'
-// import { useTable } from 'react-table'
-// import { COLUMNS } from '../../../../utils/table/Column'
-// import MOCK_DATA from '../../../../utils/table/MockData.json'
 import { ICompany, ICompanyService, IPaymentTransactionResponse, IPsidFilter } from '../../models/interfaces'
-// import '../../../../utils/table/table.css'
 import AppTable from '../table'
 import Pagination from '../table/pagination'
+import { useAuth } from '../../../auth/core/Auth'
 
 function PaymentTransaction() {
     const COLUMNS = [
+        {
+            Header: "S.No.",
+            accessor: "srno",
+        },
         {
           Header: "PSID",
           accessor: "consumerNumber",
@@ -58,7 +59,7 @@ function PaymentTransaction() {
           accessor: "pitbAmount",
         },
         {
-          Header: "RUDA charges",
+          Header: "Challan Amount",
           accessor: "rudaAmount",
         },
         {
@@ -68,6 +69,7 @@ function PaymentTransaction() {
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const columns: any = useMemo(() => COLUMNS, [])
+    const {auth} = useAuth()
     // const data = useMemo(() => MOCK_DATA, [])
     const updateHeaderContext = useUpdateHeaderContext()
     const _newDate = useMemo(() => moment(new Date()).format(dt.dbDateFormat), []);
@@ -106,20 +108,11 @@ function PaymentTransaction() {
         // console.log('useEffect :', filter)
         getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [currentPage])
+    }, [filter])
 
-    // const _initFilter = () => {
-    //     const _newDate = moment(new Date()).format(dt.dbDateFormat);
-    //     setFilter({
-    //         startDate: _newDate,
-    //         endDate: _newDate,
-    //         companyId: '0',
-    //         serviceId: '0',
-    //         pageIndex: currentPage-1,
-    //         pageSize: 10,
-    //         search: ''
-    //     })
-    // }
+    // useEffect(()=> {
+    //     console.log(auth?.role);
+    // }, [paymentTransaction])
 
     
 
@@ -139,17 +132,19 @@ function PaymentTransaction() {
             const { content, totalAmount, totalRecord } = response.data
             const paymentTransactionObj: IPaymentTransactionResponse = content[0];
             setPaymentTransaction(paymentTransactionObj)
-            console.log(totalAmount);
+            let rowData = paymentTransactionObj ? paymentTransactionObj?.paymentTransactionResponseList : [];
+            rowData = rowData.map((rd: any, i) => {
+                rd.srno = i+1;
+                return rd
+            })
             setPageData((prevState: any) => ({
                 ...prevState,
                 isLoading: false,
-                rowData: paymentTransactionObj ? paymentTransactionObj?.paymentTransactionResponseList : [],
+                rowData: rowData,
                 totalPages: 10,
                 totalRows: Number(totalRecord),
             }));
         }
-        
-        
     }
 
     // OnChange Handler
@@ -194,7 +189,30 @@ function PaymentTransaction() {
         setFilter((filter: any) => ({ ...filter, pageIndex: page-1 }))
     }
 
+    const onLoadPageItems = (pageItem: number) => {
+        setCurrentPage(1);
+        setFilter((filter: any) => ({ ...filter, pageSize: pageItem, pageIndex: 0 }))
+    }
+
     
+    function exportExcel(): void {
+        if (pageData.totalRows > 0) {
+            const payload = {
+                startDate: filter.startDate,
+                endDate: filter.endDate,
+                companyId: filter.companyId,
+                serviceId: filter.serviceId,
+                search: -1,
+                totalItems: pageData.totalRows
+            }
+
+            const userName:any = auth?.username;
+            console.log("Token", userName);
+            window.location.assign(process.env.REACT_APP_API_URL+ '/reporting/download/paymentTransactions/' + payload.startDate +
+                '/' + payload.endDate + '/' + payload.serviceId + '/' + payload.companyId + '/' + payload.search + '/' + payload.totalItems + '/' + btoa(userName));
+        }
+    }
+
     return (
         <div className="dashboard-middle-content">
             <div className="card mb-5 p-3">
@@ -232,25 +250,55 @@ function PaymentTransaction() {
                     
                     </div>
                     <div className="col-md-3">
-                        <button className="mt-8 dashboard-filter-buttongrey" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">Download Excel</button>
+                        <button className="mt-8 dashboard-filter-buttongrey" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={exportExcel}>Download Excel</button>
                     </div>
 
                 </div>
             </div>
             { pageData?.rowData && (
                 <div className="card p-3">
-                <AppTable
-                    columns={columns}
-                    data={pageData.rowData}
-                    isLoading={pageData.isLoading}
+                    <AppTable
+                        columns={columns}
+                        data={pageData.rowData}
+                        isLoading={pageData.isLoading}
+                        />
+                    <Pagination
+                        totalRows={pageData.totalRows}
+                        pageChangeHandler={setPageIndex}
+                        rowsPerPage={filter.pageSize}
+                        currentPage={currentPage}
+                        pageItemChangeHandler={onLoadPageItems}
                     />
-                <Pagination
-                    totalRows={pageData.totalRows}
-                    pageChangeHandler={setPageIndex}
-                    rowsPerPage={10}
-                    currentPage={currentPage}
-                />
-            </div>
+                    <div className="row no___margin">
+                    <div className="col-md-6">
+                        <div>
+                            <span><b>Total Charges : </b>{ paymentTransaction?.companyTotalAmount } PKR</span>
+                        </div>
+                        <div v-if="!isRudaAdmin">
+                            <span><b>PITB Total Charges :</b> { paymentTransaction?.pitbTotalAmount } PKR</span>
+                        </div>
+                        <div v-if="!isRudaAdmin">
+                            <span><b>1-Link Total Charges :</b> { paymentTransaction?.link1TotalAmount } PKR </span>
+                        </div>
+                    </div>
+                        { paymentTransaction?.shouldShowBankInfo && (
+                            <div className="col-md-6">
+                                <div>
+                                    <span><b>Account Title : </b>{ paymentTransaction?.accountTitle }</span>
+                                </div>
+                                <div>
+                                    <span><b>Account Number :</b> { paymentTransaction?.accountNumber }</span>
+                                </div>
+                                <div>
+                                    <span><b>IBAN :</b> { paymentTransaction?.iban }</span>
+                                </div>
+                                <div>
+                                    <span><b>Bank Name :</b> { paymentTransaction?.bank }</span>
+                                </div>
+                            </div>
+                        ) }
+                    </div>
+                </div>
             )}
       </div>
     )

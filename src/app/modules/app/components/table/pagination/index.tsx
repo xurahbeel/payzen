@@ -6,6 +6,7 @@ const Pagination = ({
     totalRows,
     rowsPerPage,
     currentPage,
+    pageItemChangeHandler
   }: any) => {
     // Calculating max number of pages
   const noOfPages = Math.ceil(totalRows / rowsPerPage);
@@ -30,6 +31,7 @@ const Pagination = ({
   const onNextPage = () => pageChangeHandler(currentPage + 1);
   const onPrevPage = () => pageChangeHandler(currentPage - 1);
   const onPageSelect = (pageNo:number) => pageChangeHandler(pageNo);
+  const pageItemsChange = (event: any) => { pageItemChangeHandler(event.target.value) }
 
   // Disable previous and next buttons in the first and last page
   // respectively
@@ -70,7 +72,14 @@ const Pagination = ({
       {noOfPages > 1 ? (
         <div className={styles.pagination}>
           <div className={styles.pageInfo}>
-            Showing {pageFirstRecord} - {pageLastRecord} of {totalRows}
+            <select id="pageItems" onChange={pageItemsChange}>
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+            &nbsp;
+            Showing {pageFirstRecord} - {currentPage * rowsPerPage} of {totalRows}
           </div>
           <div className={styles.pagebuttons}>
             <button

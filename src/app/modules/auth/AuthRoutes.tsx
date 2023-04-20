@@ -8,7 +8,7 @@ const AuthRoutes = () => (
   <Routes>
     <Route element={<AuthLayout />}>
       <Route path='login' element={<Login />} />
-      <Route path='register' element={<Registration />} />
+      {/* <Route path='register' element={<Registration />} /> */}
       {/* <Route path='forgot-password' element={<ForgotPassword />} /> */}
       <Route index element={<Login />} />
     </Route>
