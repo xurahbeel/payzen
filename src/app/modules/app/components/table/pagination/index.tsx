@@ -69,7 +69,7 @@ const Pagination = ({
 
   return (
     <>
-      {noOfPages > 1 ? (
+      {noOfPages > 0 ? (
         <div className={styles.pagination}>
           <div className={styles.pageInfo}>
             <select id="pageItems" onChange={pageItemsChange}>
@@ -79,7 +79,7 @@ const Pagination = ({
               <option value="100">100</option>
             </select>
             &nbsp;
-            Showing {pageFirstRecord} - {currentPage * rowsPerPage} of {totalRows}
+            Showing {pageFirstRecord} - {totalRows < (currentPage * rowsPerPage) ? totalRows : (currentPage * rowsPerPage)} of {totalRows}
           </div>
           <div className={styles.pagebuttons}>
             <button

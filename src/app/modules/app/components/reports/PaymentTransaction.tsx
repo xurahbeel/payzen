@@ -86,6 +86,7 @@ function PaymentTransaction() {
         totalRows: 0,
     })
     const [currentPage, setCurrentPage] = useState(1)
+    const [pageSize, setPageSize] = useState(10);
     const [companies, setCompanies] = useState<ICompany[]>([])
     const [companyServices, setCompanyServices] = useState<ICompanyService[]>([])
     const [filter, setFilter] = useState<IPsidFilter>({
@@ -94,7 +95,7 @@ function PaymentTransaction() {
         companyId: '0',
         serviceId: '0',
         pageIndex: currentPage-1,
-        pageSize: 10,
+        pageSize: pageSize,
         search: '',
         paymentStatus: 'PAID'
     })
@@ -102,13 +103,14 @@ function PaymentTransaction() {
     useEffect(() => {
         updateHeaderContext({pageTitle: 'Payment Transactions'})
         getCompanyList()
+        getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(()=> {
         getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [filter])
+    }, [pageSize])
 
     // useEffect(()=> {
     //     console.log(auth?.role?.roleType);
@@ -204,6 +206,7 @@ function PaymentTransaction() {
 
     const onLoadPageItems = (pageItem: number) => {
         setCurrentPage(1);
+        setPageSize(pageItem);
         setFilter((filter: any) => ({ ...filter, pageSize: pageItem, pageIndex: 0 }))
     }
 
