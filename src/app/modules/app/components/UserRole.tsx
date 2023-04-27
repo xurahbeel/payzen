@@ -327,7 +327,7 @@ function UserRole() {
     currentSelectedInterfaces[indexInt] = newInterface;
     // console.log("new Interface Obj ", currentSelectedInterfaces);
     setSelectedInterfaces(currentSelectedInterfaces);
-    console.log(currentSelectedInterfaces);
+    // console.log(currentSelectedInterfaces);
   }
 
   const updateInterfacesCheckbox = (index: number, interfaceObj: any) => {
@@ -335,7 +335,7 @@ function UserRole() {
     interfaceObj.selected = !interfaceObj.selected
     interfaces[index] = interfaceObj
     setSelectedInterfaces(interfaces);
-    console.log(interfaces);
+    // console.log(interfaces);
   }
 
 

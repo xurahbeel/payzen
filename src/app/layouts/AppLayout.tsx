@@ -68,7 +68,7 @@ export default function AppLayout() {
     }
 
     const menuClick = (menuType: string, menuObj: any, index: number, pid = 0) => {
-        console.log(menuType);
+        // console.log(menuType);
         const menu = menuObj;
         const menuLinkList = menuLinks;
         if (menuType === 'parent') {

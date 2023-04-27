@@ -9,7 +9,8 @@ import Pagination from '../table/pagination'
 import { useAuth } from '../../../auth/core/Auth'
 
 function PaymentTransaction() {
-    const COLUMNS = [
+    const { auth } = useAuth()
+    let COLUMNS = [
         {
             Header: "S.No.",
             accessor: "srno",
@@ -55,24 +56,29 @@ function PaymentTransaction() {
           accessor: "transactionTime",
         },
         {
-          Header: "PITB charges",
-          accessor: "pitbAmount",
-        },
-        {
           Header: "Challan Amount",
           accessor: "rudaAmount",
-        },
-        {
-          Header: "1-link charges",
-          accessor: "link1Amount",
-        },
+        }
     ];
+    if (['ROLE_PITB_ADMIN','ROLE_ADMIN', 'PITB_FINANCE'].includes(auth?.role?.roleType)) {
+        COLUMNS.push({
+            Header: "PITB charges",
+            accessor: "pitbAmount",
+        })
+        COLUMNS.push({
+            Header: "1-link charges",
+            accessor: "link1Amount",
+        })
+    }
+    
+    
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    const columns: any = useMemo(() => COLUMNS, [])
-    const {auth} = useAuth()
+    let columns: any = useMemo(() => COLUMNS, [])
+    
     // const data = useMemo(() => MOCK_DATA, [])
     const updateHeaderContext = useUpdateHeaderContext()
     const _newDate = useMemo(() => moment(new Date()).format(dt.dbDateFormat), []);
+    // const [columns, setColumns] = useState(COLUMNS);
     const [pageData, setPageData] = useState<any>({
         rowData: [],
         isLoading: false,
@@ -93,32 +99,39 @@ function PaymentTransaction() {
         paymentStatus: 'PAID'
     })
     const [paymentTransaction, setPaymentTransaction] = useState<IPaymentTransactionResponse>()
-    // const [startDate, setStartDate] = useState('')
-    // const [endDate, setEndDate] = useState('')
-    // const [company, setCompany] = useState<ICompany>()
-    // const [service, setService] = useState<ICompanyService>()
     useEffect(() => {
-        // console.log(paymentTransaction);
         updateHeaderContext({pageTitle: 'Payment Transactions'})
         getCompanyList()
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(()=> {
-        // console.log('useEffect :', filter)
         getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filter])
 
     // useEffect(()=> {
-    //     console.log(auth?.role);
+    //     console.log(auth?.role?.roleType);
     // }, [paymentTransaction])
+
+    const showCompanyDropdown = ():boolean => {
+        return ['ROLE_PITB_ADMIN','ROLE_ADMIN', 'PITB_FINANCE'].includes(auth?.role?.roleType);
+    }
+
+    const isDepartmentAdmin = (): boolean => {
+        return auth?.role?.roleType == 'ROLE_DEPARTMENT_ADMIN';
+    }
 
     
 
     const getCompanyList = async () => {
-        const response = await getCompanies();
-        setCompanies(response)
+        if (auth?.role.roleType == 'ROLE_DEPARTMENT_ADMIN') {
+            getCompanyServiceList(auth?.companyId);
+        } else {
+            const response = await getCompanies();
+            setCompanies(response)
+        }
+        
     }
 
     const getCompanyServiceList = async (companyId: number) => {
@@ -226,15 +239,18 @@ function PaymentTransaction() {
                         <label className="filter-label">End date</label>
                         <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.endDate || ''} onChange={onChangeEndDate} />
                     </div>
-                    <div className="col-md-3" v-if="getUserRole == 'ROLE_ADMIN' || getUserRole == 'PITB_FINANCE'">
-                        <label className="filter-label">Company</label>
-                        <select className='form-control' onChange={companyChangeHandler}>
-                            <option value="">All Companies</option>
-                            {
-                                companies.map((c: ICompany) =>(<option key={c.getId()} value={c.getId()}>{c.getCompanyName()}</option>))
-                            }
-                        </select>
-                    </div>
+                    { showCompanyDropdown() && (
+                        <div className="col-md-3">
+                            <label className="filter-label">Company</label>
+                            <select className='form-control' onChange={companyChangeHandler}>
+                                <option value="">All Companies</option>
+                                {
+                                    companies.map((c: ICompany) =>(<option key={c.getId()} value={c.getId()}>{c.getCompanyName()}</option>))
+                                }
+                            </select>
+                        </div>
+                    ) }
+                    
                     <div className="col-md-3">
                         <label className="filter-label">Services</label>
                         <select className='form-control' onChange={serviceChangeHandler}>
@@ -274,12 +290,17 @@ function PaymentTransaction() {
                         <div>
                             <span><b>Total Charges : </b>{ paymentTransaction?.companyTotalAmount } PKR</span>
                         </div>
-                        <div v-if="!isRudaAdmin">
-                            <span><b>PITB Total Charges :</b> { paymentTransaction?.pitbTotalAmount } PKR</span>
-                        </div>
-                        <div v-if="!isRudaAdmin">
-                            <span><b>1-Link Total Charges :</b> { paymentTransaction?.link1TotalAmount } PKR </span>
-                        </div>
+                        { !isDepartmentAdmin() && (
+                            <div>
+                                <div>
+                                    <span><b>PITB Total Charges :</b> { paymentTransaction?.pitbTotalAmount } PKR</span>
+                                </div>
+                                <div>
+                                    <span><b>1-Link Total Charges :</b> { paymentTransaction?.link1TotalAmount } PKR </span>
+                                </div>
+                            </div>
+                        ) }
+                        
                     </div>
                         { paymentTransaction?.shouldShowBankInfo && (
                             <div className="col-md-6">
@@ -305,5 +326,7 @@ function PaymentTransaction() {
 }
 
 export default PaymentTransaction
+
+
 
 
