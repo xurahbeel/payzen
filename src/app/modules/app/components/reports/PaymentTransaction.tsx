@@ -110,7 +110,7 @@ function PaymentTransaction() {
     useEffect(()=> {
         getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [pageSize])
+    }, [currentPage])
 
     // useEffect(()=> {
     //     console.log(auth?.role?.roleType);
@@ -152,6 +152,9 @@ function PaymentTransaction() {
                 rd.srno = i+1;
                 return rd
             })
+            if (Number(totalRecord) <= filter.pageSize) {
+                setCurrentPage(1);
+            }
             setPageData((prevState: any) => ({
                 ...prevState,
                 isLoading: false,
@@ -165,11 +168,13 @@ function PaymentTransaction() {
     // OnChange Handler
 
     const onChangeStartDate = (e: any) => {
-        setFilter((filter: any) => ({ ...filter, startDate: e.target.value }))
+        // setCurrentPage(1);
+        setFilter((filter: any) => ({ ...filter, startDate: e.target.value, pageIndex: 0 }))
     }
 
     const onChangeEndDate = (e: any) => {
-        setFilter((filter: any) => ({ ...filter, endDate: e.target.value }))
+        // setCurrentPage(1);
+        setFilter((filter: any) => ({ ...filter, endDate: e.target.value, pageIndex: 0 }))
     }
 
     const companyChangeHandler = (e: any) => {
@@ -182,7 +187,8 @@ function PaymentTransaction() {
         } else {
             setCompanyServices([])
         }
-        setFilter((filter: any) => ({ ...filter, companyId }))
+        // setCurrentPage(1);
+        setFilter((filter: any) => ({ ...filter, companyId, pageIndex: 0 }))
     }
 
     const serviceChangeHandler = (e: any) => {
@@ -191,12 +197,9 @@ function PaymentTransaction() {
             // const service = companyServices.find(s => s.getId() === e.target.value);
             serviceId = e.target.value
             // setService(service)
-        } else {
-            // setService(undefined)
-            setCompanyServices([])
-        }
-    
-        setFilter((filter: any) => ({ ...filter, serviceId }))
+        } 
+        // setCurrentPage(1);
+        setFilter((filter: any) => ({ ...filter, serviceId, pageIndex: 0 }))
     }
 
     const setPageIndex = (page: number) => {
