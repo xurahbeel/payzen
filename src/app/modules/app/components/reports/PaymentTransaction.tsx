@@ -168,12 +168,12 @@ function PaymentTransaction() {
     // OnChange Handler
 
     const onChangeStartDate = (e: any) => {
-        // setCurrentPage(1);
+        setCurrentPage(1);
         setFilter((filter: any) => ({ ...filter, startDate: e.target.value, pageIndex: 0 }))
     }
 
     const onChangeEndDate = (e: any) => {
-        // setCurrentPage(1);
+        setCurrentPage(1);
         setFilter((filter: any) => ({ ...filter, endDate: e.target.value, pageIndex: 0 }))
     }
 
@@ -187,7 +187,7 @@ function PaymentTransaction() {
         } else {
             setCompanyServices([])
         }
-        // setCurrentPage(1);
+        setCurrentPage(1);
         setFilter((filter: any) => ({ ...filter, companyId, pageIndex: 0 }))
     }
 
@@ -198,7 +198,7 @@ function PaymentTransaction() {
             serviceId = e.target.value
             // setService(service)
         } 
-        // setCurrentPage(1);
+        setCurrentPage(1);
         setFilter((filter: any) => ({ ...filter, serviceId, pageIndex: 0 }))
     }
 
