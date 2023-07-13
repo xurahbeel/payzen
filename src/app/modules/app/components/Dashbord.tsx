@@ -21,7 +21,7 @@ export default function Dashbord() {
         getStats();
         // eslint-disable-next-line react-hooks/exhaustive-deps
         
-        updateHeaderContext({pageTitle: 'Dasboard'})
+        updateHeaderContext({pageTitle: 'Dashboard'})
       }, [])
 
     useEffect(() => {
