@@ -149,7 +149,7 @@ function PaymentTransaction() {
             setPaymentTransaction(paymentTransactionObj)
             let rowData = paymentTransactionObj ? paymentTransactionObj?.paymentTransactionResponseList : [];
             rowData = rowData.map((rd: any, i) => {
-                rd.srno = i+1;
+                rd.srno = ((currentPage - 1)*pageSize) +i+1;
                 return rd
             })
             if (Number(totalRecord) <= filter.pageSize) {
@@ -231,6 +231,11 @@ function PaymentTransaction() {
                 '/' + payload.endDate + '/' + payload.serviceId + '/' + payload.companyId + '/' + payload.search + '/' + payload.totalItems + '/' + btoa(userName));
         }
     }
+
+    //keep an eye on table pagination. If Page size changes. function will be called
+    useEffect(()=>{
+        getReportData()
+    }, [pageSize])
 
     return (
         <div className="dashboard-middle-content">
