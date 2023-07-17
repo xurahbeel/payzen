@@ -7,10 +7,16 @@ import { getCompanies, getCompanyServices, getPsidList } from '../../../../servi
 import AppTable from '../table';
 import Pagination from '../table/pagination';
 import { useUpdateHeaderContext } from '../../../../contexts/HeaderContext';
+import { useAuth } from '../../../auth/core/Auth'
 
 function PsidList() {
+    const { auth } = useAuth()
 
   const COLUMNS = [
+      {
+        Header: "S.No.",
+        accessor: "srno",
+      },
       {
         Header: "Challan #",
         accessor: "challanNumber",
@@ -57,6 +63,7 @@ function PsidList() {
       totalRows: 0,
   })
   const [currentPage, setCurrentPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10);
   const [companies, setCompanies] = useState<ICompany[]>([])
   const [companyServices, setCompanyServices] = useState<ICompanyService[]>([])
   const [filter, setFilter] = useState<IPsidFilter>({
@@ -75,12 +82,18 @@ function PsidList() {
   useEffect(() => {
         updateHeaderContext({pageTitle: 'Psid List'})
         getCompanyList()
+        getReportData()
   }, []);
 
   useEffect(()=> {
       // console.log('useEffect :', filter)
       getReportData()
   }, [currentPage])
+
+  //keep an eye on table pagination. If Page size changes. function will be called
+  useEffect(()=>{
+    getReportData()
+}, [pageSize])
 
   const getCompanyList = async () => {
     const response = await getCompanies();
@@ -100,12 +113,13 @@ function PsidList() {
         const { content, totalAmount, totalRecord } = response.data
         const psidObj: IPsidResponse[] = content;
         setPsid(psidObj)
-        // console.log(totalAmount);
+        console.log(psidObj);
         setPageData((prevState: any) => ({
             ...prevState,
             isLoading: false,
-            rowData: psidObj ? psidObj.map(p => {
-              p.isExpired = p.isExpired ? 'Yes' : 'No';
+            rowData: psidObj ? psidObj.map((p:any,i) => {
+                p.srno = ((currentPage - 1)*pageSize) +i+1;
+                p.isExpired = p.isExpired ? 'Yes' : 'No';
               return p
             }) : [],
             totalPages: 10,
@@ -119,10 +133,12 @@ function PsidList() {
   // OnChange Handler
 
   const onChangeStartDate = (e: any) => {
+      setCurrentPage(1);
       setFilter((filter: any) => ({ ...filter, startDate: e.target.value }))
   }
 
   const onChangeEndDate = (e: any) => {
+      setCurrentPage(1);
       setFilter((filter: any) => ({ ...filter, endDate: e.target.value }))
   }
 
@@ -134,6 +150,7 @@ function PsidList() {
       } else {
           setCompanyServices([])
       }
+      setCurrentPage(1);
       setFilter((filter: any) => ({ ...filter, companyId }))
   }
 
@@ -144,12 +161,13 @@ function PsidList() {
       } else {
           setCompanyServices([])
       }
-
+      setCurrentPage(1);
       setFilter((filter: any) => ({ ...filter, serviceId }))
   }
 
   const statusChangeHandler = (e: any) => {
     const paymentStatus = e.target.value;
+    setCurrentPage(1);
     setFilter((filter: any) => ({ ...filter, paymentStatus }))
   }
 
@@ -158,6 +176,29 @@ function PsidList() {
       setFilter((filter: any) => ({ ...filter, pageIndex: page-1 }))
   }
 
+  const onLoadPageItems = (pageItem: number) => {
+        setCurrentPage(1);
+        setPageSize(pageItem);
+        setFilter((filter: any) => ({ ...filter, pageSize: pageItem, pageIndex: 0 }))
+    }
+
+function exportExcel(): void {
+        if (pageData.totalRows > 0) {
+            const payload = {
+                startDate: filter.startDate,
+                endDate: filter.endDate,
+                companyId: filter.companyId,
+                serviceId: filter.serviceId,
+                search: -1,
+                totalItems: pageData.totalRows
+            }
+
+            const userName:any = auth?.username;
+            console.log("Token", userName);
+            window.location.assign(process.env.REACT_APP_API_URL+ '/reporting/download/psids/' + payload.startDate +
+                '/' + payload.endDate + '/' + payload.serviceId + '/' + payload.companyId + '/' + payload.search + '/' + payload.totalItems + '/' + btoa(userName));
+        }
+    }
 
   return (
     <div className="dashboard-middle-content">
@@ -203,9 +244,10 @@ function PsidList() {
                         <button className="mt-8 dashboard-filter-buttonblue" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={getReportData}>Filter</button>
                     
                     </div>
-                    <div className="col-md-3">
-                        <button className="mt-8 dashboard-filter-buttongrey" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">Download Excel</button>
-                    </div>
+                    {/* Download button */}
+                    {/* <div className="col-md-3">
+                        <button className="mt-8 dashboard-filter-buttongrey" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={exportExcel}>Download Excel</button>
+                    </div> */}
 
                 </div>
             </div>
@@ -219,8 +261,9 @@ function PsidList() {
                 <Pagination
                     totalRows={pageData.totalRows}
                     pageChangeHandler={setPageIndex}
-                    rowsPerPage={10}
+                    rowsPerPage={filter.pageSize}
                     currentPage={currentPage}
+                    pageItemChangeHandler={onLoadPageItems}
                 />
             </div>
             )}
