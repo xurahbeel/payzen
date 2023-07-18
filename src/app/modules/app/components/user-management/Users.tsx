@@ -375,7 +375,7 @@ function Users() {
                 </div>
             </div>
             {!showForm && (
-                <div className='mt-5' data-aos="fade-down" data-aos-easing="ease-out-cubic" data-aos-duration="1500" style={{ margin: '20px' }}>
+                <div className='mt-5 table-responsive' data-aos="fade-down" data-aos-easing="ease-out-cubic" data-aos-duration="1500" style={{ margin: '20px' }}>
                     <table>
                         <thead>
                             <tr>
