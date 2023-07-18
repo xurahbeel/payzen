@@ -144,26 +144,35 @@
       text-align: center;
     }
     .dashboard-filter-buttonblue{
-      height: 30px;
+      /* height: 30px; */
+      height: 35% ;
+      width: 60%;
       border-radius: 4px;
       background: #7d37de;
-      text-align: center;
+      /* text-align: center; */
+      display: flex;
+      justify-content: center;
+      align-items: center;
       color: #fff !important;
       font-size: 14px;
       border: none;
       margin-right: 20px;
-      padding: 0 60px;
+      padding: 15px 10px;
       margin-top: 35px;
     }
     .dashboard-filter-buttongrey{
-      height: 30px;
+      height: 35% ;
+      width: 80%;
       border-radius: 4px;
       background: #797979;
-      text-align: center;
+      /* text-align: center; */
+      display: flex;
+      justify-content: center;
+      align-items: center;
       color: #fff !important;
       font-size: 14px;
       border: none;
-      padding: 0 60px;
+      padding: 15px 10px;
       margin-right: 20px;
       margin-top: 35px;
     }
@@ -311,6 +320,15 @@
 @media (max-width: 768px) {
   .page-content-wrapper{
     float: none;
+    .dashboard-filter-buttonblue{
+      /* height: 30px; */
+      height: 40% ;
+      width: 30%;
+    }
+    .dashboard-filter-buttongrey{
+      height: 40% ;
+      width: 40%;
+    }
   }
 .nav-bg {
     left: 0;
