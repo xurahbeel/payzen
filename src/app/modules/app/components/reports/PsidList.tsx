@@ -113,7 +113,7 @@ function PsidList() {
         const { content, totalAmount, totalRecord } = response.data
         const psidObj: IPsidResponse[] = content;
         setPsid(psidObj)
-        console.log(psidObj);
+        // console.log(psidObj);
         setPageData((prevState: any) => ({
             ...prevState,
             isLoading: false,
@@ -194,7 +194,7 @@ function exportExcel(): void {
             }
 
             const userName:any = auth?.username;
-            console.log("Token", userName);
+            // console.log("Token", userName);
             window.location.assign(process.env.REACT_APP_API_URL+ '/reporting/download/psids/' + payload.startDate +
                 '/' + payload.endDate + '/' + payload.serviceId + '/' + payload.companyId + '/' + payload.search + '/' + payload.totalItems + '/' + btoa(userName));
         }

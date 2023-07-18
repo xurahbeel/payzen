@@ -21,7 +21,7 @@ const AppTable = ({ columns, data, isLoading }: any) => {
       {isLoading ? (
         <Loader />
       ) : (
-        <>
+        <div className='table-responsive'>
           <table {...getTableProps()}>
             <thead>
               {headerGroups.map((headerGroup) => (
@@ -49,7 +49,7 @@ const AppTable = ({ columns, data, isLoading }: any) => {
               })}
             </tbody>
           </table>
-        </>
+        </div>
       )}
     </>
     )
