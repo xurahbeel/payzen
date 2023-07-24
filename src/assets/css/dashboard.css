@@ -143,6 +143,32 @@
     .dashboard-top-filter2{
       text-align: center;
     }
+
+    .dashboard-filter-buttonblue-main{
+      height: 30px;
+      border-radius: 4px;
+      background: #7d37de;
+      text-align: center;
+      color: #fff !important;
+      font-size: 14px;
+      border: none;
+      margin-right: 20px;
+      padding: 0 60px;
+      margin-top: 35px;
+    }
+    .dashboard-filter-buttongrey-main{
+      height: 30px;
+      border-radius: 4px;
+      background: #797979;
+      text-align: center;
+      color: #fff !important;
+      font-size: 14px;
+      border: none;
+      padding: 0 60px;
+      margin-right: 20px;
+      margin-top: 35px;
+    }
+
     .dashboard-filter-buttonblue{
       /* height: 30px; */
       height: 35% ;
