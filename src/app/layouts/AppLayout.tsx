@@ -122,7 +122,10 @@ export default function AppLayout() {
                     <div className="sidebar-wrapper">
                         <div className="sidebar-heading clearfix">
                             <div>
+                                <Link to="/app/dashboard">
                                 <img src="../../images/Logo.png" alt="logo" className="img-responsive" />
+                                </Link>
+                                
                             </div>
                         </div>
                         {links}

@@ -106,7 +106,7 @@ export default function Dashbord() {
             <div className="row">
                 <div className="col-md-4">
                     <div className="dashboard-dashboardboxes-main">
-                        <div className="services-heading">Number Of Transaction</div>
+                        <div className="services-heading">Number of Transaction</div>
                         <div className="dashboard-dashboardboxes">
                             <div data-aos="fade-left" data-aos-duration="2000" className="amount-trans">{totalTransactions.toString()}</div>
                             
