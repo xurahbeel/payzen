@@ -85,6 +85,7 @@ function PaymentTransaction() {
         totalPages: 10,
         totalRows: 0,
     })
+    const [totalAmount, setTotalAmount] = useState(0);
     const [currentPage, setCurrentPage] = useState(1)
     const [pageSize, setPageSize] = useState(10);
     const [companies, setCompanies] = useState<ICompany[]>([])
@@ -110,7 +111,7 @@ function PaymentTransaction() {
     useEffect(()=> {
         getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [currentPage])
+    }, [currentPage,totalAmount])
 
     // useEffect(()=> {
     //     console.log(auth?.role?.roleType);
@@ -145,7 +146,8 @@ function PaymentTransaction() {
         const response = await getPaymentTransactions(filter)
         if (response.status === 200) {
             const { content, totalAmount, totalRecord } = response.data
-            const paymentTransactionObj: IPaymentTransactionResponse = content[0];
+            setTotalAmount(totalAmount);            
+            const paymentTransactionObj: IPaymentTransactionResponse = content[0];            
             setPaymentTransaction(paymentTransactionObj)
             let rowData = paymentTransactionObj ? paymentTransactionObj?.paymentTransactionResponseList : [];
             rowData = rowData.map((rd: any, i) => {
@@ -298,6 +300,9 @@ function PaymentTransaction() {
                     />
                     <div className="row no___margin">
                     <div className="col-md-6">
+                        <div>
+                            <span><b>Total Amount : </b>{ totalAmount } PKR</span>
+                        </div>
                         <div>
                             <span><b>Total Charges : </b>{ paymentTransaction?.companyTotalAmount } PKR</span>
                         </div>
