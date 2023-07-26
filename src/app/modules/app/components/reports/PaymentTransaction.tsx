@@ -111,7 +111,7 @@ function PaymentTransaction() {
     useEffect(()=> {
         getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [currentPage,totalAmount])
+    }, [currentPage,totalAmount,pageSize])
 
     // useEffect(()=> {
     //     console.log(auth?.role?.roleType);
@@ -234,11 +234,6 @@ function PaymentTransaction() {
         }
     }
 
-    //keep an eye on table pagination. If Page size changes. function will be called
-    useEffect(()=>{
-        getReportData()
-    }, [pageSize])
-
     return (
         <div className="dashboard-middle-content">
             <div className="card mb-5 p-3">
@@ -300,11 +295,14 @@ function PaymentTransaction() {
                     />
                     <div className="row no___margin">
                     <div className="col-md-6">
+                        {
+                            (auth?.role.roleType === "ROLE_ADMIN" || auth?.role.roleType === "ROLE_PITB_ADMIN") && 
+                            <div>
+                                <span><b>Overall Charges : </b>{ totalAmount } PKR</span>
+                            </div>
+                        }
                         <div>
-                            <span><b>Total Amount : </b>{ totalAmount } PKR</span>
-                        </div>
-                        <div>
-                            <span><b>Total Charges : </b>{ paymentTransaction?.companyTotalAmount } PKR</span>
+                            <span><b>Company Charges : </b>{ paymentTransaction?.companyTotalAmount } PKR</span>
                         </div>
                         { !isDepartmentAdmin() && (
                             <div>
