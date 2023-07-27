@@ -82,18 +82,14 @@ function PsidList() {
   useEffect(() => {
         updateHeaderContext({pageTitle: 'Psid List'})
         getCompanyList()
-        getReportData()
   }, []);
 
+  //keep an eye on table pagination. If Page size changes. function will be called
   useEffect(()=> {
       // console.log('useEffect :', filter)
       getReportData()
-  }, [currentPage])
+  }, [currentPage, pageSize])
 
-  //keep an eye on table pagination. If Page size changes. function will be called
-  useEffect(()=>{
-    getReportData()
-}, [pageSize])
 
   const getCompanyList = async () => {
     const response = await getCompanies();

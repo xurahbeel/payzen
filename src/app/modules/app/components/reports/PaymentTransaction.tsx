@@ -104,14 +104,13 @@ function PaymentTransaction() {
     useEffect(() => {
         updateHeaderContext({pageTitle: 'Payment Transactions'})
         getCompanyList()
-        getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(()=> {
         getReportData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [currentPage,totalAmount,pageSize])
+    }, [currentPage,pageSize])
 
     // useEffect(()=> {
     //     console.log(auth?.role?.roleType);
