@@ -189,7 +189,11 @@ function PaymentTransaction() {
             setCompanyServices([])
         }
         setCurrentPage(1);
-        setFilter((filter: any) => ({ ...filter, companyId, pageIndex: 0 }))
+        setFilter((filter: any) => ({ ...filter, companyId, serviceId: '0', pageIndex: 0 }))
+    }
+
+    function onSearchChange(e: any) {
+        setFilter((filter: any) => ({ ...filter, search: e.target.value, pageIndex: 0 }))
     }
 
     const serviceChangeHandler = (e: any) => {
@@ -233,19 +237,18 @@ function PaymentTransaction() {
         }
     }
 
+    
+
     return (
         <div className="dashboard-middle-content">
             <div className="card mb-5 p-3">
                 <h6>Filters</h6>
                 <div className="row">
                     <div className="col-md-3">
-                        <label className="filter-label">Start date</label>
-                        <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.startDate || ''} onChange={onChangeStartDate} />
+                        <label className="filter-label">Search</label>
+                        <input className="form-control" type="text" value={filter?.search || ''} onChange={onSearchChange} placeholder='Consumer Number' />
                     </div>
-                    <div className="col-md-3">
-                        <label className="filter-label">End date</label>
-                        <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.endDate || ''} onChange={onChangeEndDate} />
-                    </div>
+                    
                     { showCompanyDropdown() && (
                         <div className="col-md-3">
                             <label className="filter-label">Company</label>
@@ -257,6 +260,8 @@ function PaymentTransaction() {
                             </select>
                         </div>
                     ) }
+
+                    { !showCompanyDropdown() && (<div className="col-md-3"></div>)}
                     
                     <div className="col-md-3">
                         <label className="filter-label">Services</label>
@@ -267,7 +272,15 @@ function PaymentTransaction() {
                             }
                         </select>
                     </div>
-                    <div className="col-md-6"></div>
+                    <div className="col-md-3"></div>
+                    <div className="col-md-3">
+                        <label className="filter-label">Start date</label>
+                        <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.startDate || ''} onChange={onChangeStartDate} />
+                    </div>
+                    <div className="col-md-3">
+                        <label className="filter-label">End date</label>
+                        <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.endDate || ''} onChange={onChangeEndDate} />
+                    </div>
                     <div className="col-md-3">
                         <button className="mt-8 dashboard-filter-buttonblue" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={getReportData}>Filter</button>
                     

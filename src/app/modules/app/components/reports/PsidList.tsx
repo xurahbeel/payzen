@@ -167,6 +167,10 @@ function PsidList() {
     setFilter((filter: any) => ({ ...filter, paymentStatus }))
   }
 
+  function onSearchChange(e: any) {
+    setFilter((filter: any) => ({ ...filter, search: e.target.value, pageIndex: 0 }))
+}
+
   const setPageIndex = (page: number) => {
       setCurrentPage(page);
       setFilter((filter: any) => ({ ...filter, pageIndex: page-1 }))
@@ -202,13 +206,10 @@ function exportExcel(): void {
                 <h6>Filters</h6>
                 <div className="row">
                     <div className="col-md-3">
-                        <label className="filter-label">Start date</label>
-                        <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.startDate || ''} onChange={onChangeStartDate} />
+                        <label className="filter-label">Search</label>
+                        <input className="form-control" type="text" value={filter?.search || ''} onChange={onSearchChange} placeholder='Consumer Number' />
                     </div>
-                    <div className="col-md-3">
-                        <label className="filter-label">End date</label>
-                        <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.endDate || ''} onChange={onChangeEndDate} />
-                    </div>
+                    
                     <div className="col-md-3" v-if="getUserRole == 'ROLE_ADMIN' || getUserRole == 'PITB_FINANCE'">
                         <label className="filter-label">Company</label>
                         <select className='form-control' onChange={companyChangeHandler}>
@@ -235,6 +236,14 @@ function exportExcel(): void {
                                 paymentStatus.map((ps: string) =>(<option key={ps} value={ps}>{ps}</option>))
                             }
                         </select>
+                    </div>
+                    <div className="col-md-3">
+                        <label className="filter-label">Start date</label>
+                        <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.startDate || ''} onChange={onChangeStartDate} />
+                    </div>
+                    <div className="col-md-3">
+                        <label className="filter-label">End date</label>
+                        <input className="dashboard-top-filter-input mb-2" type="date" value={filter?.endDate || ''} onChange={onChangeEndDate} />
                     </div>
                     <div className="col-md-3">
                         <button className="mt-8 dashboard-filter-buttonblue" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={getReportData}>Filter</button>
