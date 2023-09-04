@@ -166,6 +166,7 @@ export default function AppLayout() {
                                                     <i className="fa fa-user" aria-hidden="true"></i>
                                                 </div>
                                                 <div className="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+                                                    <Link to="/app/profile/update-password" className="list-group-item-action-main">Change Password</Link>
                                                     <span onClick={logout} className="list-group-item-action-main">Logout</span>
                                                 </div>
                                             </li>

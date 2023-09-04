@@ -11,6 +11,8 @@ import UserRole from '../modules/app/components/UserRole'
 import CompanyService from '../modules/app/components/utilities/CompanyService'
 import GeneratePsid from '../modules/app/components/utilities/GeneratePsid'
 import RegisteredRequest from '../modules/app/components/utilities/RegisteredRequest'
+import DailySettlment from '../modules/app/components/utilities/DailySettlment'
+import ChangePassword from '../modules/app/components/utilities/ChangePassword'
 
 const PrivateRoutes = () => (
   <Routes>
@@ -19,12 +21,14 @@ const PrivateRoutes = () => (
       <Route path='payment-transaction' element={<PaymentTransaction />} />
       <Route path='psid-list' element={<PsidList />} />
       <Route path='generate-psids' element={<GeneratePsid />} />
+      <Route path='daily-settlement' element={<DailySettlment />} />
       <Route path='compnay-services' element={<CompanyService />} />
       <Route path='registered-requests' element={<RegisteredRequest />} />
       <Route path='permissions' element={<UserPermissions />} />
       <Route path='interfaces' element={<UserInterfaces />} />
       <Route path='roles' element={<UserRole />} />
       <Route path='users' element={<Users />} />
+      <Route path='profile/update-password' element={<ChangePassword />} />
       <Route path='basic-table' element={<BasicTable />} />
       <Route index element={<Dashbord />} />
     </Route>

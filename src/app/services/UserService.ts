@@ -34,6 +34,8 @@ export const UPDATE_USER = `${API_URL}/user/update`
 export const GET_USER = `${API_URL}/user/find`
 export const UPDATE_USER_STATUS = `${API_URL}/user/status`
 
+export const UPDATE_PASSWORD_URL = `${API_URL}/auth/profile/updatePassword`
+
 
 //apis for permissions
 export function savePermissions(postdata: any | undefined) {
@@ -111,5 +113,9 @@ export const saveUser = (postdata: any | undefined): Promise<any> =>  {
 
 export const updateUser = (postdata:any | undefined): Promise<any> => {
     return axios.post(UPDATE_USER, postdata)
+}
+
+export const changePassword = (postdata:any | undefined): Promise<any> => {
+    return axios.post(UPDATE_PASSWORD_URL, postdata)
 }
 

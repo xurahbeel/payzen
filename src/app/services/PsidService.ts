@@ -40,3 +40,7 @@ export function getCompanyServices(companyId: number): Promise<ICompanyService[]
             .catch(err => console.log(err)
         )
 }
+
+export function getCompaniesWithServices(): Promise<any> {
+    return axios.get<any>(COMPANY_URL);
+}

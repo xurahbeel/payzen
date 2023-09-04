@@ -147,7 +147,7 @@ function PsidList() {
           setCompanyServices([])
       }
       setCurrentPage(1);
-      setFilter((filter: any) => ({ ...filter, companyId }))
+      setFilter((filter: any) => ({ ...filter, companyId, serviceId: '0' }))
   }
 
   const serviceChangeHandler = (e: any) => {
