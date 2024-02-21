@@ -1,13 +1,14 @@
 import axios from "axios";
 import { Company, CompanyService } from "../modules/app/models";
 import { DashboardFilter } from "../modules/app/models/DashboardFilter";
-import { ICompany, ICompanyService, IPsidFilter } from "../modules/app/models/interfaces";
+import { ICompany, ICompanyService, IPsidFilter, IServiceSettlementFilter } from "../modules/app/models/interfaces";
 // import PsidList from '../utils/PsidList.json'
 
 const API_URL = process.env.REACT_APP_API_URL
 
 export const DASHBOARD_STATS_URL = `${API_URL}/reporting/getDashboardStats`
 export const PAYMENT_TRASACTION_REPORT_URL = `${API_URL}/reporting/paymentTransactions`
+export const SERVICE_SETTLEMENT_REPORT_URL = `${API_URL}/reporting/dateWiseServiceSettlement`
 export const PSID_LIST_URL = `${API_URL}/reporting/psids`
 export const COMPANY_URL = `${API_URL}/companies`
 export const COMPANY_SERVICE_URL = `${API_URL}/getCompanyServices`
@@ -43,4 +44,8 @@ export function getCompanyServices(companyId: number): Promise<ICompanyService[]
 
 export function getCompaniesWithServices(): Promise<any> {
     return axios.get<any>(COMPANY_URL);
+}
+
+export const getServiceWiseSettlement = (payload: IServiceSettlementFilter | undefined): Promise<any> => {
+    return axios.post(SERVICE_SETTLEMENT_REPORT_URL, payload)
 }

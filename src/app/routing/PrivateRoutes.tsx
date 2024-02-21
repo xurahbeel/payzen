@@ -13,12 +13,14 @@ import GeneratePsid from '../modules/app/components/utilities/GeneratePsid'
 import RegisteredRequest from '../modules/app/components/utilities/RegisteredRequest'
 import DailySettlment from '../modules/app/components/utilities/DailySettlment'
 import ChangePassword from '../modules/app/components/utilities/ChangePassword'
+import ServiceWiseSettlement from '../modules/app/components/reports/ServiceWiseSettlement'
 
 const PrivateRoutes = () => (
   <Routes>
     <Route element={<AppLayout />}>
       <Route path='dashboard' element={<Dashbord />} />
       <Route path='payment-transaction' element={<PaymentTransaction />} />
+      <Route path='service-wise-settlement' element={<ServiceWiseSettlement />} />
       <Route path='psid-list' element={<PsidList />} />
       <Route path='generate-psids' element={<GeneratePsid />} />
       <Route path='daily-settlement' element={<DailySettlment />} />

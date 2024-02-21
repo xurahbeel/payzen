@@ -151,6 +151,7 @@ function PaymentTransaction() {
             let rowData = paymentTransactionObj ? paymentTransactionObj?.paymentTransactionResponseList : [];
             rowData = rowData.map((rd: any, i) => {
                 rd.srno = ((currentPage - 1)*pageSize) +i+1;
+                rd.transactionAmount = Number(rd.transactionAmount).toLocaleString();
                 return rd
             })
             if (Number(totalRecord) <= filter.pageSize) {

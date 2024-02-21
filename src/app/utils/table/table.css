@@ -2,6 +2,7 @@ table {
     /* font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif; */
     border-collapse: collapse;
     width: 100%;
+    margin-bottom: 100px;
   }
   
   table td,
