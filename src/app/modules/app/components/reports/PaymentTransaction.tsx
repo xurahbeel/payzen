@@ -152,6 +152,15 @@ function PaymentTransaction() {
             rowData = rowData.map((rd: any, i) => {
                 rd.srno = ((currentPage - 1)*pageSize) +i+1;
                 rd.transactionAmount = Number(rd.transactionAmount).toLocaleString();
+                if (rd.rudaAmount) {
+                    rd.rudaAmount = Number(rd.rudaAmount).toLocaleString();
+                }
+                if (rd.pitbAmount) {
+                    rd.pitbAmount = Number(rd.pitbAmount).toLocaleString();
+                }
+                if(rd.link1Amount) {
+                    rd.link1Amount = Number(rd.link1Amount).toLocaleString();
+                }
                 return rd
             })
             if (Number(totalRecord) <= filter.pageSize) {
@@ -311,19 +320,19 @@ function PaymentTransaction() {
                         {
                             (auth?.role.roleType === "ROLE_ADMIN" || auth?.role.roleType === "ROLE_PITB_ADMIN") && 
                             <div>
-                                <span><b>Overall Charges : </b>{ totalAmount } PKR</span>
+                                <span><b>Overall Charges : </b>{ Number(totalAmount).toLocaleString() } PKR</span>
                             </div>
                         }
                         <div>
-                            <span><b>Company Charges : </b>{ paymentTransaction?.companyTotalAmount } PKR</span>
+                            <span><b>Company Charges : </b>{ Number(paymentTransaction?.companyTotalAmount).toLocaleString() } PKR</span>
                         </div>
                         { !isDepartmentAdmin() && (
                             <div>
                                 <div>
-                                    <span><b>PITB Total Charges :</b> { paymentTransaction?.pitbTotalAmount } PKR</span>
+                                    <span><b>PITB Total Charges :</b> { Number(paymentTransaction?.pitbTotalAmount).toLocaleString() } PKR</span>
                                 </div>
                                 <div>
-                                    <span><b>1-Link Total Charges :</b> { paymentTransaction?.link1TotalAmount } PKR </span>
+                                    <span><b>1-Link Total Charges :</b> { Number(paymentTransaction?.link1TotalAmount).toLocaleString() } PKR </span>
                                 </div>
                             </div>
                         ) }

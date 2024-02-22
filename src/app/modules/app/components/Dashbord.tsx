@@ -4,8 +4,10 @@ import moment from 'moment';
 import { dt } from '../../../helpers/AppHelpers';
 import { getDashboardStats } from '../../../services/PsidService';
 import { useUpdateHeaderContext } from '../../../contexts/HeaderContext';
+import { useAuth } from '../../auth/core/Auth';
 
 export default function Dashbord() {
+    const { auth } = useAuth()
     const updateHeaderContext = useUpdateHeaderContext()
     const _newDate = moment(new Date()).format(dt.dbDateFormat);
     const [filter, setFilter] = useState<any>({
@@ -78,6 +80,9 @@ export default function Dashbord() {
     // const numberWithCommas = (x:number) => {
     //     return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
     // }
+    const isPitbChargesShow = (): boolean => {
+        return auth?.role?.roleType == 'PITB_FINANCE';
+    }
 
 
 
@@ -129,8 +134,16 @@ export default function Dashbord() {
                             <div className="dashboard-dashboardboxes dashboard-dashboardboxes-transparent">
                                 <div className="no-of-transdashboard">Number Of Transactions</div>
                                 <h3 className="nmbrs-amountdashboard mb-2">{s.transactionCount ? Number(s.transactionCount).toLocaleString() : '0'}</h3>
-                                <div className="no-of-transdashboard">Amount Collected</div>
-                                <h3 className="nmbrs-amountdashboard">PKR {s.transactionAmount ? Number(s.transactionAmount).toLocaleString() : '0'}</h3>
+                                <div className='transactionAmount'>
+                                    <div>
+                                        <div className="no-of-transdashboard">Amount Collected</div>
+                                        <h3 className="nmbrs-amountdashboard">PKR {s.transactionAmount ? Number(s.transactionAmount).toLocaleString() : '0'}</h3>
+                                    </div>
+                                    { isPitbChargesShow() &&  <div>
+                                        <div className="no-of-transdashboard">PITB Charges</div>
+                                        <h3 className="no-of-transdashboard pitbCharges">PKR {s.serviceCharges ? Number(s.serviceCharges).toLocaleString() : '0'}</h3>
+                                    </div> }
+                                </div>
                                 <div data-aos="flip-right" data-aos-duration="2000" className="services-icons"><img src="../../images/electricity.png" alt="logo" className="img-responsive" /></div>
                             </div>
                         </div>

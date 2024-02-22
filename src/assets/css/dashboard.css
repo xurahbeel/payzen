@@ -399,6 +399,14 @@ color: #fff;
   padding: 0.3rem 1rem;
 }
 
+.transactionAmount {
+  display: flex;
+  justify-content: space-between;
+}
+.pitbCharges {
+  margin-top: 5px;
+}
+
 @media (max-width:992px) {
   .nav-responsive {
       position: absolute;
