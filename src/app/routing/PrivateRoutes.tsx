@@ -14,6 +14,7 @@ import RegisteredRequest from '../modules/app/components/utilities/RegisteredReq
 import DailySettlment from '../modules/app/components/utilities/DailySettlment'
 import ChangePassword from '../modules/app/components/utilities/ChangePassword'
 import ServiceWiseSettlement from '../modules/app/components/reports/ServiceWiseSettlement'
+import TransactionSummary from '../modules/app/components/reports/TransactionSummary'
 
 const PrivateRoutes = () => (
   <Routes>
@@ -21,6 +22,7 @@ const PrivateRoutes = () => (
       <Route path='dashboard' element={<Dashbord />} />
       <Route path='payment-transaction' element={<PaymentTransaction />} />
       <Route path='service-wise-settlement' element={<ServiceWiseSettlement />} />
+      <Route path='transactions-summary' element={<TransactionSummary />} />
       <Route path='psid-list' element={<PsidList />} />
       <Route path='generate-psids' element={<GeneratePsid />} />
       <Route path='daily-settlement' element={<DailySettlment />} />
