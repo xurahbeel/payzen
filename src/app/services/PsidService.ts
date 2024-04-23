@@ -2,6 +2,7 @@ import axios from "axios";
 import { Company, CompanyService } from "../modules/app/models";
 import { DashboardFilter } from "../modules/app/models/DashboardFilter";
 import { ICompany, ICompanyService, IPsidFilter, IServiceSettlementFilter, ITransactionSummaryFilter } from "../modules/app/models/interfaces";
+import { ITransactionSummaryDetailFilter } from "../modules/app/models/interfaces/ITransactionSummaryDetailFilter";
 // import PsidList from '../utils/PsidList.json'
 
 const API_URL = process.env.REACT_APP_API_URL
@@ -13,6 +14,7 @@ export const PSID_LIST_URL = `${API_URL}/reporting/psids`
 export const COMPANY_URL = `${API_URL}/companies`
 export const COMPANY_SERVICE_URL = `${API_URL}/getCompanyServices`
 export const TRANSACTION_SUMMARY_URL = `${API_URL}/reporting/transactionsSummary`
+export const TRANSACTION_SUMMARY_DETAIL_URL = `${API_URL}/reporting/transactionsSummaryDetails`
 
 export function getDashboardStats(payload: DashboardFilter | undefined) {
     return axios.post(DASHBOARD_STATS_URL, payload)
@@ -53,4 +55,8 @@ export const getServiceWiseSettlement = (payload: IServiceSettlementFilter | und
 
 export const getTransactionSummary = (payload: ITransactionSummaryFilter | undefined): Promise<any> => {
     return axios.post(TRANSACTION_SUMMARY_URL, payload)
+}
+
+export const getTransactionSummaryDetail = (payload: ITransactionSummaryDetailFilter | undefined): Promise<any> => {
+    return axios.post(TRANSACTION_SUMMARY_DETAIL_URL, payload)
 }

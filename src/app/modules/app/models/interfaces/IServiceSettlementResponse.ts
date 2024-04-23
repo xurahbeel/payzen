@@ -3,4 +3,5 @@ export interface IServiceSettlementResponse {
     settlementMode: string
     challanAmount: string
     pitbCharges: string
+    serviceId: number
 }

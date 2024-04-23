@@ -2,9 +2,11 @@ import moment from 'moment'
 import React, { useEffect, useState, useMemo } from 'react'
 import { useUpdateHeaderContext } from '../../../../contexts/HeaderContext'
 import { dt } from '../../../../helpers/AppHelpers'
-import { getTransactionSummary } from '../../../../services/PsidService'
+import { getTransactionSummary, getTransactionSummaryDetail } from '../../../../services/PsidService'
 import { ICompany, ITransactionSummaryResponse, ITransactionSummaryFilter, ICompanyTransactionSummary, IServiceSettlementResponse } from '../../models/interfaces'
 import { useAuth } from '../../../auth/core/Auth'
+import { Button, Modal } from 'react-bootstrap'
+import { IServiceBifurcationResponse } from '../../models/interfaces/IServiceBifurcationResponse'
 
 
 function TransactionSummary() {
@@ -17,10 +19,15 @@ function TransactionSummary() {
         startDate: _newDate,
         endDate: _newDate
     })
+    
     const [transactionSummary, setTransactionSummary] = useState<ITransactionSummaryResponse[]>()
     const [companyTransactionSummary, setCompanyTransactionSummary] = useState<ICompanyTransactionSummary[]>()
     const [totalChallanAmount, setTotalChallanAmount] = useState<Number>(0)
     const [totalPitbCharges, setTotalPitbCharges] = useState<Number>(0)
+    const [transactionBifurcation, setTransactionBifurcation] = useState<IServiceBifurcationResponse[]>()
+    const [serviceBifurcation, setServiceBifurcation] = useState<string>('');
+    const [show, setShow] = useState(false);
+    const handleClose = () => setShow(false);
     useEffect(() => {
         updateHeaderContext({pageTitle: 'Transactions Summary'})
         getReportData()
@@ -55,7 +62,8 @@ function TransactionSummary() {
                             serviceName: obj.serviceName,
                             settlementMode: obj.settlementMode,
                             challanAmount: obj.challanAmount,
-                            pitbCharges: obj.pitbCharges
+                            pitbCharges: obj.pitbCharges,
+                            serviceId: obj.serviceId
                         })
                     } else {
                         companySummaryList.push({
@@ -67,7 +75,8 @@ function TransactionSummary() {
                                 serviceName: obj.serviceName,
                                 settlementMode: obj.settlementMode,
                                 challanAmount: obj.challanAmount,
-                                pitbCharges: obj.pitbCharges
+                                pitbCharges: obj.pitbCharges,
+                                serviceId: obj.serviceId
                             }]
                         });
                     }
@@ -80,6 +89,24 @@ function TransactionSummary() {
             }
         }
     }
+
+    
+    const handleShow = async (serviceId: number, serviceName: string) => {
+        setTransactionBifurcation([])
+        setServiceBifurcation(serviceName)
+        const response = await getTransactionSummaryDetail({startDate: filter.startDate, endDate: filter.endDate, companyServiceId: serviceId})
+        if (response.status === 200) {
+            const data = response.data.content;
+            setTransactionBifurcation(data)
+            // console.log(data);
+            setShow(true)
+        }
+    };
+
+    // const getSummaryBifurcation = async (serviceId: number) {
+    //     const response = await getTransactionSummaryDetail({startDate: filter.startDate, endDate: filter.endDate, companyServiceId: serviceId})
+    //     console.log(response);
+    // }
 
     // OnChange Handler
 
@@ -96,9 +123,9 @@ function TransactionSummary() {
 
     var rows = companyTransactionSummary && companyTransactionSummary.length > 0 && companyTransactionSummary.map((row: ICompanyTransactionSummary, index: any) => {
         return (<>
-                    <tr key={index}>
+                    <tr key={index+50}>
                     {/* <td></td> */}
-                    <td colSpan={4}><b>{row.companyName}</b></td>
+                    <td colSpan={5}><b>{row.companyName}</b></td>
                     </tr>
                     { row.serviceTransactionSummary && row.serviceTransactionSummary.length > 0 && row.serviceTransactionSummary.map((crow: IServiceSettlementResponse, cindex: any) => { 
                         return (
@@ -108,6 +135,7 @@ function TransactionSummary() {
                             <td>{crow.serviceName}</td>
                             <td>{Number(crow.challanAmount).toLocaleString()}</td>
                             <td>{Number(crow.pitbCharges).toLocaleString()}</td>
+                            <td className='text-center'><button className="btn btn-sm" onClick={() => handleShow(crow.serviceId, crow.serviceName)}>View</button></td>
                         </tr>
                         )})
                     }
@@ -117,6 +145,7 @@ function TransactionSummary() {
                             <td colSpan={2} className='text-right'><b>Company Total</b></td>
                             <td>{row.companyTotalChallanAmount.toLocaleString()}</td>
                             <td>{row.companyTotalPitbCharges.toLocaleString()}</td>
+                            <td></td>
                         </tr>
                     ) }
                 </>
@@ -159,6 +188,7 @@ function TransactionSummary() {
                             <th>Service Name</th>
                             <th>Company Charges</th>
                             <th>PITB Charges</th>
+                            <th>Detail</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -169,16 +199,47 @@ function TransactionSummary() {
                                 <td colSpan={2} className='text-right'><b>Grand Total</b></td>
                                 <td>{totalChallanAmount.toLocaleString()}</td>
                                 <td>{totalPitbCharges.toLocaleString()}</td>
+                                <td></td>
                             </tr>
                         ) }
                         { companyTransactionSummary?.length == 0 && (
                             <tr>
-                                <td colSpan={4} className='text-center'>No Record Found</td>
+                                <td colSpan={5} className='text-center'>No Record Found</td>
                             </tr>
                         ) }
                         </tbody>
                     </table>
                     </div>
+                    <Modal size="lg" show={show} onHide={handleClose}>
+                        <Modal.Header>
+                        <Modal.Title>Amount Bifurcation Detail | {serviceBifurcation}</Modal.Title>
+                        </Modal.Header>
+                        <Modal.Body>
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Account Name</th>
+                                <th>Account Number</th>
+                                <th>Settlement Amount</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                { transactionBifurcation?.length != undefined && transactionBifurcation.map((tbRow: IServiceBifurcationResponse, index: any) => (
+                                <tr>
+                                    <td>{tbRow.accountTitle}</td>
+                                    <td>{tbRow.accountNumber}</td>
+                                    <td className='text-center'>{tbRow.challanAmount.toLocaleString()}</td>
+                                </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        </Modal.Body>
+                        <Modal.Footer>
+                        <Button className='btn-sm' variant="secondary" onClick={handleClose}>
+                            Close
+                        </Button>
+                        </Modal.Footer>
+                    </Modal>
                 </div>
             )}
       </div>
