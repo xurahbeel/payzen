@@ -414,3 +414,8 @@ color: #fff;
       right: 25px;
   }
 }
+
+.headerSelectionBox {
+  display: flex;
+  align-items: start;
+}

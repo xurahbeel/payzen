@@ -237,10 +237,12 @@ function IntimationFailiure() {
   const COLUMNS = [
     {
       Header: (
-        <input
-          type="checkbox"
-          onChange={(e) => handleSelectAll(e.target.checked)}
-        />
+        <div className="headerSelectionBox">
+          <input
+            type="checkbox"
+            onChange={(e) => handleSelectAll(e.target.checked)}
+          />
+        </div>
       ),
       accessor: "select",
       Cell: ({ row }: any) => (
@@ -324,9 +326,7 @@ function IntimationFailiure() {
             <Select
               options={getCompanyOptions()}
               onChange={(selectedOption: any) => {
-                const companyServiceId = selectedOption
-                  ? selectedOption
-                  : "0";
+                const companyServiceId = selectedOption ? selectedOption : "0";
                 setCurrentPage(1);
                 setFilter((filter: any) => ({ ...filter, companyServiceId }));
               }}
