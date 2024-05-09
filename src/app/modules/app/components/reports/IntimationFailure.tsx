@@ -7,6 +7,8 @@ import { getCompanies } from "../../../../services/PsidService";
 import AppTable from "../table";
 import Pagination from "../table/pagination";
 import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
+import Select from "react-select";
+
 import {
   IntimationFailureResponse,
   IntimationFilter,
@@ -25,6 +27,7 @@ import {
   OverlayTrigger,
   Tooltip,
 } from "react-bootstrap";
+import { numberWithCommas } from "../../../../utils/Utility";
 
 function IntimationFailiure() {
   const updateHeaderContext = useUpdateHeaderContext();
@@ -57,6 +60,16 @@ function IntimationFailiure() {
   const [showModal, setShowModal] = useState(false);
 
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+
+  const getCompanyOptions = () => {
+    return companies.map((company) => ({
+      label: company.getCompanyName(),
+      options: company.getServices().map((service) => ({
+        value: service.getId(),
+        label: service.getServiceName(),
+      })),
+    }));
+  };
 
   const handleSelect = (id: number) => {
     if (selectedRows.includes(id)) {
@@ -308,28 +321,24 @@ function IntimationFailiure() {
 
           <div className="col-md-3">
             <label className="filter-label">Company Service</label>
-            <select
-              id="serviceDropdown"
-              className="form-control"
-              onChange={serviceChangeHandler}
-            >
-              <option value="0">Select Service</option>
-              {companies.map((c: ICompany) => (
-                <optgroup key={c.getId()} label={c.getCompanyName()}>
-                  {c.getServices().map((cs: ICompanyService) => (
-                    <option key={cs.getId()} value={cs.getId()}>
-                      {cs.getServiceName()}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
+            <Select
+              options={getCompanyOptions()}
+              onChange={(selectedOption: any) => {
+                const companyServiceId = selectedOption
+                  ? selectedOption
+                  : "0";
+                setCurrentPage(1);
+                setFilter((filter: any) => ({ ...filter, companyServiceId }));
+              }}
+              placeholder="Select Service"
+              isSearchable={true}
+            />
           </div>
           <div className="col-md-3">
             <label className="filter-label">Consumer Number</label>
             <input
               className="form-control"
-              type="text"
+              type="number"
               value={filter?.consumerNumber || ""}
               onChange={onSearchChange}
               placeholder="Consumer Number"
@@ -381,6 +390,7 @@ function IntimationFailiure() {
                   {row.consumerNumber}
                 </a>
               ),
+              transactionAmount: numberWithCommas(row.transactionAmount),
             }))}
             isLoading={pageData.isLoading}
           />
