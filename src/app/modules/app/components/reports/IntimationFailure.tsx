@@ -334,6 +334,7 @@ function IntimationFailiure() {
               isSearchable={true}
             />
           </div>
+          <div className="col-md-3" />
           <div className="col-md-3">
             <label className="filter-label">Consumer Number</label>
             <input
@@ -344,37 +345,53 @@ function IntimationFailiure() {
               placeholder="Consumer Number"
             />
           </div>
-          <div className="col-md-3">
+          <div className="col-md-1" />
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
               onClick={() => getReportData()}
+              style={{ width: "100%" }}
             >
               Filter
             </button>
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttongrey"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
               onClick={_initFilters}
+              style={{ width: "100%" }}
             >
               Reset
             </button>
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
               onClick={resetIntimation}
+              style={{ width: "100%" }}
             >
               Reset Intimation
+            </button>
+          </div>
+          <div className="col-md-2">
+            <button
+              className="mt-8 dashboard-filter-buttonblue"
+              data-aos="flip-left"
+              data-aos-easing="ease-out-cubic"
+              data-aos-duration="2000"
+              onClick={undefined}
+              style={{ width: "100%" }}
+            >
+              Download Excel
             </button>
           </div>
         </div>
