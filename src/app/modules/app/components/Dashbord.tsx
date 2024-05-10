@@ -56,7 +56,7 @@ export default function Dashbord() {
         const payload: DashboardFilter = { startDate: filter.startDate, endDate: filter.endDate };
         const response = await getDashboardStats(payload)
         if (response.status === 200) {
-            console.log(response.data.content[0]);
+            // console.log(response.data.content[0]);
             const stats = response.data.content?.length ? response.data.content : []
             setStats(stats)
         }

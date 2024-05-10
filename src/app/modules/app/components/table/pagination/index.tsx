@@ -108,7 +108,6 @@ const Pagination = ({
             ))} */}
             <button
               className={styles.pageBtn}
-              disabled={true}
             >
               {currentPage}
             </button>

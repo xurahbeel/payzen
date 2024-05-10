@@ -1,5 +1,5 @@
 import moment from "moment";
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import Swal from "sweetalert2";
 import { ICompany, ICompanyService } from "../../models/interfaces";
 import { dt } from "../../../../helpers/AppHelpers";
@@ -7,6 +7,8 @@ import { getCompanies } from "../../../../services/PsidService";
 import AppTable from "../table";
 import Pagination from "../table/pagination";
 import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
+import Select from "react-select";
+
 import {
   IntimationFailureResponse,
   IntimationFilter,
@@ -17,7 +19,15 @@ import {
   getIntimationTriesDetail,
   resetIntimations,
 } from "../../../../services/IntimationFailure";
-import { Button, Card, Container, Modal } from "react-bootstrap";
+import {
+  Button,
+  Card,
+  Container,
+  Modal,
+  OverlayTrigger,
+  Tooltip,
+} from "react-bootstrap";
+import { numberWithCommas } from "../../../../utils/Utility";
 
 function IntimationFailiure() {
   const updateHeaderContext = useUpdateHeaderContext();
@@ -44,11 +54,22 @@ function IntimationFailiure() {
     pageSize: 10,
     consumerNumber: "",
   };
+  const isFirstRender = useRef(true);
   const [filter, setFilter] = useState<IntimationFilter>(initialFilter);
   const [intimations, setIntimations] = useState<IntimationFailureResponse[]>();
   const [showModal, setShowModal] = useState(false);
 
   const [selectedRows, setSelectedRows] = useState<number[]>([]);
+
+  const getCompanyOptions = () => {
+    return companies.map((company) => ({
+      label: company.getCompanyName(),
+      options: company.getServices().map((service) => ({
+        value: service.getId(),
+        label: service.getServiceName(),
+      })),
+    }));
+  };
 
   const handleSelect = (id: number) => {
     if (selectedRows.includes(id)) {
@@ -71,11 +92,10 @@ function IntimationFailiure() {
   };
 
   const resetIntimation = async () => {
-    console.log("selected : ", selectedRows, selectedRows.length > 0)
     if (selectedRows.length < 1) {
       Swal.fire({
         icon: "error",
-        text: "Please select at least one intimation to reset"
+        text: "Please select at least one intimation to reset",
       });
       return;
     }
@@ -217,10 +237,12 @@ function IntimationFailiure() {
   const COLUMNS = [
     {
       Header: (
-        <input
-          type="checkbox"
-          onChange={(e) => handleSelectAll(e.target.checked)}
-        />
+        <div className="headerSelectionBox">
+          <input
+            type="checkbox"
+            onChange={(e) => handleSelectAll(e.target.checked)}
+          />
+        </div>
       ),
       accessor: "select",
       Cell: ({ row }: any) => (
@@ -263,7 +285,11 @@ function IntimationFailiure() {
   const columns: any = COLUMNS;
 
   useEffect(() => {
-    getReportData();
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+    } else {
+      getReportData();
+    }
   }, [currentPage, pageSize]);
 
   useEffect(() => {
@@ -297,64 +323,75 @@ function IntimationFailiure() {
 
           <div className="col-md-3">
             <label className="filter-label">Company Service</label>
-            <select
-              id="serviceDropdown"
-              className="form-control"
-              onChange={serviceChangeHandler}
-            >
-              <option value="0">Select Service</option>
-              {companies.map((c: ICompany) => (
-                <optgroup key={c.getId()} label={c.getCompanyName()}>
-                  {c.getServices().map((cs: ICompanyService) => (
-                    <option key={cs.getId()} value={cs.getId()}>
-                      {cs.getServiceName()}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
+            <Select
+              options={getCompanyOptions()}
+              onChange={(selectedOption: any) => {
+                const companyServiceId = selectedOption ? selectedOption : "0";
+                setCurrentPage(1);
+                setFilter((filter: any) => ({ ...filter, companyServiceId }));
+              }}
+              placeholder="Select Service"
+              isSearchable={true}
+            />
           </div>
+          <div className="col-md-3" />
           <div className="col-md-3">
             <label className="filter-label">Consumer Number</label>
             <input
               className="form-control"
-              type="text"
+              type="number"
               value={filter?.consumerNumber || ""}
               onChange={onSearchChange}
               placeholder="Consumer Number"
             />
           </div>
-          <div className="col-md-3">
+          <div className="col-md-1" />
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
               onClick={() => getReportData()}
+              style={{ width: "100%" }}
             >
               Filter
             </button>
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttongrey"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
               onClick={_initFilters}
+              style={{ width: "100%" }}
             >
               Reset
             </button>
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
               onClick={resetIntimation}
+              style={{ width: "100%" }}
             >
               Reset Intimation
+            </button>
+          </div>
+          <div className="col-md-2">
+            <button
+              className="mt-8 dashboard-filter-buttonblue"
+              data-aos="flip-left"
+              data-aos-easing="ease-out-cubic"
+              data-aos-duration="2000"
+              onClick={undefined}
+              style={{ width: "100%" }}
+            >
+              Download Excel
             </button>
           </div>
         </div>
@@ -370,6 +407,7 @@ function IntimationFailiure() {
                   {row.consumerNumber}
                 </a>
               ),
+              transactionAmount: numberWithCommas(row.transactionAmount),
             }))}
             isLoading={pageData.isLoading}
           />
@@ -398,21 +436,65 @@ function IntimationFailiure() {
                   <Card.Body>
                     <Card.Title>Intimation Detail {index + 1}</Card.Title>
                     <Card.Text>
-                      <strong>Intimation Time:</strong>{" "}
+                      <strong className="mr-2">Intimation Time:</strong>
                       {new Date(intimation.intimationTime).toLocaleString()}
+                      <br />
+                      <strong>Request URL:</strong>
+                      {intimation.requestURL}
+                      <br />
                       <br />
                       {intimation.request && (
                         <>
-                          <strong>Request:</strong>
-                          <pre>
-                            {JSON.stringify(intimation.request, null, 2)}
-                          </pre>
+                          <Card
+                            style={{
+                              padding: "10px",
+                            }}
+                          >
+                            <strong className="text-center">Request</strong>
+                            {Object.keys(JSON.parse(intimation.request)).map(
+                              (key) => (
+                                <div key={key}>
+                                  <strong className="mr-4">{key}:</strong>
+                                  {JSON.parse(intimation.request)[key]}
+                                </div>
+                              )
+                            )}
+                          </Card>
+                          <br />
                         </>
                       )}
-                      <strong>Request URL:</strong> {intimation.requestURL}
-                      <br />
-                      <strong>Response:</strong>{" "}
-                      <pre>{JSON.stringify(intimation.response, null, 2)}</pre>
+                      <Card
+                        style={{
+                          padding: "10px",
+                        }}
+                      >
+                        <div className="d-flex justify-content-between align-items-center">
+                          <div></div>
+                          <div>
+                            <strong className="text-center">Response</strong>
+                          </div>
+                          <OverlayTrigger
+                            placement="top"
+                            overlay={
+                              <Tooltip id="tooltip">Copy to Clipboard</Tooltip>
+                            }
+                          >
+                            <i
+                              className="bi bi-clipboard-check-fill"
+                              onClick={() => {
+                                navigator.clipboard.writeText(
+                                  JSON.stringify(intimation.response, null, 2)
+                                );
+                              }}
+                              style={{ cursor: "pointer" }}
+                            ></i>
+                          </OverlayTrigger>
+                        </div>
+
+                        <pre className="mt-4">
+                          {JSON.stringify(intimation.response, null, 2)}
+                        </pre>
+                      </Card>
                     </Card.Text>
                   </Card.Body>
                 </Card>
