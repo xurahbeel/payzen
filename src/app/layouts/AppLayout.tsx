@@ -11,7 +11,7 @@ import { HeaderContext, HeaderProvider } from "../contexts/HeaderContext";
 
 export default function AppLayout() {
   const { auth, logout } = useAuth();
-  const [menuIndexes, setMenuIndexes] = useState<number[]>([]);
+  const [menuIndexes, setMenuIndexes] = useState<number>();
 
   // const pageTitle = 'Page Title';
   const { pathname } = useLocation();
@@ -89,11 +89,7 @@ export default function AppLayout() {
     // console.log(menuType);
 
     if (menuType === "parent") {
-      if (menuIndexes.indexOf(index) !== -1) {
-        setMenuIndexes((prev) => prev.filter((item) => item !== index));
-      } else {
-        setMenuIndexes((prev) => [...prev, index]);
-      }
+        setMenuIndexes(index);
     }
     const menu = menuObj;
     const menuLinkList = menuLinks;
@@ -143,7 +139,7 @@ export default function AppLayout() {
                   aria-hidden="true"
                 ></i>
               </div>
-              {m.haveSubMenu && (menuIndexes.indexOf(mindex) !== -1) &&  (
+              {m.haveSubMenu && (menuIndexes === mindex) &&  (
                 <div
                   id={"#demo" + m.interfaceId}
                   className="collapsed left-bar-main-collapse"
