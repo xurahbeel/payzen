@@ -10,12 +10,12 @@ import { UserModel } from '../core/_models';
 
 const loginSchema = Yup.object().shape({
     email: Yup.string()
-      .min(3, 'Minimum 6 character')
-      .max(50, 'Maximum 11 character')
+      .min(6, 'Minimum 6 characters')
+      .max(50, 'Maximum 11 characters')
       .required('Username is required'),
     password: Yup.string()
-      .min(3, 'Minimum 6 symbols')
-      .max(50, 'Maximum 50 symbols')
+      .min(6, 'Minimum 6 characters')
+      .max(50, 'Maximum 50 characters')
       .required('Password is required'),
   })
 
