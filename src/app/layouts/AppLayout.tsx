@@ -79,7 +79,6 @@ export default function AppLayout() {
     setMenuLinks(interfaceList);
   };
 
-  console.log("menuIndexes : ", menuIndexes);
 
   const menuClick = (
     menuType: string,
