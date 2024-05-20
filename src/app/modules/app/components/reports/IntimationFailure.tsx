@@ -7,7 +7,6 @@ import { getCompanies } from "../../../../services/PsidService";
 import AppTable from "../table";
 import Pagination from "../table/pagination";
 import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
-import Select from "react-select";
 
 import {
   IntimationFailureResponse,
@@ -28,6 +27,7 @@ import {
   Tooltip,
 } from "react-bootstrap";
 import { numberWithCommas } from "../../../../utils/Utility";
+import SelectSearchDropDown from "../../reusableComponents/SelectSearchDropDown";
 
 function IntimationFailiure() {
   const updateHeaderContext = useUpdateHeaderContext();
@@ -43,6 +43,7 @@ function IntimationFailiure() {
     totalPages: 10,
     totalRows: 0,
   });
+  const [loader, setLoader] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [companies, setCompanies] = useState<ICompany[]>([]);
@@ -138,7 +139,9 @@ function IntimationFailiure() {
   };
 
   const onConsumerNumberClick = async (id: number) => {
+    setLoader(true);
     const intimationTriesDetail = await getIntimationTriesDetail(id);
+    setLoader(false);
     setIntimationTriesDetail(intimationTriesDetail?.data?.content);
     setShowModal(true);
   };
@@ -152,6 +155,7 @@ function IntimationFailiure() {
       });
       return;
     }
+    setPageData((prev: any) => ({...prev, isLoading: true}))
     const response = await getIntimationFailureReport(
       init
         ? initialFilter
@@ -241,6 +245,7 @@ function IntimationFailiure() {
           <input
             type="checkbox"
             onChange={(e) => handleSelectAll(e.target.checked)}
+            checked={selectedRows.length === pageSize}
           />
         </div>
       ),
@@ -323,15 +328,12 @@ function IntimationFailiure() {
 
           <div className="col-md-3">
             <label className="filter-label">Company Service</label>
-            <Select
-              options={getCompanyOptions()}
-              onChange={(selectedOption: any) => {
-                const companyServiceId = selectedOption ? selectedOption : "0";
-                setCurrentPage(1);
-                setFilter((filter: any) => ({ ...filter, companyServiceId }));
-              }}
-              placeholder="Select Service"
-              isSearchable={true}
+            <SelectSearchDropDown
+              setFilter={(companyServiceId: string) =>
+                setFilter((filter: any) => ({ ...filter, companyServiceId }))
+              }
+              companies={companies}
+              setCurrentPage={setCurrentPage}
             />
           </div>
           <div className="col-md-3" />
@@ -409,7 +411,7 @@ function IntimationFailiure() {
               ),
               transactionAmount: numberWithCommas(row.transactionAmount),
             }))}
-            isLoading={pageData.isLoading}
+            isLoading={pageData.isLoading || loader}
           />
           <Pagination
             totalRows={pageData.totalRows}

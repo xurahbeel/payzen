@@ -89,7 +89,8 @@ export default function AppLayout() {
     // console.log(menuType);
 
     if (menuType === "parent") {
-        setMenuIndexes(index);
+      if (index === menuIndexes) setMenuIndexes(undefined);
+      else setMenuIndexes(index);
     }
     const menu = menuObj;
     const menuLinkList = menuLinks;
@@ -132,14 +133,13 @@ export default function AppLayout() {
               >
                 {" "}
                 {m.interfaceType}{" "}
-                <i
-                  data-aos="fade-right"
-                  data-aos-duration="2000"
-                  className="fa fa-angle-down"
-                  aria-hidden="true"
-                ></i>
+                {mindex === menuIndexes ? (
+                  <i className="fa fa-angle-up" aria-hidden="true"></i>
+                ) : (
+                  <i className="fa fa-angle-down" aria-hidden="true"></i>
+                )}
               </div>
-              {m.haveSubMenu && (menuIndexes === mindex) &&  (
+              {m.haveSubMenu && menuIndexes === mindex && (
                 <div
                   id={"#demo" + m.interfaceId}
                   className="collapsed left-bar-main-collapse"
