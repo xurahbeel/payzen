@@ -16,6 +16,7 @@ import ChangePassword from '../modules/app/components/utilities/ChangePassword'
 import ServiceWiseSettlement from '../modules/app/components/reports/ServiceWiseSettlement'
 import TransactionSummary from '../modules/app/components/reports/TransactionSummary'
 import IntimationFailiure from '../modules/app/components/reports/IntimationFailure'
+import CompanySettlements from '../modules/app/components/reports/CompanySettlements'
 
 const PrivateRoutes = () => (
   <Routes>
@@ -36,6 +37,7 @@ const PrivateRoutes = () => (
       <Route path='users' element={<Users />} />
       <Route path='profile/update-password' element={<ChangePassword />} />
       <Route path='basic-table' element={<BasicTable />} />
+      <Route path='company-settlements' element={<CompanySettlements />} />
       <Route index element={<Dashbord />} />
     </Route>
   </Routes>
