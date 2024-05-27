@@ -218,7 +218,6 @@ function PaymentTransaction() {
   const companyChangeHandler = (e: any) => {
     let companyId = "0";
     if (e.target.value) {
-      console.log("e.target.value : ", e.target.value)
       // const company = companies.find(c => c.getId() === e.target.value)
       // setCompany(company);
       companyId = e.target.value;
