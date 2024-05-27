@@ -341,10 +341,16 @@ function IntimationFailiure() {
             <label className="filter-label">Consumer Number</label>
             <input
               className="form-control"
-              type="number"
+              type="text"
               value={filter?.consumerNumber || ""}
-              onChange={onSearchChange}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
+                  onSearchChange(e);
+                }
+              }}
               placeholder="Consumer Number"
+              maxLength={14}
             />
           </div>
           <div className="col-md-1" />

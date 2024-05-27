@@ -230,6 +230,7 @@ function PsidList() {
       search: "",
       paymentStatus: paymentStatus[0],
     });
+    
 
     const serviceDropdown = document.getElementById(
       "serviceDropdown"
