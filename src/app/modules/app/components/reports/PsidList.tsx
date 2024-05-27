@@ -16,6 +16,8 @@ import AppTable from "../table";
 import Pagination from "../table/pagination";
 import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
 import { useAuth } from "../../../auth/core/Auth";
+import CompanySearchDropDown from "../../reusableComponents/CompanySearchDropDown";
+import ServicesSearchDropDown from "../../reusableComponents/ServicesSearchDropDown";
 
 function PsidList() {
   const { auth } = useAuth();
@@ -260,25 +262,33 @@ function PsidList() {
             v-if="getUserRole == 'ROLE_ADMIN' || getUserRole == 'PITB_FINANCE'"
           >
             <label className="filter-label">Company</label>
-            <select className="form-control" onChange={companyChangeHandler}>
+            {/* <select className="form-control" onChange={companyChangeHandler}>
               <option value="">All Companies</option>
               {companies.map((c: ICompany) => (
                 <option key={c.getId()} value={c.getId()}>
                   {c.getCompanyName()}
                 </option>
               ))}
-            </select>
+            </select> */}
+            <CompanySearchDropDown
+              companies={companies}
+              onChange={companyChangeHandler}
+            />
           </div>
           <div className="col-md-3">
             <label className="filter-label">Services</label>
-            <select className="form-control" onChange={serviceChangeHandler}>
+            {/* <select className="form-control" onChange={serviceChangeHandler}>
               <option value="">All Services</option>
               {companyServices.map((cs: ICompanyService) => (
                 <option key={cs.getId()} value={cs.getId()}>
                   {cs.getServiceName()}
                 </option>
               ))}
-            </select>
+            </select> */}
+            <ServicesSearchDropDown
+              companyServices={companyServices}
+              onChange={serviceChangeHandler}
+            />
           </div>
 
           <div className="col-md-3">

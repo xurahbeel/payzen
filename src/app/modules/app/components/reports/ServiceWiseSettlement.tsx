@@ -5,6 +5,7 @@ import { dt } from '../../../../helpers/AppHelpers'
 import { getCompanies, getServiceWiseSettlement } from '../../../../services/PsidService'
 import { ICompany, IServiceSettlementResponse, IServiceSettlementFilter } from '../../models/interfaces'
 import { useAuth } from '../../../auth/core/Auth'
+import CompanySearchDropDown from '../../reusableComponents/CompanySearchDropDown'
 
 
 function ServiceWiseSettlement() {
@@ -106,12 +107,13 @@ function ServiceWiseSettlement() {
                     { showCompanyDropdown() && (
                         <div className="col-md-3">
                             <label className="filter-label">Company</label>
-                            <select className='form-control' onChange={companyChangeHandler}>
+                            {/* <select className='form-control' onChange={companyChangeHandler}>
                                 <option value="">Select Company</option>
                                 {
                                     companies.map((c: ICompany) =>(<option key={c.getId()} value={c.getId()}>{c.getCompanyName()}</option>))
                                 }
-                            </select>
+                            </select> */}
+                            <CompanySearchDropDown companies={companies}  onChange={companyChangeHandler}/>
                         </div>
                     ) }
 

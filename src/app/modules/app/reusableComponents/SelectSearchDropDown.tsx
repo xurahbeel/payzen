@@ -3,7 +3,7 @@ import Select from "react-select";
 
 interface iProps {
   companies: ICompany[];
-  setCurrentPage: (value: React.SetStateAction<number>) => void;
+  setCurrentPage?: (value: React.SetStateAction<number>) => void;
   setFilter: any;
 }
 const SelectSearchDropDown = ({
@@ -39,7 +39,7 @@ const SelectSearchDropDown = ({
       options={getCompanyOptions()}
       onChange={(selectedOption: any) => {
         const companyServiceId = selectedOption ? selectedOption?.value : "0";
-        setCurrentPage(1);
+        setCurrentPage && setCurrentPage(1);
         setFilter(companyServiceId);
       }}
       placeholder="Select Service"
