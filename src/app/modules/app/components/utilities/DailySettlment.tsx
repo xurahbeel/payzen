@@ -222,10 +222,13 @@ function DailySettlment() {
                         </select> */}
             <SelectSearchDropDown
               setFilter={(companyServiceId: string) =>
-                setFilter((filter: any) => ({ ...filter, serviceId: companyServiceId }))
+                setFilter((filter: any) => ({
+                  ...filter,
+                  serviceId: companyServiceId,
+                }))
               }
               companies={companies}
-            //   setCurrentPage={setCurrentPage}
+              //   setCurrentPage={setCurrentPage}
             />
           </div>
           <div className="col-md-3">
@@ -322,7 +325,7 @@ function DailySettlment() {
 
             <div className="col-sm-12 payzen-formgroup no-padding">
               <label className="payzen-label">Service</label>
-              <select
+              {/* <select
                 className={clsx(
                   "form-control",
                   {
@@ -345,6 +348,7 @@ function DailySettlment() {
                       <option key={cs.getId()} value={cs.getId()}>
                         {cs.getServiceName()}
                       </option>
+                      
                     ))}
                   </optgroup>
                 ))}
@@ -354,8 +358,16 @@ function DailySettlment() {
                                 </optgroup>
                                 {
                                     companyServicesForm.map((cs:ICompanyService) =>(<option key={cs.getId()} value={cs.getId()}>{cs.getServiceName()}</option>))
-                                } */}
-              </select>
+                                } 
+              </select> */}
+
+              <SelectSearchDropDown
+                setFilter={(companyServiceId: string) =>
+                  setFilter((filter: any) => ({ ...filter, companyServiceId }))
+                }
+                companies={companies}
+                setCurrentPage={undefined}
+              />
 
               {formik.touched.serviceId && formik.errors.serviceId && (
                 <div className="invalid-feedback">
