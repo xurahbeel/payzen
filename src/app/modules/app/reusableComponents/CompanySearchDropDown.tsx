@@ -4,10 +4,11 @@ import Select from "react-select";
 interface iProps {
   companies: ICompany[];
   onChange: any;
+  value?: string;
 }
-const CompanySearchDropDown = ({ companies, onChange }: iProps) => {
+const CompanySearchDropDown = ({ companies, onChange, value }: iProps) => {
   const getCompanyOptions = () => {
-    const mappedCompanies = companies.map((c: ICompany) => ({
+    const mappedCompanies = companies?.map((c: ICompany) => ({
       value: c.getId(),
       label: c.getCompanyName(),
     }));
@@ -17,10 +18,9 @@ const CompanySearchDropDown = ({ companies, onChange }: iProps) => {
         value: "",
         label: "All Companies",
       },
-      ...mappedCompanies,
+      ...(mappedCompanies || []),
     ];
   };
-
   return (
     <Select
       options={getCompanyOptions()}
@@ -30,6 +30,10 @@ const CompanySearchDropDown = ({ companies, onChange }: iProps) => {
       }}
       placeholder="Select Company"
       isSearchable={true}
+      id="company-search"
+      value={getCompanyOptions().find((company) =>
+        value ? Number(company.value) === Number(value) : company.value === ""
+      )}
     />
   );
 };
