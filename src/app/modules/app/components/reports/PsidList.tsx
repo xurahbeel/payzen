@@ -177,11 +177,57 @@ function PsidList() {
   };
 
   function onSearchChange(e: any) {
-    setFilter((filter: any) => ({
-      ...filter,
-      search: e.target.value,
-      pageIndex: 0,
-    }));
+    const value = e.target.value;
+    if (value.length > 2 && value.length < 15) {
+      const serviceCode =
+        value.length < 14
+          ? value[1] + value[2]
+          : value[1] + value[2] + value[3];
+      let companyId_ = "0";
+      let serviceId_ = "0";
+      companies?.forEach((company) => {
+        company?.getServices().forEach((service: ICompanyService) => {
+          if (service?.getServiceCode() === serviceCode) {
+            serviceId_ = String(service.getId());
+            companyId_ = String(company.getId());
+            return;
+          }
+        });
+      });
+      console.log("company Id_ ", companyId_);
+      console.log("value : ", value);
+      if (
+        companies?.some((company) => company.getId() === Number(companyId_))
+      ) {
+        getCompanyServiceList(Number(companyId_));
+        if (companyId_ !== "0" && serviceId_ !== "0") {
+          setFilter((filter: any) => ({
+            ...filter,
+            search: value,
+            pageIndex: 0,
+            companyId: companyId_,
+          }));
+          setFilter((filter: any) => ({
+            ...filter,
+            search: value,
+            pageIndex: 0,
+            serviceId: serviceId_,
+          }));
+        }
+      } else {
+        setFilter((filter: any) => ({
+          ...filter,
+          search: value,
+          pageIndex: 0,
+        }));
+      }
+    } else {
+      setFilter((filter: any) => ({
+        ...filter,
+        search: value,
+        pageIndex: 0,
+      }));
+    }
   }
 
   const setPageIndex = (page: number) => {
@@ -273,6 +319,7 @@ function PsidList() {
             <CompanySearchDropDown
               companies={companies}
               onChange={companyChangeHandler}
+              value={filter.companyId}
             />
           </div>
           <div className="col-md-3">
@@ -288,6 +335,7 @@ function PsidList() {
             <ServicesSearchDropDown
               companyServices={companyServices}
               onChange={serviceChangeHandler}
+              value={filter.serviceId}
             />
           </div>
 
