@@ -204,8 +204,6 @@ function PsidList() {
           }
         });
       });
-      console.log("company Id_ ", companyId_);
-      console.log("value : ", value);
       if (
         companies?.some((company) => company.getId() === Number(companyId_))
       ) {
