@@ -113,7 +113,7 @@ function ServiceWiseSettlement() {
                                     companies.map((c: ICompany) =>(<option key={c.getId()} value={c.getId()}>{c.getCompanyName()}</option>))
                                 }
                             </select> */}
-                            <CompanySearchDropDown companies={companies}  onChange={companyChangeHandler}/>
+                            <CompanySearchDropDown companies={companies}  onChange={companyChangeHandler} value={filter.companyId}/>
                         </div>
                     ) }
 
