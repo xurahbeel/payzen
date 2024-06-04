@@ -4,7 +4,7 @@ import Select from "react-select";
 interface iProps {
   companyServices: ICompanyService[];
   onChange: any;
-  value?: string;
+  value: string;
 }
 const ServicesSearchDropDown = ({
   companyServices,

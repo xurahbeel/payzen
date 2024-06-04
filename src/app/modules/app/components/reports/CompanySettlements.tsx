@@ -262,6 +262,7 @@ function PsidList() {
             <CompanySearchDropDown
               companies={companies}
               onChange={companyChangeHandler}
+              value={filter.companyId}
             />
           </div>
           <div className="col-md-3">
@@ -277,6 +278,7 @@ function PsidList() {
             <ServicesSearchDropDown
               companyServices={companyServices}
               onChange={serviceChangeHandler}
+              value={filter.serviceId}
             />
           </div>
 

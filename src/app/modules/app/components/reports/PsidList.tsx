@@ -178,18 +178,28 @@ function PsidList() {
 
   function onSearchChange(e: any) {
     const value = e.target.value;
-    if (value.length > 2 && value.length < 15) {
+    if (value.length < 2) {
+      setFilter((filter: any) => ({
+        ...filter,
+        search: value,
+        pageIndex: 0,
+        companyId: "0",
+        serviceId: "0",
+      }));
+    } else if (value.length > 2 && value.length < 15) {
       const serviceCode =
         value.length < 14
           ? value[1] + value[2]
           : value[1] + value[2] + value[3];
       let companyId_ = "0";
       let serviceId_ = "0";
+      let count = 0;
       companies?.forEach((company) => {
         company?.getServices().forEach((service: ICompanyService) => {
           if (service?.getServiceCode() === serviceCode) {
             serviceId_ = String(service.getId());
             companyId_ = String(company.getId());
+            count += 1;
             return;
           }
         });
@@ -207,12 +217,14 @@ function PsidList() {
             pageIndex: 0,
             companyId: companyId_,
           }));
-          setFilter((filter: any) => ({
-            ...filter,
-            search: value,
-            pageIndex: 0,
-            serviceId: serviceId_,
-          }));
+          if (count === 1) {
+            setFilter((filter: any) => ({
+              ...filter,
+              search: value,
+              pageIndex: 0,
+              serviceId: serviceId_,
+            }));
+          }
         }
       } else {
         setFilter((filter: any) => ({
