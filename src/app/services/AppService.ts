@@ -1,9 +1,8 @@
-import axios from "axios";
+import { endPoints } from "./endpoints"
+import instance from "./service"
 
-const API_URL = process.env.REACT_APP_API_URL
 
-export const ADD_SERVICE_URL = `${API_URL}/addCompanyService`
 
 export const addCompanyService = (payload: any): Promise<any> => {
-    return axios.post(ADD_SERVICE_URL, payload)
+    return instance.post(endPoints.ADD_SERVICE_URL, payload)
 }
