@@ -18,6 +18,7 @@ import Pagination from "../table/pagination";
 import { useAuth } from "../../../auth/core/Auth";
 import CompanySearchDropDown from "../../reusableComponents/CompanySearchDropDown";
 import ServicesSearchDropDown from "../../reusableComponents/ServicesSearchDropDown";
+import { searchUtility } from "../../../../utils/searchUtility";
 
 function PaymentTransaction() {
   const { auth } = useAuth();
@@ -236,68 +237,7 @@ function PaymentTransaction() {
 
   function onSearchChange(e: any) {
     const value = e.target.value;
-    if (value.length < 2) {
-      setFilter((filter: any) => ({
-        ...filter,
-        search: value,
-        pageIndex: 0,
-        companyId: "0",
-        serviceId: "0",
-      }));
-    } else if (value.length > 2 && value.length < 15) {
-      const serviceCode =
-        value.length < 14
-          ? value[1] + value[2]
-          : value[1] + value[2] + value[3];
-      let companyId_ = "0";
-      let serviceId_ = "0";
-      let count = 0;
-      companies?.forEach((company) => {
-        company?.getServices().forEach((service: ICompanyService) => {
-          if (service?.getServiceCode() === serviceCode) {
-            serviceId_ = String(service.getId());
-            companyId_ = String(company.getId());
-            count += 1;
-            return;
-          }
-        });
-      });
-      console.log("company Id_ ", companyId_);
-      console.log("value : ", value);
-      if (
-        companies?.some((company) => company.getId() === Number(companyId_))
-      ) {
-        getCompanyServiceList(Number(companyId_));
-        if (companyId_ !== "0" && serviceId_ !== "0") {
-          setFilter((filter: any) => ({
-            ...filter,
-            search: value,
-            pageIndex: 0,
-            companyId: companyId_,
-          }));
-          if (count === 1) {
-            setFilter((filter: any) => ({
-              ...filter,
-              search: value,
-              pageIndex: 0,
-              serviceId: serviceId_,
-            }));
-          }
-        }
-      } else {
-        setFilter((filter: any) => ({
-          ...filter,
-          search: value,
-          pageIndex: 0,
-        }));
-      }
-    } else {
-      setFilter((filter: any) => ({
-        ...filter,
-        search: value,
-        pageIndex: 0,
-      }));
-    }
+    searchUtility(value, setFilter, companies, getCompanyServiceList);
   }
 
   const serviceChangeHandler = (e: any) => {
