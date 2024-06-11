@@ -147,7 +147,6 @@ function CompanySettlements() {
                       <td></td>
                       <td>{crow.serviceName}</td>
                       <td>{Number(crow.challanAmount).toLocaleString()}</td>
-                      <td>{Number(crow.pitbCharges).toLocaleString()}</td>
                       <td className="text-center">
                         <button
                           className="btn btn-sm"
@@ -231,7 +230,6 @@ function CompanySettlements() {
                   <th>Company Name</th>
                   <th>Service Name</th>
                   <th>Company Charges</th>
-                  <th>PITB Charges</th>
                   <th>Detail</th>
                 </tr>
               </thead>
@@ -248,7 +246,6 @@ function CompanySettlements() {
                       <b>Grand Total</b>
                     </td>
                     <td>{totalChallanAmount.toLocaleString()}</td>
-                    <td>{totalPitbCharges.toLocaleString()}</td>
                     <td></td>
                   </tr>
                 )}
