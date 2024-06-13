@@ -156,11 +156,13 @@ function Login() {
                             <Link className='forgot-password-payzen' to='/auth/forgot-password'>Forgot Your Password?</Link>
                         </div> */}
               <div className="clearfix"></div>
-              <div className="border border-2 border-secondary rounded p-1 w-100">
+              <div className="d-flex justify-content-center">
                 <ReCAPTCHA
                   ref={recaptcha}
                   sitekey={process.env.REACT_APP_RECAPTCHA_SITE || ""}
                   onChange={onCaptchaChange}
+                  theme={"dark"}
+                  size="normal"
                 />
               </div>
               <div className="col-sm-12 no-padding mt-2">
