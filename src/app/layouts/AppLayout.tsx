@@ -40,6 +40,10 @@ export default function AppLayout() {
     perpareMenus();
   }, []);
 
+  useEffect(() => {
+    if (pathname === `/app/dashboard`) setMenuIndexes(undefined);
+  }, [pathname]);
+
   const perpareMenus = () => {
     const role: any = auth?.role;
     const rolePermissions: any = role.rolePermissions;
@@ -78,7 +82,6 @@ export default function AppLayout() {
     );
     setMenuLinks(interfaceList);
   };
-
 
   const menuClick = (
     menuType: string,
