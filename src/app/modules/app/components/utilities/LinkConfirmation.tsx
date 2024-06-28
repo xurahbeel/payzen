@@ -104,10 +104,12 @@ function LinkConfirmation() {
             <div className="card-body">
               {linkDetails &&
                 Object.keys(linkDetails).map((key: string) => (
-                  <p key={key}>
-                    <strong>{key}:</strong>{" "}
-                    {linkDetails[key as keyof typeof linkDetails]}
-                  </p>
+                  <div style={{ display: "flex" }}>
+                    <p key={key} style={{ width: "53.5%" }}>
+                      <strong>{key.replaceAll("_", " ")}</strong>
+                    </p>
+                    <p>{linkDetails[key as keyof typeof linkDetails]}</p>
+                  </div>
                 ))}
             </div>
           </div>

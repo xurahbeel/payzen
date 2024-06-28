@@ -1,4 +1,5 @@
 export interface ITransactionSummaryFilter {
-    startDate: string
-    endDate: string
+  startDate: string;
+  endDate: string;
+  transactionType: string;
 }
