@@ -6,5 +6,5 @@ export interface IPsidFilter {
     pageIndex: number,
     pageSize: number,
     search: string,
-    paymentStatus: string
+    transactionType: string
 }

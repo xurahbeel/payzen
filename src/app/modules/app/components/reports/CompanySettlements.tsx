@@ -20,10 +20,12 @@ function CompanySettlements() {
     () => moment(new Date()).format(dt.dbDateFormat),
     []
   );
+  const transactionType: any = useMemo(() => ["1BILL", "CARD"], []);
 
   const [filter, setFilter] = useState<ITransactionSummaryFilter>({
     startDate: _newDate,
     endDate: _newDate,
+    transactionType: "1BILL",
   });
 
   const [_, setTransactionSummary] = useState<ITransactionSummaryResponse[]>();
@@ -118,6 +120,11 @@ function CompanySettlements() {
     }
   };
 
+  const statusChangeHandler = (e: any) => {
+    const transactionType = e.target.value;
+    setFilter((filter: any) => ({ ...filter, transactionType }));
+  };
+
   const onChangeStartDate = (e: any) => {
     setFilter((filter: any) => ({ ...filter, startDate: e.target.value }));
   };
@@ -200,7 +207,16 @@ function CompanySettlements() {
               onChange={onChangeEndDate}
             />
           </div>
-          <div className="col-md-4" />
+          <div className="col-md-3">
+            <label className="filter-label">Transaction Type</label>
+            <select className="form-control" onChange={statusChangeHandler}>
+              {transactionType.map((ps: string) => (
+                <option key={ps} value={ps}>
+                  {ps}
+                </option>
+              ))}
+            </select>
+          </div>
           <div className="col-md-3">
             <button
               className="mt-8 dashboard-filter-buttonblue"

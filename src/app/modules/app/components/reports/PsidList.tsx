@@ -64,7 +64,7 @@ function PsidList() {
 
   const updateHeaderContext = useUpdateHeaderContext();
   const columns: any = useMemo(() => COLUMNS, []);
-  const paymentStatus: any = useMemo(() => ["PAID", "UNPAID"], []);
+  const transactionType: any = useMemo(() => ["ALL", "1BILL", "CARD"], []);
   const _newDate = useMemo(
     () => moment(new Date()).format(dt.dbDateFormat),
     []
@@ -87,7 +87,7 @@ function PsidList() {
     pageIndex: currentPage - 1,
     pageSize: 10,
     search: "",
-    paymentStatus: paymentStatus[0],
+    transactionType: transactionType[0],
   });
 
   const [psid, setPsid] = useState<IPsidResponse[]>();
@@ -172,9 +172,9 @@ function PsidList() {
   };
 
   const statusChangeHandler = (e: any) => {
-    const paymentStatus = e.target.value;
+    const transactionType = e.target.value;
     setCurrentPage(1);
-    setFilter((filter: any) => ({ ...filter, paymentStatus }));
+    setFilter((filter: any) => ({ ...filter, transactionType }));
   };
 
   function onSearchChange(e: any) {
@@ -292,9 +292,9 @@ function PsidList() {
           </div>
 
           <div className="col-md-3">
-            <label className="filter-label">Payment Status</label>
+            <label className="filter-label">Transaction Type</label>
             <select className="form-control" onChange={statusChangeHandler}>
-              {paymentStatus.map((ps: string) => (
+              {transactionType.map((ps: string) => (
                 <option key={ps} value={ps}>
                   {ps}
                 </option>

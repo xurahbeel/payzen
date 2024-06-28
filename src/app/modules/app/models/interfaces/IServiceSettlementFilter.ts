@@ -1,4 +1,5 @@
 export interface IServiceSettlementFilter {
-    toDate: string
-    companyId: string
+  toDate: string;
+  companyId: string;
+  transactionType: string;
 }

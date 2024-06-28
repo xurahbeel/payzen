@@ -108,6 +108,7 @@ function PaymentTransaction() {
   const [pageSize, setPageSize] = useState(10);
   const [companies, setCompanies] = useState<ICompany[]>([]);
   const [companyServices, setCompanyServices] = useState<ICompanyService[]>([]);
+  const transactionType: any = useMemo(() => ["ALL", "1BILL", "CARD"], []);
   const [filter, setFilter] = useState<IPsidFilter>({
     startDate: _newDate,
     endDate: _newDate,
@@ -116,7 +117,7 @@ function PaymentTransaction() {
     pageIndex: currentPage - 1,
     pageSize: pageSize,
     search: "",
-    paymentStatus: "PAID",
+    transactionType: "ALL",
   });
   const [paymentTransaction, setPaymentTransaction] =
     useState<IPaymentTransactionResponse>();
@@ -240,6 +241,12 @@ function PaymentTransaction() {
     searchUtility(value, setFilter, companies, getCompanyServiceList);
   }
 
+  const statusChangeHandler = (e: any) => {
+    const transactionType = e.target.value;
+    setCurrentPage(1);
+    setFilter((filter: any) => ({ ...filter, transactionType }));
+  };
+
   const serviceChangeHandler = (e: any) => {
     let serviceId = "0";
     if (e.target.value) {
@@ -361,7 +368,16 @@ function PaymentTransaction() {
               value={filter.serviceId}
             />
           </div>
-          <div className="col-md-3"></div>
+          <div className="col-md-3">
+            <label className="filter-label">Transaction Type</label>
+            <select className="form-control" onChange={statusChangeHandler}>
+              {transactionType.map((ps: string) => (
+                <option key={ps} value={ps}>
+                  {ps}
+                </option>
+              ))}
+            </select>
+          </div>
           <div className="col-md-3">
             <label className="filter-label">Start date</label>
             <input
