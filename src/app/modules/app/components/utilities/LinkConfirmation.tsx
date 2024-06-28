@@ -47,6 +47,13 @@ function LinkConfirmation() {
     }
   };
 
+  const onChangeConsumerNumber = (e: any) => {
+    const value = e.target.value;
+    if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
+      setFilter((prev) => ({ ...prev, consumerNumber: value }));
+    }
+  };
+
   useEffect(() => {
     updateHeaderContext({ pageTitle: "1Link Confirmation" });
   }, []);
@@ -62,15 +69,7 @@ function LinkConfirmation() {
               className="form-control"
               type="text"
               value={filter?.consumerNumber || ""}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (
-                  value === "" ||
-                  (/^\d+$/.test(value) && value.length <= 14)
-                ) {
-                  setFilter((prev) => ({ ...prev, consumerNumber: value }));
-                }
-              }}
+              onChange={onChangeConsumerNumber}
               placeholder="Consumer Number"
               maxLength={14}
             />
