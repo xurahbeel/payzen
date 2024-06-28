@@ -17,6 +17,7 @@ import ServiceWiseSettlement from '../modules/app/components/reports/ServiceWise
 import TransactionSummary from '../modules/app/components/reports/TransactionSummary'
 import IntimationFailiure from '../modules/app/components/reports/IntimationFailure'
 import CompanySettlements from '../modules/app/components/reports/CompanySettlements'
+import LinkConfirmation from '../modules/app/components/utilities/LinkConfirmation'
 
 const PrivateRoutes = () => (
   <Routes>
@@ -26,6 +27,7 @@ const PrivateRoutes = () => (
       <Route path='service-wise-settlement' element={<ServiceWiseSettlement />} />
       <Route path='transactions-summary' element={<TransactionSummary />} />
       <Route path='psid-list' element={<PsidList />} />
+      <Route path='link-confirmation' element={<LinkConfirmation />} />
       <Route path='intimation-failure' element={<IntimationFailiure />} />
       <Route path='generate-psids' element={<GeneratePsid />} />
       <Route path='daily-settlement' element={<DailySettlment />} />
