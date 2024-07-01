@@ -39,8 +39,6 @@ function PaymentTransaction() {
     () => moment(new Date()).format(dt.dbDateFormat),
     []
   );
-  const [loader, setLoader] = useState(false);
-  // const [columns, setColumns] = useState(COLUMNS);
   const [pageData, setPageData] = useState<any>({
     rowData: [],
     isLoading: false,
