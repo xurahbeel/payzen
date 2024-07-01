@@ -22,73 +22,6 @@ import { searchUtility } from "../../../../utils/searchUtility";
 
 function PaymentTransaction() {
   const { auth } = useAuth();
-  let COLUMNS = [
-    {
-      Header: "S.No.",
-      accessor: "srno",
-    },
-    {
-      Header: "PSID",
-      accessor: "consumerNumber",
-    },
-    {
-      Header: "CNIC",
-      accessor: "cnic",
-    },
-    {
-      Header: "Consumer Name",
-      accessor: "consumerName",
-    },
-    {
-      Header: "Challan #",
-      accessor: "challanNumber",
-    },
-    {
-      Header: "Service",
-      accessor: "serviceName",
-    },
-    {
-      Header: "Bank",
-      accessor: "bank",
-    },
-    {
-      Header: "Transaction Amount",
-      accessor: "transactionAmount",
-    },
-    {
-      Header: "Transaction ID",
-      accessor: "transactionAuthId",
-    },
-    {
-      Header: "Transaction Date",
-      accessor: "transactionDate",
-    },
-    {
-      Header: "Transaction Time",
-      accessor: "transactionTime",
-    },
-    {
-      Header: "Challan Amount",
-      accessor: "rudaAmount",
-    },
-  ];
-  if (
-    ["ROLE_PITB_ADMIN", "ROLE_ADMIN", "PITB_FINANCE"].includes(
-      auth?.role?.roleType
-    )
-  ) {
-    COLUMNS.push({
-      Header: "PITB charges",
-      accessor: "pitbAmount",
-    });
-    COLUMNS.push({
-      Header: "1-link charges",
-      accessor: "link1Amount",
-    });
-  }
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  let columns: any = useMemo(() => COLUMNS, []);
 
   // const data = useMemo(() => MOCK_DATA, [])
   const updateHeaderContext = useUpdateHeaderContext();
@@ -121,6 +54,79 @@ function PaymentTransaction() {
   });
   const [paymentTransaction, setPaymentTransaction] =
     useState<IPaymentTransactionResponse>();
+
+  let columns: any = useMemo(() => {
+    let columns = [
+      {
+        Header: "S.No.",
+        accessor: "srno",
+      },
+      {
+        Header: "PSID",
+        accessor: "consumerNumber",
+      },
+      {
+        Header: "CNIC",
+        accessor: "cnic",
+      },
+      {
+        Header: "Consumer Name",
+        accessor: "consumerName",
+      },
+      {
+        Header: "Challan #",
+        accessor: "challanNumber",
+      },
+      {
+        Header: "Service",
+        accessor: "serviceName",
+      },
+      {
+        Header: "Bank",
+        accessor: "bank",
+      },
+      {
+        Header: "Transaction Amount",
+        accessor: "transactionAmount",
+      },
+      {
+        Header: "Transaction ID",
+        accessor: "transactionAuthId",
+      },
+      {
+        Header: "Transaction Date",
+        accessor: "transactionDate",
+      },
+      {
+        Header: "Transaction Time",
+        accessor: "transactionTime",
+      },
+      {
+        Header: "Challan Amount",
+        accessor: "rudaAmount",
+      },
+    ];
+
+    if (
+      ["ROLE_PITB_ADMIN", "ROLE_ADMIN", "PITB_FINANCE"].includes(
+        auth?.role?.roleType
+      )
+    ) {
+      columns.push({
+        Header: "PITB charges",
+        accessor: "pitbAmount",
+      });
+      if (filter.transactionType !== "CARD") {
+        columns.push({
+          Header: "1-link charges",
+          accessor: "link1Amount",
+        });
+      }
+    }
+
+    return columns;
+  }, [auth?.role?.roleType, filter.transactionType]);
+
   useEffect(() => {
     updateHeaderContext({ pageTitle: "Payment Transactions" });
     getCompanyList();
@@ -281,6 +287,7 @@ function PaymentTransaction() {
         companyId: filter.companyId,
         serviceId: filter.serviceId,
         search: -1,
+        transactionType: filter.transactionType,
         totalItems: pageData.totalRows,
       };
 
@@ -298,6 +305,8 @@ function PaymentTransaction() {
           payload.companyId +
           "/" +
           payload.search +
+          "/" +
+          payload.transactionType +
           "/" +
           payload.totalItems +
           "/" +
@@ -465,15 +474,17 @@ function PaymentTransaction() {
                       PKR
                     </span>
                   </div>
-                  <div>
-                    <span>
-                      <b>1-Link Total Charges :</b>{" "}
-                      {Number(
-                        paymentTransaction?.link1TotalAmount
-                      ).toLocaleString()}{" "}
-                      PKR{" "}
-                    </span>
-                  </div>
+                  {filter.transactionType !== "CARD" && (
+                    <div>
+                      <span>
+                        <b>1-Link Total Charges :</b>{" "}
+                        {Number(
+                          paymentTransaction?.link1TotalAmount
+                        ).toLocaleString()}{" "}
+                        PKR{" "}
+                      </span>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
