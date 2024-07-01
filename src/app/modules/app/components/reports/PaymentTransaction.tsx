@@ -29,6 +29,7 @@ function PaymentTransaction() {
     () => moment(new Date()).format(dt.dbDateFormat),
     []
   );
+  const [loader, setLoader] = useState(false);
   // const [columns, setColumns] = useState(COLUMNS);
   const [pageData, setPageData] = useState<any>({
     rowData: [],
@@ -167,6 +168,7 @@ function PaymentTransaction() {
   };
 
   const getReportData = async () => {
+    setLoader(true);
     const response = await getPaymentTransactions(filter);
     if (response.status === 200) {
       const { content, totalAmount, totalRecord } = response.data;
@@ -201,6 +203,7 @@ function PaymentTransaction() {
         totalRows: Number(totalRecord),
       }));
     }
+    setLoader(false);
   };
 
   // OnChange Handler
@@ -434,7 +437,7 @@ function PaymentTransaction() {
           <AppTable
             columns={columns}
             data={pageData.rowData}
-            isLoading={pageData.isLoading}
+            isLoading={pageData.isLoading || loader}
           />
           <Pagination
             totalRows={pageData.totalRows}
