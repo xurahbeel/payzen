@@ -12,6 +12,7 @@ import {
   ICompanyService,
   IPaymentTransactionResponse,
   IPsidFilter,
+  IPsidStatusDetails,
 } from "../../models/interfaces";
 import AppTable from "../table";
 import Pagination from "../table/pagination";
@@ -19,6 +20,15 @@ import { useAuth } from "../../../auth/core/Auth";
 import CompanySearchDropDown from "../../reusableComponents/CompanySearchDropDown";
 import ServicesSearchDropDown from "../../reusableComponents/ServicesSearchDropDown";
 import { searchUtility } from "../../../../utils/searchUtility";
+import {
+  Modal,
+  Container,
+  Card,
+  OverlayTrigger,
+  Tooltip,
+  Button,
+} from "react-bootstrap";
+import { getPsidStatusDetail } from "../../../../services/PsidStatusDetail";
 
 function PaymentTransaction() {
   const { auth } = useAuth();
@@ -42,6 +52,7 @@ function PaymentTransaction() {
   const [companies, setCompanies] = useState<ICompany[]>([]);
   const [companyServices, setCompanyServices] = useState<ICompanyService[]>([]);
   const transactionType: any = useMemo(() => ["ALL", "1BILL", "CARD"], []);
+  const [loader, setLoader] = useState(false);
   const [filter, setFilter] = useState<IPsidFilter>({
     startDate: _newDate,
     endDate: _newDate,
@@ -126,6 +137,14 @@ function PaymentTransaction() {
 
     return columns;
   }, [auth?.role?.roleType, filter.transactionType]);
+  const [consumerNumber, setConsumerNumber] = useState<string>();
+  const [showModal, setShowModal] = useState(false);
+
+  const [psidStatus, setPsidStatus] = useState<IPsidStatusDetails>();
+
+  const handleClose = () => {
+    setShowModal(false);
+  };
 
   useEffect(() => {
     updateHeaderContext({ pageTitle: "Payment Transactions" });
@@ -240,6 +259,15 @@ function PaymentTransaction() {
       serviceId: "0",
       pageIndex: 0,
     }));
+  };
+
+  const onConsumerNumberClick = async (id: string) => {
+    setLoader(true);
+    setConsumerNumber(id);
+    const psidDetails = await getPsidStatusDetail(id);
+    setPsidStatus(psidDetails?.data?.content?.[0]);
+    setLoader(false);
+    setShowModal(true);
   };
 
   function onSearchChange(e: any) {
@@ -433,8 +461,18 @@ function PaymentTransaction() {
         <div className="card p-3">
           <AppTable
             columns={columns}
-            data={pageData.rowData}
-            isLoading={pageData.isLoading}
+            data={pageData.rowData.map((row: any) => ({
+              ...row,
+              consumerNumber: (
+                <a
+                  href="#"
+                  onClick={() => onConsumerNumberClick(row?.consumerNumber)}
+                >
+                  {row.consumerNumber}
+                </a>
+              ),
+            }))}
+            isLoading={pageData.isLoading || loader}
           />
           <Pagination
             totalRows={pageData.totalRows}
@@ -516,6 +554,60 @@ function PaymentTransaction() {
           </div>
         </div>
       )}
+      <Modal
+        show={showModal}
+        onHide={handleClose}
+        dialogClassName="modal-dialog-centered modal-dialog-scrollable modal-lg"
+      >
+        <Modal.Header>
+          <Modal.Title>PSID status</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Container className="d-flex justify-content-between">
+            <div>
+              <div>
+                <strong className="w-25 text-center">Consumer Number</strong>
+              </div>
+              <div className="text-center mt-2">{consumerNumber}</div>
+            </div>
+            <div>
+              <div>
+                <strong className="w-25 text-center">Confirmation</strong>
+              </div>
+              <div className="text-center mt-2">
+                {psidStatus?.isConfirmed ? (
+                  <i
+                    className="bi bi-check-circle"
+                    style={{ color: "green" }}
+                  ></i>
+                ) : (
+                  <i className="bi bi-x-circle" style={{ color: "red" }}></i>
+                )}
+              </div>
+            </div>
+            <div className="w-25 text-center">
+              <div>
+                <strong>Intimation</strong>
+              </div>
+              <div className="text-center mt-2">
+                {psidStatus?.isIntimated ? (
+                  <i
+                    className="bi bi-check-circle"
+                    style={{ color: "green" }}
+                  ></i>
+                ) : (
+                  <i className="bi bi-x-circle" style={{ color: "red" }}></i>
+                )}
+              </div>
+            </div>
+          </Container>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleClose}>
+            Close
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </div>
   );
 }
