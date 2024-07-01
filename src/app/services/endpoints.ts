@@ -5,4 +5,5 @@ export const endPoints = {
   ADD_SERVICE_URL: `/addCompanyService`,
   COMPANY_TRANSACTIONS_SUMMARY_URL: `/reporting/companyTransactionsSummary`,
   LINK_CONFIRMATION_URL: `/confirmation`,
+  PSID_STATUS_DETAILS_URL: `/reporting/psidStatus`
 };
