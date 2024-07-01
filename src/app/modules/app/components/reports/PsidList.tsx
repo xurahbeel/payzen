@@ -22,6 +22,7 @@ import { searchUtility } from "../../../../utils/searchUtility";
 
 function PsidList() {
   const { auth } = useAuth();
+  const [loader, setLoader] = useState(false)
 
   const COLUMNS = [
     {
@@ -114,6 +115,7 @@ function PsidList() {
   };
 
   const getReportData = async () => {
+    setLoader(true)
     const response = await getPsidList(filter);
     if (response.status === 200) {
       const { content, totalAmount, totalRecord } = response.data;
@@ -134,6 +136,7 @@ function PsidList() {
         totalRows: Number(totalRecord),
       }));
     }
+    setLoader(false)
   };
 
   // OnChange Handler
@@ -341,7 +344,7 @@ function PsidList() {
           <AppTable
             columns={columns}
             data={pageData.rowData}
-            isLoading={pageData.isLoading}
+            isLoading={pageData.isLoading || loader}
           />
           <Pagination
             totalRows={pageData.totalRows}
