@@ -51,10 +51,16 @@ function RevertedTransaction() {
     setPageData((prev: any) => ({ ...prev, isLoading: true }));
     const response = await getRevertedTransactionsList(
       init
-        ? initialFilter
+        ? {
+            ...initialFilter,
+            startDate: `${initialFilter.startDate} 00:00:00`,
+            endDate: `${initialFilter.endDate} 23:59:59`,
+          }
         : {
             ...filter,
             pageSize: Number(filter.pageSize),
+            startDate: `${initialFilter.startDate} 00:00:00`,
+            endDate: `${initialFilter.endDate} 23:59:59`,
           }
     );
     if (response.status === 200) {
