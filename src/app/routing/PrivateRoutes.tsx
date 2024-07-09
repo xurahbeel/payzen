@@ -18,6 +18,8 @@ import TransactionSummary from '../modules/app/components/reports/TransactionSum
 import IntimationFailiure from '../modules/app/components/reports/IntimationFailure'
 import CompanySettlements from '../modules/app/components/reports/CompanySettlements'
 import LinkConfirmation from '../modules/app/components/utilities/LinkConfirmation'
+import RevertTransaction from '../modules/app/components/reports/RevertTransaction'
+import RevertedTransaction from '../modules/app/components/reports/RevertedTransactions'
 
 const PrivateRoutes = () => (
   <Routes>
@@ -40,6 +42,8 @@ const PrivateRoutes = () => (
       <Route path='profile/update-password' element={<ChangePassword />} />
       <Route path='basic-table' element={<BasicTable />} />
       <Route path='company-settlements' element={<CompanySettlements />} />
+      <Route path='revertTransactions' element={<RevertTransaction />} />
+      <Route path='revertReport' element={<RevertedTransaction />} />
       <Route index element={<Dashbord />} />
     </Route>
   </Routes>

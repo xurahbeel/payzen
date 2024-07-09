@@ -5,5 +5,8 @@ export const endPoints = {
   ADD_SERVICE_URL: `/addCompanyService`,
   COMPANY_TRANSACTIONS_SUMMARY_URL: `/reporting/companyTransactionsSummary`,
   LINK_CONFIRMATION_URL: `/confirmation`,
-  PSID_STATUS_DETAILS_URL: `/reporting/psidStatus`
+  PSID_STATUS_DETAILS_URL: `/reporting/psidStatus`,
+  REJECTED_PAYMENT_CONFIRMATION_REPORT_URL: `/reporting/rejectedPaymentConfirmationReport`,
+  REVERT_PAYMENT_URL: `/reporting/revertPayment`,
+  REVERTED_PAYMENT_LIST_URL: `/reporting/revertedPaymentList`,
 };
