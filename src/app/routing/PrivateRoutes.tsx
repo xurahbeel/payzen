@@ -20,6 +20,8 @@ import CompanySettlements from '../modules/app/components/reports/CompanySettlem
 import LinkConfirmation from '../modules/app/components/utilities/LinkConfirmation'
 import RevertTransaction from '../modules/app/components/reports/RevertTransaction'
 import RevertedTransaction from '../modules/app/components/reports/RevertedTransactions'
+import ActivatePayment from '../modules/app/components/config/ActivatePayment'
+import ActivateIntimation from '../modules/app/components/config/ActivateIntimation'
 
 const PrivateRoutes = () => (
   <Routes>
@@ -44,6 +46,8 @@ const PrivateRoutes = () => (
       <Route path='company-settlements' element={<CompanySettlements />} />
       <Route path='revertTransactions' element={<RevertTransaction />} />
       <Route path='revertReport' element={<RevertedTransaction />} />
+      <Route path='activate-intimations' element={<ActivateIntimation />} />
+      <Route path='activate-payments' element={<ActivatePayment />} />
       <Route index element={<Dashbord />} />
     </Route>
   </Routes>
