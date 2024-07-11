@@ -9,4 +9,6 @@ export const endPoints = {
   REJECTED_PAYMENT_CONFIRMATION_REPORT_URL: `/reporting/rejectedPaymentConfirmationReport`,
   REVERT_PAYMENT_URL: `/reporting/revertPayment`,
   REVERTED_PAYMENT_LIST_URL: `/reporting/revertedPaymentList`,
+  PAYMENT_INTIMATION_CONFIGURATION_URL: '/reporting/paymentIntimationConfiguration',
+  PAYMENT_CONFIGURATION_URL: '/reporting/paymentConfiguration'
 };
