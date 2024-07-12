@@ -25,6 +25,11 @@ function ServiceWiseSettlement() {
   );
   const transactionType: any = useMemo(() => ["1BILL", "CARD"], []);
   const [companies, setCompanies] = useState<ICompany[]>([]);
+  const initialFilter = {
+    toDate: _newDate,
+    companyId: "0",
+    transactionType: "1BILL",
+  };
   const [filter, setFilter] = useState<IServiceSettlementFilter>({
     toDate: _newDate,
     companyId: "0",
@@ -62,8 +67,10 @@ function ServiceWiseSettlement() {
     setCompanies(response);
   };
 
-  const getReportData = async () => {
-    const response = await getServiceWiseSettlement(filter);
+  const getReportData = async (init: boolean = false) => {
+    const response = await getServiceWiseSettlement(
+      init ? initialFilter : filter
+    );
     if (response.status === 200) {
       const { content } = response.data;
       const serviceSettlementObj: IServiceSettlementResponse[] = content;
@@ -88,6 +95,11 @@ function ServiceWiseSettlement() {
   };
 
   function exportExcel(): void {}
+
+  const _initFilters = () => {
+    setFilter(initialFilter);
+    getReportData(true);
+  };
 
   const statusChangeHandler = (e: any) => {
     const transactionType = e.target.value;
@@ -139,7 +151,7 @@ function ServiceWiseSettlement() {
               />
             </div>
           )}
-          <div className="col-md-3">
+          <div className="col-md-2">
             <label className="filter-label">Transaction Type</label>
             <select className="form-control" onChange={statusChangeHandler}>
               {transactionType.map((ps: string) => (
@@ -150,15 +162,28 @@ function ServiceWiseSettlement() {
             </select>
           </div>
 
-          <div className="col-md-3">
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
-              onClick={getReportData}
+              onClick={() => getReportData()}
+              style={{ width: "100%" }}
             >
               Filter
+            </button>
+          </div>
+          <div className="col-md-2">
+            <button
+              className="mt-8 dashboard-filter-buttongrey"
+              data-aos="flip-left"
+              data-aos-easing="ease-out-cubic"
+              data-aos-duration="2000"
+              onClick={_initFilters}
+              style={{ width: "100%" }}
+            >
+              Reset
             </button>
           </div>
         </div>

@@ -22,6 +22,12 @@ function CompanySettlements() {
   );
   const transactionType: any = useMemo(() => ["1BILL", "CARD"], []);
 
+  const initialFilter = {
+    startDate: _newDate,
+    endDate: _newDate,
+    transactionType: "1BILL",
+  };
+
   const [filter, setFilter] = useState<ITransactionSummaryFilter>({
     startDate: _newDate,
     endDate: _newDate,
@@ -43,10 +49,12 @@ function CompanySettlements() {
     getReportData();
   }, []);
 
-  const getReportData = async () => {
+  const getReportData = async (init: boolean = false) => {
     setCompanyTransactionSummary([]);
     setTotalChallanAmount(0);
-    const response = await getCompanyTransactionsSummary(filter);
+    const response = await getCompanyTransactionsSummary(
+      init ? initialFilter : filter
+    );
     if (response.status === 200) {
       const { content } = response.data;
       const transactionSummaryObj: ITransactionSummaryResponse[] = content;
@@ -133,6 +141,11 @@ function CompanySettlements() {
     setFilter((filter: any) => ({ ...filter, endDate: e.target.value }));
   };
 
+  const _initFilters = () => {
+    setFilter(initialFilter);
+    getReportData(true);
+  };
+
   var rows =
     companyTransactionSummary &&
     companyTransactionSummary.length > 0 &&
@@ -207,7 +220,7 @@ function CompanySettlements() {
               onChange={onChangeEndDate}
             />
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
             <label className="filter-label">Transaction Type</label>
             <select className="form-control" onChange={statusChangeHandler}>
               {transactionType.map((ps: string) => (
@@ -217,16 +230,28 @@ function CompanySettlements() {
               ))}
             </select>
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
-              onClick={getReportData}
+              onClick={() => getReportData()}
               style={{ width: "100%" }}
             >
               Filter
+            </button>
+          </div>
+          <div className="col-md-2">
+            <button
+              className="mt-8 dashboard-filter-buttongrey"
+              data-aos="flip-left"
+              data-aos-easing="ease-out-cubic"
+              data-aos-duration="2000"
+              onClick={_initFilters}
+              style={{ width: "100%" }}
+            >
+              Reset
             </button>
           </div>
         </div>

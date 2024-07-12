@@ -34,6 +34,7 @@ function PaymentTransaction() {
   const { auth } = useAuth();
 
   // const data = useMemo(() => MOCK_DATA, [])
+
   const updateHeaderContext = useUpdateHeaderContext();
   const _newDate = useMemo(
     () => moment(new Date()).format(dt.dbDateFormat),
@@ -52,6 +53,18 @@ function PaymentTransaction() {
   const [companyServices, setCompanyServices] = useState<ICompanyService[]>([]);
   const transactionType: any = useMemo(() => ["ALL", "1BILL", "CARD"], []);
   const [loader, setLoader] = useState(false);
+
+  const initialFilter = {
+    startDate: _newDate,
+    endDate: _newDate,
+    companyId: "0",
+    serviceId: "0",
+    pageIndex: currentPage - 1,
+    pageSize: pageSize,
+    search: "",
+    transactionType: "ALL",
+  };
+
   const [filter, setFilter] = useState<IPsidFilter>({
     startDate: _newDate,
     endDate: _newDate,
@@ -184,9 +197,11 @@ function PaymentTransaction() {
     setCompanyServices(response);
   };
 
-  const getReportData = async () => {
+  const getReportData = async (init: boolean = false) => {
     setLoader(true);
-    const response = await getPaymentTransactions(filter);
+    const response = await getPaymentTransactions(
+      init ? initialFilter : filter
+    );
     if (response.status === 200) {
       const { content, totalAmount, totalRecord } = response.data;
       setTotalAmount(totalAmount);
@@ -275,6 +290,11 @@ function PaymentTransaction() {
     const value = e.target.value;
     searchUtility(value, setFilter, companies, getCompanyServiceList);
   }
+
+  const _initFilters = () => {
+    setFilter(initialFilter);
+    getReportData(true);
+  };
 
   const statusChangeHandler = (e: any) => {
     const transactionType = e.target.value;
@@ -434,24 +454,38 @@ function PaymentTransaction() {
               onChange={onChangeEndDate}
             />
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
-              onClick={getReportData}
+              onClick={() => getReportData()}
+              style={{ width: "100%" }}
             >
               Filter
             </button>
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
+            <button
+              className="mt-8 dashboard-filter-buttongrey"
+              data-aos="flip-left"
+              data-aos-easing="ease-out-cubic"
+              data-aos-duration="2000"
+              onClick={_initFilters}
+              style={{ width: "100%" }}
+            >
+              Reset
+            </button>
+          </div>
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttongrey"
               data-aos="flip-left"
               data-aos-easing="ease-out-cubic"
               data-aos-duration="2000"
               onClick={exportExcel}
+              style={{ width: "100%" }}
             >
               Download Excel
             </button>
