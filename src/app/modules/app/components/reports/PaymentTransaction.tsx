@@ -522,14 +522,14 @@ function PaymentTransaction() {
                 auth?.role.roleType === "ROLE_PITB_ADMIN") && (
                 <div>
                   <span>
-                    <b>Overall Charges : </b>
+                    <b>Transaction Amount : </b>
                     {Number(totalAmount).toLocaleString()} PKR
                   </span>
                 </div>
               )}
               <div>
                 <span>
-                  <b>Company Charges : </b>
+                  <b>Company Collection : </b>
                   {Number(
                     paymentTransaction?.companyTotalAmount
                   ).toLocaleString()}{" "}
