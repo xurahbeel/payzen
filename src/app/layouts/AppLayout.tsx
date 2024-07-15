@@ -232,7 +232,6 @@ export default function AppLayout() {
                     className="trapezoid"
                     id="menu-toggle"
                     onClick={toggleSidebar} 
-                    style={{ border: "2px solid red" }}
                   >
                     <i className="fa fa-bars" aria-hidden="true"></i>
                   </div>
