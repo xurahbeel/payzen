@@ -168,9 +168,6 @@ function DailySettlment() {
                     </Button> */}
             <button
               className="mt-2 dashboard-filter-buttonblue float-right"
-              data-aos="flip-left"
-              data-aos-easing="ease-out-cubic"
-              data-aos-duration="2000"
               onClick={handleShow}
             >
               Add Settlement
@@ -234,9 +231,6 @@ function DailySettlment() {
           <div className="col-md-3">
             <button
               className="mt-4 dashboard-filter-buttonblue float-right"
-              data-aos="flip-left"
-              data-aos-easing="ease-out-cubic"
-              data-aos-duration="2000"
               onClick={getSettlementData}
             >
               Filter

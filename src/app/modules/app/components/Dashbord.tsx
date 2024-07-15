@@ -103,8 +103,8 @@ export default function Dashbord() {
                 </div>
                 <div className="col-md-4">
                     <div className="dashboard-top-filter dashboard-top-filter2">
-                        <button className="dashboard-filter-buttonblue-main" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={getStats}>Filter</button>
-                        <button className="dashboard-filter-buttongrey-main" data-aos="flip-right" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={_initFilters}>Reset</button>
+                        <button className="dashboard-filter-buttonblue-main" onClick={getStats}>Filter</button>
+                        <button className="dashboard-filter-buttongrey-main" onClick={_initFilters}>Reset</button>
                     </div>
                 </div>
             </div>

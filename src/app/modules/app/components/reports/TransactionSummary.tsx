@@ -314,9 +314,6 @@ function TransactionSummary() {
           <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
-              data-aos="flip-left"
-              data-aos-easing="ease-out-cubic"
-              data-aos-duration="2000"
               onClick={() => getReportData()}
               style={{ width: `100%` }}
             >
@@ -326,9 +323,6 @@ function TransactionSummary() {
           <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttongrey"
-              data-aos="flip-left"
-              data-aos-easing="ease-out-cubic"
-              data-aos-duration="2000"
               onClick={_initFilters}
               style={{ width: "100%" }}
             >
