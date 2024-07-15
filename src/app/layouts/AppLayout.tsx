@@ -12,6 +12,8 @@ import { HeaderContext, HeaderProvider } from "../contexts/HeaderContext";
 export default function AppLayout() {
   const { auth, logout } = useAuth();
   const [menuIndexes, setMenuIndexes] = useState<number>();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
 
   // const pageTitle = 'Page Title';
   const { pathname } = useLocation();
@@ -26,6 +28,10 @@ export default function AppLayout() {
       opacity: 0,
     },
   };
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
 
   const pageTransition = {
     type: "tween",
@@ -180,7 +186,7 @@ export default function AppLayout() {
   return (
     <HeaderProvider>
       <div style={{ background: "#f4f4f4" }}>
-        <div className="wrapper">
+        <div className={`wrapper ${isSidebarOpen ? 'toggled' : ''}`}>
           <div className="sidebar-wrapper">
             <div className="sidebar-heading clearfix">
               <div>
@@ -225,6 +231,7 @@ export default function AppLayout() {
                     data-aos-duration="2000"
                     className="trapezoid"
                     id="menu-toggle"
+                    onClick={toggleSidebar} 
                   >
                     <i className="fa fa-bars" aria-hidden="true"></i>
                   </div>
@@ -235,13 +242,14 @@ export default function AppLayout() {
                   >
                     {value.pageTitle}{" "}
                   </div>
+
                   <div className="navbar-collapse" id="navbarSupportedContent">
                     <ul className="navbar-nav nav-responsive">
                       <li className="nav-item dropdown">
                         <div
                           data-aos="fade-right"
                           data-aos-duration="2000"
-                          className="nav-link dropdown-toggle cp"
+                          className="nav-link dropdown-toggle cp welcome-message"
                           id="navbarDropdown"
                           role="button"
                           data-toggle="dropdown"
