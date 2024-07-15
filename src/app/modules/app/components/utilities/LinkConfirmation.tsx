@@ -87,9 +87,6 @@ function LinkConfirmation() {
           <div className="col-md-3">
             <button
               className="mt-8 dashboard-filter-buttonblue"
-              data-aos="flip-left"
-              data-aos-easing="ease-out-cubic"
-              data-aos-duration="2000"
               onClick={getReportData}
             >
               Get Details
