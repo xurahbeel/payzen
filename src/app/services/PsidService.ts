@@ -14,6 +14,7 @@ export const PSID_LIST_URL = `${API_URL}/reporting/psids`
 export const COMPANY_URL = `${API_URL}/companies`
 export const COMPANY_SERVICE_URL = `${API_URL}/getCompanyServices`
 export const TRANSACTION_SUMMARY_URL = `${API_URL}/reporting/transactionsSummary`
+export const TRANSACTION_SUMMARY_URL_ACCOUNT_WISE = `${API_URL}/reporting/accountWiseTransactionsSummary`
 export const TRANSACTION_SUMMARY_DETAIL_URL = `${API_URL}/reporting/transactionsSummaryDetails`
 
 export function getDashboardStats(payload: DashboardFilter | undefined) {
@@ -55,6 +56,10 @@ export const getServiceWiseSettlement = (payload: IServiceSettlementFilter | und
 
 export const getTransactionSummary = (payload: ITransactionSummaryFilter | undefined): Promise<any> => {
     return axios.post(TRANSACTION_SUMMARY_URL, payload)
+}
+
+export const getTransactionSummaryAccountWise = (payload: ITransactionSummaryFilter | undefined): Promise<any> => {
+    return axios.post(TRANSACTION_SUMMARY_URL_ACCOUNT_WISE, payload)
 }
 
 export const getTransactionSummaryDetail = (payload: ITransactionSummaryDetailFilter | undefined): Promise<any> => {

@@ -4,6 +4,7 @@ import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
 import { dt } from "../../../../helpers/AppHelpers";
 import {
   getTransactionSummary,
+  getTransactionSummaryAccountWise,
   getTransactionSummaryDetail,
 } from "../../../../services/PsidService";
 import {
@@ -29,13 +30,13 @@ function TransactionSummary() {
   const initialFilter = {
     startDate: _newDate,
     endDate: _newDate,
-    transactionType: "1BILL",
+    // transactionType: "1BILL",
   };
 
   const [filter, setFilter] = useState<ITransactionSummaryFilter>({
     startDate: _newDate,
     endDate: _newDate,
-    transactionType: "1BILL",
+    // transactionType: "1BILL",
   });
 
   const [transactionSummary, setTransactionSummary] =
@@ -126,20 +127,20 @@ function TransactionSummary() {
     }
   };
 
-  const handleShow = async (serviceId: number, serviceName: string) => {
+  const handleShow = async (companyId: number) => {
     setTransactionBifurcation([]);
-    setServiceBifurcation(serviceName);
-    const response = await getTransactionSummaryDetail({
+    // setServiceBifurcation(serviceName);
+    const response = await getTransactionSummaryAccountWise({
       startDate: filter.startDate,
       endDate: filter.endDate,
-      companyServiceId: serviceId,
+      companyId: companyId,
     });
     if (response.status === 200) {
       const data = response.data.content;
       setTransactionBifurcation(data);
       // console.log(data);
       setShow(true);
-      setActiveDetailServiceId(serviceId);
+      setActiveDetailServiceId(companyId);
     }
   };
 
@@ -177,8 +178,21 @@ function TransactionSummary() {
           <>
             <tr key={index + 50}>
               {/* <td></td> */}
-              <td colSpan={5}>
+              <td colSpan={4}>
                 <b>{row.companyName}</b>
+              </td>
+              <td>
+                <td className="text-center">
+                  <button
+                    className="btn btn-sm border-0"
+                    onClick={() => {
+                      if (!show) handleShow(row.companyId);
+                      else setShow(false);
+                    }}
+                  >
+                    View
+                  </button>
+                </td>
               </td>
             </tr>
             {row.serviceTransactionSummary &&
@@ -193,28 +207,12 @@ function TransactionSummary() {
                         <td>{crow.serviceName}</td>
                         <td>{Number(crow.challanAmount).toLocaleString()}</td>
                         <td>{Number(crow.pitbCharges).toLocaleString()}</td>
-                        <td className="text-center">
-                          <button
-                            className="btn btn-sm"
-                            onClick={() => {
-                              if (!show)
-                                handleShow(crow.serviceId, crow.serviceName);
-                              else setShow(false);
-                            }}
-                          >
-                            View
-                          </button>
-                        </td>
+                        <td />
                       </tr>
 
-                      {show && activeDetailServiceId === crow.serviceId && (
+                      {show && activeDetailServiceId === row.companyId && (
                         <tr>
                           <td colSpan={5}>
-                            {/* <div>
-                              <Modal.Title>
-                                Amount Bifurcation Detail | {serviceBifurcation}
-                              </Modal.Title>
-                            </div> */}
                             <Modal.Body>
                               <table>
                                 <thead>
@@ -241,6 +239,15 @@ function TransactionSummary() {
                                         </tr>
                                       )
                                     )}
+                                  {transactionBifurcation?.length == 0 && (
+                                    <tr>
+                                      <td />
+                                      <div style={{ textAlign: "center", marginTop: '20px' }}>
+                                        No record found.
+                                      </div>
+                                      <td />
+                                    </tr>
+                                  )}
                                 </tbody>
                               </table>
                             </Modal.Body>
@@ -300,7 +307,8 @@ function TransactionSummary() {
               onChange={onChangeEndDate}
             />
           </div>
-          <div className="col-md-2">
+          {/* <div className="col-md-2"></div> */}
+          {/* <div className="col-md-2">
             <label className="filter-label">Transaction Type</label>
             <select className="form-control" onChange={statusChangeHandler}>
               {transactionType.map((ps: string) => (
@@ -309,7 +317,7 @@ function TransactionSummary() {
                 </option>
               ))}
             </select>
-          </div>
+          </div> */}
 
           <div className="col-md-2">
             <button
