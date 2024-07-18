@@ -428,7 +428,7 @@ function PaymentTransaction() {
           </div>
           <div className="col-md-3">
             <label className="filter-label">Transaction Type</label>
-            <select className="form-control" onChange={statusChangeHandler}>
+            <select className="form-control" onChange={statusChangeHandler} value={filter.transactionType} id="transactionType">
               {transactionType.map((ps: string) => (
                 <option key={ps} value={ps}>
                   {ps}

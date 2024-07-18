@@ -22,7 +22,7 @@ import { searchUtility } from "../../../../utils/searchUtility";
 
 function PsidList() {
   const { auth } = useAuth();
-  const [loader, setLoader] = useState(false)
+  const [loader, setLoader] = useState(false);
 
   const COLUMNS = [
     {
@@ -80,6 +80,16 @@ function PsidList() {
   const [pageSize, setPageSize] = useState(10);
   const [companies, setCompanies] = useState<ICompany[]>([]);
   const [companyServices, setCompanyServices] = useState<ICompanyService[]>([]);
+  const initialFilter = {
+    startDate: _newDate,
+    endDate: _newDate,
+    companyId: "0",
+    serviceId: "0",
+    pageIndex: currentPage - 1,
+    pageSize: 10,
+    search: "",
+    transactionType: transactionType[0],
+  };
   const [filter, setFilter] = useState<IPsidFilter>({
     startDate: _newDate,
     endDate: _newDate,
@@ -114,9 +124,9 @@ function PsidList() {
     setCompanyServices(response);
   };
 
-  const getReportData = async () => {
-    setLoader(true)
-    const response = await getPsidList(filter);
+  const getReportData = async (init: boolean = false) => {
+    setLoader(true);
+    const response = await getPsidList(init ? initialFilter : filter);
     if (response.status === 200) {
       const { content, totalAmount, totalRecord } = response.data;
       const psidObj: IPsidResponse[] = content;
@@ -136,7 +146,7 @@ function PsidList() {
         totalRows: Number(totalRecord),
       }));
     }
-    setLoader(false)
+    setLoader(false);
   };
 
   // OnChange Handler
@@ -149,6 +159,11 @@ function PsidList() {
   const onChangeEndDate = (e: any) => {
     setCurrentPage(1);
     setFilter((filter: any) => ({ ...filter, endDate: e.target.value }));
+  };
+
+  const _initFilters = () => {
+    setFilter(initialFilter);
+    getReportData(true);
   };
 
   const companyChangeHandler = (e: any) => {
@@ -296,7 +311,11 @@ function PsidList() {
 
           <div className="col-md-3">
             <label className="filter-label">Transaction Type</label>
-            <select className="form-control" onChange={statusChangeHandler}>
+            <select
+              className="form-control"
+              onChange={statusChangeHandler}
+              value={filter?.transactionType}
+            >
               {transactionType.map((ps: string) => (
                 <option key={ps} value={ps}>
                   {ps}
@@ -322,12 +341,22 @@ function PsidList() {
               onChange={onChangeEndDate}
             />
           </div>
-          <div className="col-md-3">
+          <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
-              onClick={getReportData}
+              onClick={() => getReportData()}
+              style={{ width: "100%" }}
             >
               Filter
+            </button>
+          </div>
+          <div className="col-md-2">
+            <button
+              className="mt-8 dashboard-filter-buttongrey"
+              onClick={_initFilters}
+              style={{ width: "100%" }}
+            >
+              Reset
             </button>
           </div>
           {/* Download button */}
