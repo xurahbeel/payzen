@@ -221,14 +221,14 @@ function CompanySettlements() {
             />
           </div>
           <div className="col-md-2">
-            <label className="filter-label">Transaction Type</label>
+            {/* <label className="filter-label">Transaction Type</label>
             <select className="form-control" onChange={statusChangeHandler}>
               {transactionType.map((ps: string) => (
                 <option key={ps} value={ps}>
                   {ps}
                 </option>
               ))}
-            </select>
+            </select> */}
           </div>
           <div className="col-md-2">
             <button
