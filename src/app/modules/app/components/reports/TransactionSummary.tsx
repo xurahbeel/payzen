@@ -176,23 +176,25 @@ function TransactionSummary() {
       (row: ICompanyTransactionSummary, index: any) => {
         return (
           <>
-            <tr key={index + 50}>
+            <tr
+              key={index + 50}
+              onClick={() => {
+                if (activeDetailServiceId !== row.companyId)
+                  handleShow(row.companyId);
+                else if (activeDetailServiceId === row.companyId && !show)
+                  handleShow(row.companyId);
+                else setShow(false);
+              }}
+              style={{ cursor: "pointer" }}
+            >
               {/* <td></td> */}
               <td colSpan={4}>
-                <b>{row.companyName}</b>
-              </td>
-              <td>
-                <td className="text-center">
-                  <button
-                    className="btn btn-sm border-0"
-                    onClick={() => {
-                      if (!show) handleShow(row.companyId);
-                      else setShow(false);
-                    }}
-                  >
-                    View
-                  </button>
-                </td>
+                <b className="mr-4">{row.companyName}</b>
+                {show && activeDetailServiceId === row.companyId ? (
+                  <i className="fa fa-angle-up" aria-hidden="true"></i>
+                ) : (
+                  <i className="fa fa-angle-down" aria-hidden="true"></i>
+                )}
               </td>
             </tr>
             {row.serviceTransactionSummary &&
@@ -207,7 +209,6 @@ function TransactionSummary() {
                         <td>{crow.serviceName}</td>
                         <td>{Number(crow.challanAmount).toLocaleString()}</td>
                         <td>{Number(crow.pitbCharges).toLocaleString()}</td>
-                        <td />
                       </tr>
                     </>
                   );
@@ -215,55 +216,53 @@ function TransactionSummary() {
               )}
             {show && activeDetailServiceId === row.companyId && (
               <tr>
-                <td colSpan={5}>
-                  <Modal.Body>
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Account Name</th>
-                          <th>Account Number</th>
-                          <th>Settlement Amount</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {transactionBifurcation?.length != undefined &&
-                          transactionBifurcation.map(
-                            (
-                              tbRow: IServiceBifurcationResponse,
-                              index: any
-                            ) => (
-                              <tr>
-                                <td>{tbRow.accountTitle}</td>
-                                <td>{tbRow.accountNumber}</td>
-                                <td className="text-center">
-                                  {tbRow.challanAmount.toLocaleString()}
-                                </td>
-                              </tr>
-                            )
-                          )}
-                        {transactionBifurcation?.length == 0 && (
-                          <tr>
-                            <td />
-                            <div
-                              style={{ textAlign: "center", marginTop: "20px" }}
-                            >
-                              No record found.
-                            </div>
-                            <td />
-                          </tr>
+                <td colSpan={4}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Account Name</th>
+                        <th>Account Number</th>
+                        <th>Settlement Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {transactionBifurcation?.length != undefined &&
+                        transactionBifurcation.map(
+                          (tbRow: IServiceBifurcationResponse, index: any) => (
+                            <tr>
+                              <td>{tbRow.accountTitle}</td>
+                              <td>{tbRow.accountNumber}</td>
+                              <td className="text-center">
+                                {tbRow.challanAmount.toLocaleString()}
+                              </td>
+                            </tr>
+                          )
                         )}
-                      </tbody>
-                    </table>
-                  </Modal.Body>
-                  <Modal.Footer>
-                    <Button
-                      className="btn-sm"
-                      variant="secondary"
-                      onClick={handleClose}
-                    >
-                      Close
-                    </Button>
-                  </Modal.Footer>
+                      {transactionBifurcation?.length == 0 && (
+                        <tr>
+                          <td />
+                          <div
+                            style={{ textAlign: "center", marginTop: "20px" }}
+                          >
+                            No record found.
+                          </div>
+                          <td />
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                  {/* <Button
+                    className="btn-sm"
+                    variant="secondary"
+                    onClick={handleClose}
+                    style={{
+                      marginLeft: "90%",
+                      marginTop: "-150px",
+                      marginBottom: "0px",
+                    }}
+                  >
+                    Close
+                  </Button> */}
                 </td>
               </tr>
             )}
@@ -276,7 +275,6 @@ function TransactionSummary() {
                   </td>
                   <td>{row.companyTotalChallanAmount.toLocaleString()}</td>
                   <td>{row.companyTotalPitbCharges.toLocaleString()}</td>
-                  <td></td>
                 </tr>
               )}
           </>
@@ -351,12 +349,10 @@ function TransactionSummary() {
             <table>
               <thead>
                 <tr>
-                  {/* <th>Sr. No</th> */}
                   <th>Company Name</th>
                   <th>Service Name</th>
                   <th>Company Charges</th>
                   <th>PITB Charges</th>
-                  <th>Detail</th>
                 </tr>
               </thead>
               <tbody>
@@ -374,7 +370,6 @@ function TransactionSummary() {
                     </td>
                     <td>{totalChallanAmount.toLocaleString()}</td>
                     <td>{totalPitbCharges.toLocaleString()}</td>
-                    <td></td>
                   </tr>
                 )}
                 {companyTransactionSummary?.length == 0 && (

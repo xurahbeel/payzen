@@ -14,6 +14,7 @@ export default function Dashbord() {
     startDate: _newDate,
     endDate: _newDate,
   });
+  const [loading, setLoading] = useState(false);
   const [totalTransactions, setTotalTransactions] = useState<Number>(0);
   const [totalRevenue, setTotalRevenue] = useState<Number>(0);
   const [stats, setStats] = useState([]);
@@ -52,6 +53,7 @@ export default function Dashbord() {
   };
 
   const getStats = async (init: boolean = false) => {
+    setLoading(true);
     const payload: DashboardFilter = {
       startDate: filter.startDate,
       endDate: filter.endDate,
@@ -66,6 +68,7 @@ export default function Dashbord() {
       const stats = response.data.content?.length ? response.data.content : [];
       setStats(stats);
     }
+    setLoading(false);
   };
 
   const prepareStats = () => {
@@ -131,88 +134,103 @@ export default function Dashbord() {
           </div>
         </div>
       </div>
-      <div className="row">
-        <div className="col-md-4">
-          <div className="dashboard-dashboardboxes-main">
-            <div className="services-heading">Number of Transaction</div>
-            <div className="dashboard-dashboardboxes">
-              <div
-                data-aos="fade-left"
-                data-aos-duration="2000"
-                className="amount-trans"
-              >
-                {totalTransactions.toLocaleString()}
-              </div>
-            </div>
-          </div>
+      {loading ? (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "60vh",
+          }}
+        >
+          <span className="spinner-border spinner-border-sm align-middle ms-2"></span>
         </div>
-        <div className="col-md-4">
-          <div className="dashboard-dashboardboxes-main">
-            <div className="services-heading">Revenue Collected</div>
-            <div className="dashboard-dashboardboxes dashboard-dashboardboxes-gradient">
-              <div
-                data-aos="fade-left"
-                data-aos-duration="2000"
-                className="amount-trans"
-              >
-                {" "}
-                PKR {totalRevenue.toLocaleString()}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="col-md-4"></div>
-        {stats.map((s: any) => (
-          <div className="col-md-4" key={s.serviceId}>
+      ) : (
+        <div className="row">
+          <div className="col-md-4">
             <div className="dashboard-dashboardboxes-main">
-              <div className="services-heading">{s.serviceName}</div>
-              <div className="dashboard-dashboardboxes dashboard-dashboardboxes-transparent">
-                <div className="no-of-transdashboard">
-                  Number Of Transactions
+              <div className="services-heading">Number of Transaction</div>
+              <div className="dashboard-dashboardboxes">
+                <div
+                  data-aos="fade-left"
+                  data-aos-duration="2000"
+                  className="amount-trans"
+                >
+                  {totalTransactions.toLocaleString()}
                 </div>
-                <h3 className="nmbrs-amountdashboard mb-2">
-                  {s.transactionCount
-                    ? Number(s.transactionCount).toLocaleString()
-                    : "0"}
-                </h3>
-                <div className="transactionAmount">
-                  <div>
-                    <div className="no-of-transdashboard">Amount Collected</div>
-                    <h3 className="nmbrs-amountdashboard">
-                      PKR{" "}
-                      {s.transactionAmount
-                        ? Number(s.transactionAmount).toLocaleString()
-                        : "0"}
-                    </h3>
+              </div>
+            </div>
+          </div>
+          <div className="col-md-4">
+            <div className="dashboard-dashboardboxes-main">
+              <div className="services-heading">Revenue Collected</div>
+              <div className="dashboard-dashboardboxes dashboard-dashboardboxes-gradient">
+                <div
+                  data-aos="fade-left"
+                  data-aos-duration="2000"
+                  className="amount-trans"
+                >
+                  {" "}
+                  PKR {totalRevenue.toLocaleString()}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col-md-4"></div>
+          {stats.map((s: any) => (
+            <div className="col-md-4" key={s.serviceId}>
+              <div className="dashboard-dashboardboxes-main">
+                <div className="services-heading">{s.serviceName}</div>
+                <div className="dashboard-dashboardboxes dashboard-dashboardboxes-transparent">
+                  <div className="no-of-transdashboard">
+                    Number Of Transactions
                   </div>
-                  {isPitbChargesShow() && (
+                  <h3 className="nmbrs-amountdashboard mb-2">
+                    {s.transactionCount
+                      ? Number(s.transactionCount).toLocaleString()
+                      : "0"}
+                  </h3>
+                  <div className="transactionAmount">
                     <div>
-                      <div className="no-of-transdashboard">PITB Charges</div>
-                      <h3 className="no-of-transdashboard pitbCharges">
+                      <div className="no-of-transdashboard">
+                        Amount Collected
+                      </div>
+                      <h3 className="nmbrs-amountdashboard">
                         PKR{" "}
-                        {s.serviceCharges
-                          ? Number(s.serviceCharges).toLocaleString()
+                        {s.transactionAmount
+                          ? Number(s.transactionAmount).toLocaleString()
                           : "0"}
                       </h3>
                     </div>
-                  )}
-                </div>
-                <div
-                  data-aos="flip-right"
-                  data-aos-duration="2000"
-                  className="services-icons"
-                >
-                  <img
-                    src="../../images/electricity.png"
-                    alt="logo"
-                    className="img-responsive"
-                  />
+                    {isPitbChargesShow() && (
+                      <div>
+                        <div className="no-of-transdashboard">PITB Charges</div>
+                        <h3 className="no-of-transdashboard pitbCharges">
+                          PKR{" "}
+                          {s.serviceCharges
+                            ? Number(s.serviceCharges).toLocaleString()
+                            : "0"}
+                        </h3>
+                      </div>
+                    )}
+                  </div>
+                  <div
+                    data-aos="flip-right"
+                    data-aos-duration="2000"
+                    className="services-icons"
+                  >
+                    <img
+                      src="../../images/electricity.png"
+                      alt="logo"
+                      className="img-responsive"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
