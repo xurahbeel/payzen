@@ -334,6 +334,7 @@ function IntimationFailiure() {
               }
               companies={companies}
               setCurrentPage={setCurrentPage}
+              selectedValue={filter.companyServiceId}
             />
           </div>
           <div className="col-md-3" />
@@ -381,7 +382,7 @@ function IntimationFailiure() {
               Reset Intimation
             </button>
           </div>
-          <div className="col-md-2">
+          {/* <div className="col-md-2">
             <button
               className="mt-8 dashboard-filter-buttonblue"
               onClick={undefined}
@@ -389,7 +390,7 @@ function IntimationFailiure() {
             >
               Download Excel
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
       {pageData?.rowData && (
