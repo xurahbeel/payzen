@@ -5,11 +5,14 @@ interface iProps {
   companies: ICompany[];
   setCurrentPage?: (value: React.SetStateAction<number>) => void;
   setFilter: any;
+  selectedValue?: string;
 }
+
 const SelectSearchDropDown = ({
   companies,
   setFilter,
   setCurrentPage,
+  selectedValue,
 }: iProps) => {
   const getCompanyOptions = () => {
     const mappedCompanies = companies.map((company) => ({
@@ -25,7 +28,7 @@ const SelectSearchDropDown = ({
         label: "",
         options: [
           {
-            value: 0,
+            value: "0",
             label: "All",
           },
         ],
@@ -38,10 +41,14 @@ const SelectSearchDropDown = ({
     <Select
       options={getCompanyOptions()}
       onChange={(selectedOption: any) => {
-        const companyServiceId = selectedOption ? selectedOption?.value : "0";
+        const companyServiceId = selectedOption ? selectedOption.value : "0";
         setCurrentPage && setCurrentPage(1);
         setFilter(companyServiceId);
       }}
+      value={getCompanyOptions()
+        .flatMap((group: any) => group.options)
+        .find((option) => option.value === selectedValue)}
+      id="serviceDropdown"
       placeholder="Select Service"
       isSearchable={true}
     />

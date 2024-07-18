@@ -209,64 +209,64 @@ function TransactionSummary() {
                         <td>{Number(crow.pitbCharges).toLocaleString()}</td>
                         <td />
                       </tr>
-
-                      {show && activeDetailServiceId === row.companyId && (
-                        <tr>
-                          <td colSpan={5}>
-                            <Modal.Body>
-                              <table>
-                                <thead>
-                                  <tr>
-                                    <th>Account Name</th>
-                                    <th>Account Number</th>
-                                    <th>Settlement Amount</th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                  {transactionBifurcation?.length !=
-                                    undefined &&
-                                    transactionBifurcation.map(
-                                      (
-                                        tbRow: IServiceBifurcationResponse,
-                                        index: any
-                                      ) => (
-                                        <tr>
-                                          <td>{tbRow.accountTitle}</td>
-                                          <td>{tbRow.accountNumber}</td>
-                                          <td className="text-center">
-                                            {tbRow.challanAmount.toLocaleString()}
-                                          </td>
-                                        </tr>
-                                      )
-                                    )}
-                                  {transactionBifurcation?.length == 0 && (
-                                    <tr>
-                                      <td />
-                                      <div style={{ textAlign: "center", marginTop: '20px' }}>
-                                        No record found.
-                                      </div>
-                                      <td />
-                                    </tr>
-                                  )}
-                                </tbody>
-                              </table>
-                            </Modal.Body>
-                            <Modal.Footer>
-                              <Button
-                                className="btn-sm"
-                                variant="secondary"
-                                onClick={handleClose}
-                              >
-                                Close
-                              </Button>
-                            </Modal.Footer>
-                          </td>
-                        </tr>
-                      )}
                     </>
                   );
                 }
               )}
+            {show && activeDetailServiceId === row.companyId && (
+              <tr>
+                <td colSpan={5}>
+                  <Modal.Body>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Account Name</th>
+                          <th>Account Number</th>
+                          <th>Settlement Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {transactionBifurcation?.length != undefined &&
+                          transactionBifurcation.map(
+                            (
+                              tbRow: IServiceBifurcationResponse,
+                              index: any
+                            ) => (
+                              <tr>
+                                <td>{tbRow.accountTitle}</td>
+                                <td>{tbRow.accountNumber}</td>
+                                <td className="text-center">
+                                  {tbRow.challanAmount.toLocaleString()}
+                                </td>
+                              </tr>
+                            )
+                          )}
+                        {transactionBifurcation?.length == 0 && (
+                          <tr>
+                            <td />
+                            <div
+                              style={{ textAlign: "center", marginTop: "20px" }}
+                            >
+                              No record found.
+                            </div>
+                            <td />
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </Modal.Body>
+                  <Modal.Footer>
+                    <Button
+                      className="btn-sm"
+                      variant="secondary"
+                      onClick={handleClose}
+                    >
+                      Close
+                    </Button>
+                  </Modal.Footer>
+                </td>
+              </tr>
+            )}
             {row.serviceTransactionSummary &&
               row.serviceTransactionSummary.length > 1 && (
                 <tr key={index}>
