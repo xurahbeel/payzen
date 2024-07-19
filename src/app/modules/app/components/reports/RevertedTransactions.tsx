@@ -117,32 +117,33 @@ function RevertedTransaction() {
   let columns: any = useMemo(() => {
     let columns = [
       {
-        Header: "PSID ID",
-        accessor: "psidId",
-      },
-      {
         Header: "Consumer Number",
         accessor: "consumerNumber",
       },
       {
-        Header: "Response Code",
-        accessor: "responseCode",
+        Header: "Transaction Auth ID",
+        accessor: "transactionAuthId",
       },
       {
-        Header: "Bill Status",
-        accessor: "billStatus",
-      },
-      {
-        Header: "Transaction Date",
-        accessor: "transactionDate",
-      },
-      {
-        Header: "Transaction Time",
-        accessor: "transactionTime",
+        Header: "Bank",
+        accessor: "bank",
       },
       {
         Header: "Transaction Amount",
         accessor: "transactionAmount",
+      },
+      {
+        Header: "Transaction Date Time",
+        accessor: (row: any) => `${row.transactionDate} ${row.transactionTime}`,
+        id: "transactionDateTime",
+      },
+      {
+        Header: "Reverted Date",
+        accessor: "revertedDate",
+      },
+      {
+        Header: "Reverted By",
+        accessor: "revertedBy",
       },
     ];
 

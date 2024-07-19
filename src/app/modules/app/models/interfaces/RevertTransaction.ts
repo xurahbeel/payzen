@@ -7,11 +7,12 @@ export interface RevertedTransactionFilter {
 }
 
 export interface RevertedTransactionResponse {
-  psidId: number;
   consumerNumber: string;
-  responseCode: string;
-  billStatus: string;
+  bank: string;
+  transactionAmount: number;
+  transactionAuthId: string;
   transactionDate: string;
   transactionTime: string;
-  transactionAmount: number;
+  revertedDate: string;
+  revertedBy: string;
 }

@@ -42,8 +42,9 @@ function LinkConfirmation() {
 
   const getReportData = async () => {
     const response = await getLinkConfirmationDetails(filter);
-    if (response.status === "OK") {
-      setLinkDetails(response.content?.[0]);
+
+    if (response.status === 200) {
+      setLinkDetails(response.data.content?.[0]);
     }
   };
 
