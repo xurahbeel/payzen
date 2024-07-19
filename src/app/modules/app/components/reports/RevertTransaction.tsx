@@ -57,10 +57,16 @@ function RevertTransaction() {
     setPageData((prev: any) => ({ ...prev, isLoading: true }));
     const response = await getRevertedTransactions(
       init
-        ? initialFilter
+        ? {
+            ...initialFilter,
+            startDate: `${initialFilter.startDate} 00:00:00`,
+            endDate: `${initialFilter.endDate} 23:59:59`,
+          }
         : {
             ...filter,
             pageSize: Number(filter.pageSize),
+            startDate: `${filter.startDate} 00:00:00`,
+            endDate: `${filter.endDate} 23:59:59`,
           }
     );
     if (response.status === 200) {
@@ -91,10 +97,10 @@ function RevertTransaction() {
     setFilter((filter: any) => ({ ...filter, endDate: e.target.value }));
   };
 
-  function onSearchChange(e: any) {
+  function onSearchChange(value: any) {
     setFilter((filter: any) => ({
       ...filter,
-      consumerNumber: e.target.value,
+      consumerNumber: value,
       pageIndex: 0,
     }));
   }
@@ -220,12 +226,12 @@ function RevertTransaction() {
               type="text"
               value={filter?.consumerNumber || ""}
               onChange={(e) => {
-                const value = e.target.value;
+                const value = e.target.value.trim();
                 if (
                   value === "" ||
                   (/^\d+$/.test(value) && value.length <= 14)
                 ) {
-                  onSearchChange(e);
+                  onSearchChange(value);
                 }
               }}
               placeholder="Consumer Number"

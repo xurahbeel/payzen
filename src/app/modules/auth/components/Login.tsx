@@ -30,7 +30,11 @@ function Login() {
   const { saveAuth, setCurrentUser } = useAuth();
   const recaptcha = useRef<ReCAPTCHA>(null);
 
-  const onCaptchaChange = (val: any) => {};
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+
+  const onCaptchaChange = (val: any) => {
+    setCaptchaVerified(!!val);
+  };
 
   const formik = useFormik({
     initialValues,
@@ -167,13 +171,12 @@ function Login() {
               </div>
               <div className="col-sm-12 no-padding mt-2">
                 <button
-                  data-aos="flip-left"
-                  data-aos-easing="ease-out-cubic"
-                  data-aos-duration="2000"
                   type="submit"
                   id="sign_in_submit"
                   className="btn-login-payzen"
-                  disabled={formik.isSubmitting || !formik.isValid}
+                  disabled={
+                    formik.isSubmitting || !formik.isValid || !captchaVerified
+                  }
                 >
                   {!loading && <span className="indicator-label">Login</span>}
                   {loading && (

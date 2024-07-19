@@ -155,7 +155,7 @@ function IntimationFailiure() {
       });
       return;
     }
-    setPageData((prev: any) => ({...prev, isLoading: true}))
+    setPageData((prev: any) => ({ ...prev, isLoading: true }));
     const response = await getIntimationFailureReport(
       init
         ? initialFilter
@@ -215,10 +215,10 @@ function IntimationFailiure() {
     setFilter((filter: any) => ({ ...filter, companyServiceId }));
   };
 
-  function onSearchChange(e: any) {
+  function onSearchChange(value: any) {
     setFilter((filter: any) => ({
       ...filter,
-      consumerNumber: e.target.value,
+      consumerNumber: value,
       pageIndex: 0,
     }));
   }
@@ -345,9 +345,12 @@ function IntimationFailiure() {
               type="text"
               value={filter?.consumerNumber || ""}
               onChange={(e) => {
-                const value = e.target.value;
-                if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
-                  onSearchChange(e);
+                const value = e.target.value.trim();
+                if (
+                  value === "" ||
+                  (/^\d+$/.test(value) && value.length <= 14)
+                ) {
+                  onSearchChange(value);
                 }
               }}
               placeholder="Consumer Number"
@@ -400,9 +403,21 @@ function IntimationFailiure() {
             data={pageData.rowData.map((row: any) => ({
               ...row,
               consumerNumber: (
-                <a href="#" onClick={() => onConsumerNumberClick(row?.id)}>
+                <div
+                  onClick={() => onConsumerNumberClick(row?.id)}
+                  style={{
+                    color: "#007bff",
+                    cursor: "pointer",
+                  }}
+                  onMouseOver={(e) =>
+                    (e.currentTarget.style.textDecoration = "underline")
+                  }
+                  onMouseOut={(e) =>
+                    (e.currentTarget.style.textDecoration = "none")
+                  }
+                >
                   {row.consumerNumber}
-                </a>
+                </div>
               ),
               transactionAmount: numberWithCommas(row.transactionAmount),
             }))}

@@ -112,11 +112,11 @@ function ActivatePayment() {
                         >
                           <div>{service?.title}</div>
                           <div>
-                            <div className="switch_box box_1">
+                            <div className="switch_box">
                               <input
                                 type="checkbox"
                                 className="switch_1"
-                                checked={service?.isIntimationAllowed}
+                                checked={service?.isAllowedPayment}
                                 onChange={() => {
                                   if (!loading) {
                                     activateIntimation(

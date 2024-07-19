@@ -286,8 +286,7 @@ function PaymentTransaction() {
     setShowModal(true);
   };
 
-  function onSearchChange(e: any) {
-    const value = e.target.value;
+  function onSearchChange(value: any) {
     searchUtility(value, setFilter, companies, getCompanyServiceList);
   }
 
@@ -376,12 +375,12 @@ function PaymentTransaction() {
               type="text"
               value={filter?.search || ""}
               onChange={(e) => {
-                const value = e.target.value;
+                const value = e.target.value.trim();
                 if (
                   value === "" ||
                   (/^\d+$/.test(value) && value.length <= 14)
                 ) {
-                  onSearchChange(e);
+                  onSearchChange(value);
                 }
               }}
               placeholder="Consumer Number"
@@ -428,7 +427,12 @@ function PaymentTransaction() {
           </div>
           <div className="col-md-3">
             <label className="filter-label">Transaction Type</label>
-            <select className="form-control" onChange={statusChangeHandler} value={filter.transactionType} id="transactionType">
+            <select
+              className="form-control"
+              onChange={statusChangeHandler}
+              value={filter.transactionType}
+              id="transactionType"
+            >
               {transactionType.map((ps: string) => (
                 <option key={ps} value={ps}>
                   {ps}
@@ -490,12 +494,21 @@ function PaymentTransaction() {
             data={pageData.rowData.map((row: any) => ({
               ...row,
               consumerNumber: (
-                <a
-                  href="#"
+                <div
                   onClick={() => onConsumerNumberClick(row?.consumerNumber)}
+                  style={{
+                    color: "#007bff",
+                    cursor: "pointer",
+                  }}
+                  onMouseOver={(e) =>
+                    (e.currentTarget.style.textDecoration = "underline")
+                  }
+                  onMouseOut={(e) =>
+                    (e.currentTarget.style.textDecoration = "none")
+                  }
                 >
                   {row.consumerNumber}
-                </a>
+                </div>
               ),
             }))}
             isLoading={pageData.isLoading || loader}

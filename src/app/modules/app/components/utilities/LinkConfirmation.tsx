@@ -42,13 +42,13 @@ function LinkConfirmation() {
 
   const getReportData = async () => {
     const response = await getLinkConfirmationDetails(filter);
-    if (response.status === 200) {
-      setLinkDetails(response.content);
+    if (response.status === "OK") {
+      setLinkDetails(response.content?.[0]);
     }
   };
 
   const onChangeConsumerNumber = (e: any) => {
-    const value = e.target.value;
+    const value = e.target.value.trim();
     if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
       setFilter((prev) => ({ ...prev, consumerNumber: value }));
     }
