@@ -195,8 +195,7 @@ function PsidList() {
     setFilter((filter: any) => ({ ...filter, transactionType }));
   };
 
-  function onSearchChange(e: any) {
-    const value = e.target.value;
+  function onSearchChange(value: any) {
     searchUtility(value, setFilter, companies, getCompanyServiceList);
   }
 
@@ -260,12 +259,12 @@ function PsidList() {
               type="text"
               value={filter?.search || ""}
               onChange={(e) => {
-                const value = e.target.value;
+                const value = e.target.value.trim();
                 if (
                   value === "" ||
                   (/^\d+$/.test(value) && value.length <= 14)
                 ) {
-                  onSearchChange(e);
+                  onSearchChange(value);
                 }
               }}
               placeholder="Consumer Number"

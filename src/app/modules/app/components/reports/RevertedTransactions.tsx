@@ -59,8 +59,8 @@ function RevertedTransaction() {
         : {
             ...filter,
             pageSize: Number(filter.pageSize),
-            startDate: `${initialFilter.startDate} 00:00:00`,
-            endDate: `${initialFilter.endDate} 23:59:59`,
+            startDate: `${filter.startDate} 00:00:00`,
+            endDate: `${filter.endDate} 23:59:59`,
           }
     );
     if (response.status === 200) {
@@ -91,10 +91,10 @@ function RevertedTransaction() {
     setFilter((filter: any) => ({ ...filter, endDate: e.target.value }));
   };
 
-  function onSearchChange(e: any) {
+  function onSearchChange(value: any) {
     setFilter((filter: any) => ({
       ...filter,
-      consumerNumber: e.target.value,
+      consumerNumber: value,
       pageIndex: 0,
     }));
   }
@@ -173,12 +173,12 @@ function RevertedTransaction() {
               type="text"
               value={filter?.consumerNumber || ""}
               onChange={(e) => {
-                const value = e.target.value;
+                const value = e.target.value.trim();
                 if (
                   value === "" ||
                   (/^\d+$/.test(value) && value.length <= 14)
                 ) {
-                  onSearchChange(e);
+                  onSearchChange(value);
                 }
               }}
               placeholder="Consumer Number"

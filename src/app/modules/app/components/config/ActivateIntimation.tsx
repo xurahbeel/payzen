@@ -123,7 +123,7 @@ function ActivateIntimation() {
                                   if (!loading) {
                                     activateIntimation(
                                       service.id,
-                                      !service.isAllowedPayment
+                                      !service.isIntimationAllowed
                                     );
                                   }
                                 }}

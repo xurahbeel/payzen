@@ -116,7 +116,7 @@ function ActivatePayment() {
                               <input
                                 type="checkbox"
                                 className="switch_1"
-                                checked={service?.isIntimationAllowed}
+                                checked={service?.isAllowedPayment}
                                 onChange={() => {
                                   if (!loading) {
                                     activateIntimation(
