@@ -67,6 +67,8 @@ function TransactionSummary() {
 
   const getReportData = async (init: boolean = false) => {
     setCompanyTransactionSummary([]);
+    setServiceBifurcation("");
+    setShow(false);
     setTotalChallanAmount(0);
     const response = await getTransactionSummary(init ? initialFilter : filter);
     if (response.status === 200) {
