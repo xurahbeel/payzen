@@ -114,8 +114,8 @@ function PaymentTransaction() {
         accessor: "transactionAuthId",
       },
       {
-        Header: 'Transaction Date Time',
-        accessor: 'transactionDateTime'
+        Header: "Transaction Date Time",
+        accessor: "transactionDateTime",
       },
       {
         Header: "Challan Amount",
@@ -141,7 +141,7 @@ function PaymentTransaction() {
     }
 
     return columns;
-  }, [auth?.role?.roleType, filter.transactionType]);
+  }, [auth?.role?.roleType, loader]);
   const [consumerNumber, setConsumerNumber] = useState<string>();
   const [showModal, setShowModal] = useState(false);
 
@@ -192,6 +192,19 @@ function PaymentTransaction() {
 
   const getReportData = async (init: boolean = false) => {
     setLoader(true);
+    if (filter.transactionType !== "CARD") {
+      columns.push({
+        Header: "1-link charges",
+        accessor: "link1Amount",
+      });
+    } else {
+      const index = columns.findIndex(
+        (column: any) => column.Header === "1-link charges"
+      );
+      if (index !== -1) {
+        columns.splice(index, 1);
+      }
+    }
     const response = await getPaymentTransactions(
       init ? initialFilter : filter
     );
