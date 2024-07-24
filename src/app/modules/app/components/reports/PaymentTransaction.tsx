@@ -29,6 +29,7 @@ import {
   Button,
 } from "react-bootstrap";
 import { getPsidStatusDetail } from "../../../../services/PsidStatusDetail";
+import { Header } from "react-bootstrap/lib/Modal";
 
 function PaymentTransaction() {
   const { auth } = useAuth();
@@ -89,10 +90,6 @@ function PaymentTransaction() {
         accessor: "consumerNumber",
       },
       {
-        Header: "CNIC",
-        accessor: "cnic",
-      },
-      {
         Header: "Consumer Name",
         accessor: "consumerName",
       },
@@ -117,16 +114,12 @@ function PaymentTransaction() {
         accessor: "transactionAuthId",
       },
       {
-        Header: "Transaction Date",
-        accessor: "transactionDate",
-      },
-      {
-        Header: "Transaction Time",
-        accessor: "transactionTime",
+        Header: 'Transaction Date Time',
+        accessor: 'transactionDateTime'
       },
       {
         Header: "Challan Amount",
-        accessor: "rudaAmount",
+        accessor: "challanAmount",
       },
     ];
 
@@ -220,7 +213,7 @@ function PaymentTransaction() {
           rd.pitbAmount = Number(rd.pitbAmount).toLocaleString();
         }
         if (rd.link1Amount) {
-          rd.link1Amount = Number(rd.link1Amount).toLocaleString();
+          rd.link1Amount = rd.link1Amount;
         }
         return rd;
       });

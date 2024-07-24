@@ -2,7 +2,10 @@ import moment from "moment";
 import React, { useEffect, useState, useMemo } from "react";
 import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
 import { dt } from "../../../../helpers/AppHelpers";
-import { getTransactionSummaryDetail } from "../../../../services/PsidService";
+import {
+  getTransactionSummaryAccountWise,
+  getTransactionSummaryDetail,
+} from "../../../../services/PsidService";
 import {
   ITransactionSummaryResponse,
   ITransactionSummaryFilter,
@@ -25,13 +28,11 @@ function CompanySettlements() {
   const initialFilter = {
     startDate: _newDate,
     endDate: _newDate,
-    transactionType: "1BILL",
   };
 
   const [filter, setFilter] = useState<ITransactionSummaryFilter>({
     startDate: _newDate,
     endDate: _newDate,
-    transactionType: "1BILL",
   });
 
   const [_, setTransactionSummary] = useState<ITransactionSummaryResponse[]>();
@@ -113,18 +114,20 @@ function CompanySettlements() {
     }
   };
 
-  const handleShow = async (serviceId: number, serviceName: string) => {
+  const handleShow = async (companyId: number) => {
     setTransactionBifurcation([]);
-    setServiceBifurcation(serviceName);
-    const response = await getTransactionSummaryDetail({
+    // setServiceBifurcation(serviceName);
+    const response = await getTransactionSummaryAccountWise({
       startDate: filter.startDate,
       endDate: filter.endDate,
-      companyServiceId: serviceId,
+      companyId: companyId,
     });
     if (response.status === 200) {
       const data = response.data.content;
       setTransactionBifurcation(data);
+      // console.log(data);
       setShow(true);
+      setServiceBifurcation(String(companyId));
     }
   };
 
@@ -153,9 +156,24 @@ function CompanySettlements() {
       (row: ICompanyTransactionSummary, index: any) => {
         return (
           <>
-            <tr key={index + 50}>
-              <td colSpan={5}>
-                <b>{row.companyName}</b>
+            <tr
+              key={index + 50}
+              onClick={() => {
+                if (serviceBifurcation !== String(row.companyId))
+                  handleShow(row.companyId);
+                else if (serviceBifurcation === String(row.companyId) && !show)
+                  handleShow(row.companyId);
+                else setShow(false);
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              <td colSpan={4}>
+                <b className="mr-4">{row.companyName}</b>
+                {show && serviceBifurcation === String(row.companyId) ? (
+                  <i className="fa fa-angle-up" aria-hidden="true"></i>
+                ) : (
+                  <i className="fa fa-angle-down" aria-hidden="true"></i>
+                )}
               </td>
             </tr>
             {row.serviceTransactionSummary &&
@@ -167,20 +185,50 @@ function CompanySettlements() {
                       <td></td>
                       <td>{crow.serviceName}</td>
                       <td>{Number(crow.challanAmount).toLocaleString()}</td>
-                      <td className="text-center">
-                        <button
-                          className="btn btn-sm"
-                          onClick={() =>
-                            handleShow(crow.serviceId, crow.serviceName)
-                          }
-                        >
-                          View
-                        </button>
-                      </td>
                     </tr>
                   );
                 }
               )}
+            {show && serviceBifurcation && (
+              <tr>
+                <td colSpan={4}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Account Title</th>
+                        <th>Account Number</th>
+                        <th>Settlement Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {transactionBifurcation?.length != undefined &&
+                        transactionBifurcation.map(
+                          (tbRow: IServiceBifurcationResponse, index: any) => (
+                            <tr>
+                              <td>{tbRow.accountTitle}</td>
+                              <td>{tbRow.accountNumber}</td>
+                              <td className="text-center">
+                                {tbRow.challanAmount.toLocaleString()}
+                              </td>
+                            </tr>
+                          )
+                        )}
+                      {transactionBifurcation?.length == 0 && (
+                        <tr>
+                          <td />
+                          <div
+                            style={{ textAlign: "center", marginTop: "20px" }}
+                          >
+                            No record found.
+                          </div>
+                          <td />
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            )}
             {row.serviceTransactionSummary &&
               row.serviceTransactionSummary.length > 1 && (
                 <tr key={index}>
@@ -294,47 +342,6 @@ function CompanySettlements() {
               </tbody>
             </table>
           </div>
-          <Modal size="lg" show={show} onHide={handleClose}>
-            <Modal.Header>
-              <Modal.Title>
-                Amount Bifurcation Detail | {serviceBifurcation}
-              </Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Account Name</th>
-                    <th>Account Number</th>
-                    <th>Settlement Amount</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {transactionBifurcation?.length != undefined &&
-                    transactionBifurcation.map(
-                      (tbRow: IServiceBifurcationResponse, index: any) => (
-                        <tr>
-                          <td>{tbRow.accountTitle}</td>
-                          <td>{tbRow.accountNumber}</td>
-                          <td className="text-center">
-                            {tbRow.challanAmount.toLocaleString()}
-                          </td>
-                        </tr>
-                      )
-                    )}
-                </tbody>
-              </table>
-            </Modal.Body>
-            <Modal.Footer>
-              <Button
-                className="btn-sm"
-                variant="secondary"
-                onClick={handleClose}
-              >
-                Close
-              </Button>
-            </Modal.Footer>
-          </Modal>
         </div>
       )}
     </div>
