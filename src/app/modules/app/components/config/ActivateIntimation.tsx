@@ -79,66 +79,79 @@ function ActivateIntimation() {
         </div>
       </div>
       <div style={{ width: "100%" }}>
-        {services?.map((company: any) => (
-          <div style={{ width: "100%" }}>
-            <h6
-              className="mt-4"
-              onClick={() => toggleServiceVisibility(company.id.toString())}
-              style={{ cursor: "pointer" }}
-            >
-              {company?.title}{" "}
-              {visibleServices[company.id] ? (
-                <i className="fa fa-angle-up" aria-hidden="true"></i>
-              ) : (
-                <i className="fa fa-angle-down" aria-hidden="true"></i>
-              )}
-            </h6>
-            {visibleServices[company.id] && (
-              <div className="row" style={{ width: "97%", margin: "auto" }}>
-                <div style={{ width: "100%" }}>
-                  {company?.services?.map((service: any) => {
-                    if (
-                      service?.title
-                        ?.toLocaleLowerCase()
-                        ?.startsWith(searchInput?.toLocaleLowerCase())
-                    ) {
-                      return (
-                        <div
-                          key={service?.id}
-                          className="d-flex justify-content-between"
-                          style={{
-                            width: "100%",
-                            borderBottom: "1px solid black",
-                            margin: "2px",
-                          }}
-                        >
-                          <div>{service?.title}</div>
-                          <div>
-                            <div className="switch_box">
-                              <input
-                                type="checkbox"
-                                className="switch_1"
-                                checked={service?.isIntimationAllowed}
-                                onChange={() => {
-                                  if (!loading) {
-                                    activateIntimation(
-                                      service.id,
-                                      !service.isIntimationAllowed
-                                    );
-                                  }
-                                }}
-                              />
+        {services?.map((company: any) => {
+          const filteredServices = company?.services?.filter((service: any) =>
+            service?.title
+              ?.toLocaleLowerCase()
+              ?.startsWith(searchInput?.toLocaleLowerCase())
+          );
+          if (filteredServices.length > 0) {
+            return (
+              <div style={{ width: "100%" }}>
+                <h6
+                  className="mt-4"
+                  onClick={() => toggleServiceVisibility(company.id.toString())}
+                  style={{ cursor: "pointer" }}
+                >
+                  {company?.title}{" "}
+                  {visibleServices[company.id] ? (
+                    <i className="fa fa-angle-up" aria-hidden="true"></i>
+                  ) : (
+                    <i className="fa fa-angle-down" aria-hidden="true"></i>
+                  )}
+                </h6>
+                {visibleServices[company.id] && (
+                  <div className="row" style={{ width: "97%", margin: "auto" }}>
+                    <div style={{ width: "100%" }}>
+                      {company?.services?.map((service: any) => {
+                        if (
+                          service?.title
+                            ?.toLocaleLowerCase()
+                            ?.startsWith(searchInput?.toLocaleLowerCase())
+                        ) {
+                          return (
+                            <div
+                              key={service?.id}
+                              className="d-flex justify-content-between"
+                              style={{
+                                width: "100%",
+                                borderBottom: "1px solid black",
+                                margin: "2px",
+                              }}
+                            >
+                              <div>{service?.title}</div>
+                              <div>
+                                <div className="switch_box">
+                                  <input
+                                    type="checkbox"
+                                    className="switch_1"
+                                    checked={service?.isIntimationAllowed}
+                                    onChange={() => {
+                                      if (!loading) {
+                                        activateIntimation(
+                                          service.id,
+                                          !service.isIntimationAllowed
+                                        );
+                                      }
+                                    }}
+                                  />
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                        </div>
-                      );
-                    }
-                  })}
-                </div>
+                          );
+                        } else {
+                          return null;
+                        }
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        ))}
+            );
+          } else {
+            return null;
+          }
+        })}
       </div>
     </div>
   );

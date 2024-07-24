@@ -2,6 +2,7 @@ import { ErrorMessage, Field, Form, Formik } from "formik";
 import React, { useState, useEffect } from "react";
 import * as Yup from "yup";
 import {
+  changePasswordUserList,
   getRoles,
   getUsers,
   saveUser,
@@ -11,6 +12,8 @@ import {
 import { PasswordMeterComponent } from "../../../../utils/components";
 import AppTable from "../table";
 import Pagination from "../table/pagination";
+import { Modal } from "react-bootstrap";
+import Swal from "sweetalert2";
 
 // @Styles
 let styleObj = {
@@ -86,6 +89,10 @@ function Users() {
   const [showForm, setShowForm] = useState<boolean>(false);
   const [formData, setFormData] = useState<any>(initialFormData);
 
+  const [isPasswordModalVisible, setIsPasswordModalVisible] = useState(false);
+  const [selectedUserForPasswordUpdate, setSelectedUserForPasswordUpdate] =
+    useState<any>(null);
+
   const columns = [
     { Header: "Id", accessor: "id" },
     { Header: "Full Name", accessor: "fullName" },
@@ -116,12 +123,23 @@ function Users() {
       Header: "Actions",
       accessor: "actions",
       Cell: ({ row }: any) => (
-        <button
-          className="btn btn-sm btn-info ml-3"
-          onClick={() => updateValues(row.original)}
-        >
-          Edit
-        </button>
+        <>
+          <button
+            className="btn btn-sm btn-info ml-3"
+            onClick={() => updateValues(row.original)}
+          >
+            Update
+          </button>
+          <button
+            className="btn btn-sm btn-info ml-3"
+            onClick={() => {
+              setSelectedUserForPasswordUpdate(row.original);
+              setIsPasswordModalVisible(true);
+            }}
+          >
+            Edit Password
+          </button>
+        </>
       ),
     },
   ];
@@ -533,6 +551,99 @@ function Users() {
             pageItemChangeHandler={onLoadPageItems}
           />
         </>
+      )}
+      {isPasswordModalVisible && (
+        <Modal
+          size="lg"
+          style={{ width: "500px", margin: "auto" }}
+          show={isPasswordModalVisible}
+          onHide={() => setIsPasswordModalVisible(false)}
+        >
+          <div className="modal-content p-2">
+            <span
+              className="close"
+              style={{ position: "absolute", top: "10px", right: "10px" }}
+              onClick={() => setIsPasswordModalVisible(false)}
+            >
+              &times;
+            </span>
+            <Formik
+              initialValues={{ newPassword: "", confirmNewPassword: "" }}
+              validationSchema={Yup.object({
+                newPassword: Yup.string()
+                  .min(8, "Password must be at least 8 characters")
+                  .required("New password is required"),
+                confirmNewPassword: Yup.string()
+                  .oneOf([Yup.ref("newPassword"), null], "Passwords must match")
+                  .required("Confirming new password is required"),
+              })}
+              onSubmit={(values, { setSubmitting }) => {
+                changePasswordUserList({
+                  id: selectedUserForPasswordUpdate.id,
+                  password: values.newPassword,
+                })
+                  .then(() => {
+                    setIsPasswordModalVisible(false);
+                    Swal.fire({
+                      icon: "success",
+                      title: "Password Updated",
+                      text: "The password has been successfully updated.",
+                    });
+                    setIsPasswordModalVisible(false);
+                  })
+                  .catch(() => {
+                    setSubmitting(false);
+                  });
+              }}
+            >
+              {({ errors, touched }) => (
+                <Form>
+                  <div className="form-group">
+                    <label htmlFor="newPassword">New Password</label>
+                    <Field
+                      name="newPassword"
+                      type="password"
+                      className={`form-control ${
+                        errors.newPassword && touched.newPassword
+                          ? "is-invalid"
+                          : ""
+                      }`}
+                    />
+                    <ErrorMessage
+                      name="newPassword"
+                      component="div"
+                      className="invalid-feedback"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="confirmNewPassword">
+                      Confirm New Password
+                    </label>
+                    <Field
+                      name="confirmNewPassword"
+                      type="password"
+                      className={`form-control ${
+                        errors.confirmNewPassword && touched.confirmNewPassword
+                          ? "is-invalid"
+                          : ""
+                      }`}
+                    />
+                    <ErrorMessage
+                      name="confirmNewPassword"
+                      component="div"
+                      className="invalid-feedback"
+                    />
+                  </div>
+                  <div className="form-group mt-3 d-flex justify-content-center">
+                    <button type="submit" className="btn btn-primary">
+                      Update Password
+                    </button>
+                  </div>
+                </Form>
+              )}
+            </Formik>
+          </div>
+        </Modal>
       )}
     </div>
   );
