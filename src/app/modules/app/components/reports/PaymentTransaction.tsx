@@ -167,7 +167,7 @@ function PaymentTransaction() {
   // }, [paymentTransaction])
 
   const showCompanyDropdown = (): boolean => {
-    return ["ROLE_PITB_ADMIN", "ROLE_ADMIN", "PITB_FINANCE"].includes(
+    return ["ROLE_PITB_ADMIN", "ROLE_ADMIN", "PITB_FINANCE", "ROLE_PITB_OPERATIONS"].includes(
       auth?.role?.roleType
     );
   };
