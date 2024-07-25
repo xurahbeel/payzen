@@ -528,8 +528,7 @@ function PaymentTransaction() {
           />
           <div className="row no___margin">
             <div className="col-md-6">
-              {(auth?.role.roleType === "ROLE_ADMIN" ||
-                auth?.role.roleType === "ROLE_PITB_ADMIN") && (
+              {showCompanyDropdown() && (
                 <div>
                   <span>
                     <b>Transaction Amount : </b>
