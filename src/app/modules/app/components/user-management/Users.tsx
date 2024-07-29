@@ -1,5 +1,6 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import React, { useState, useEffect } from "react";
+import { Dropdown } from "react-bootstrap";
 import * as Yup from "yup";
 import {
   changePasswordUserList,
@@ -14,6 +15,8 @@ import AppTable from "../table";
 import Pagination from "../table/pagination";
 import { Modal } from "react-bootstrap";
 import Swal from "sweetalert2";
+import classes from "./styles.module.css";
+import PasswordInput from "../../reusableComponents/PasswordInput";
 
 // @Styles
 let styleObj = {
@@ -105,41 +108,46 @@ function Users() {
       Header: "Status",
       accessor: "active",
       Cell: ({ row }: any) => (
-        <button
-          className={
-            row.original.active
-              ? "btn btn-sm btn-success"
-              : "btn btn-sm btn-danger"
-          }
-          onClick={async () => {
-            await updateStatus(row.original.id, !row.original.active);
-          }}
-        >
-          {row.original.active ? "Active" : "Inactive"}
-        </button>
+        <>{row.original.active ? "Active" : "Inactive"}</>
       ),
     },
     {
       Header: "Actions",
       accessor: "actions",
       Cell: ({ row }: any) => (
-        <>
-          <button
-            className="btn btn-sm btn-info ml-3"
-            onClick={() => updateValues(row.original)}
+        <Dropdown>
+          <Dropdown.Toggle
+            variant="success"
+            size="sm"
+            className={classes.dropdownToggleAfter}
           >
-            Update
-          </button>
-          <button
-            className="btn btn-sm btn-info ml-3"
-            onClick={() => {
-              setSelectedUserForPasswordUpdate(row.original);
-              setIsPasswordModalVisible(true);
-            }}
-          >
-            Edit Password
-          </button>
-        </>
+            <i
+              className="bi bi-three-dots-vertical icon-red"
+              style={{ color: "green" }}
+            ></i>
+          </Dropdown.Toggle>
+
+          <Dropdown.Menu>
+            <Dropdown.Item onClick={() => updateValues(row.original)}>
+              Edit
+            </Dropdown.Item>
+            <Dropdown.Item
+              onClick={async () => {
+                await updateStatus(row.original.id, !row.original.active);
+              }}
+            >
+              {row.original.active ? "Inactivate" : "Activate"}
+            </Dropdown.Item>
+            <Dropdown.Item
+              onClick={() => {
+                setSelectedUserForPasswordUpdate(row.original);
+                setIsPasswordModalVisible(true);
+              }}
+            >
+              Update Password
+            </Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
       ),
     },
   ];
@@ -432,7 +440,7 @@ function Users() {
                             <div>
                               <label className="labelName">Password</label>
                             </div>
-                            <Field
+                            <PasswordInput
                               className={
                                 "form-control w-100" +
                                 (errors.password && touched.password
@@ -471,7 +479,7 @@ function Users() {
                                 Confirm Password
                               </label>
                             </div>
-                            <Field
+                            <PasswordInput
                               className={
                                 "form-control w-100" +
                                 (errors.confirmPassword &&
@@ -600,7 +608,7 @@ function Users() {
                 <Form>
                   <div className="form-group">
                     <label htmlFor="newPassword">New Password</label>
-                    <Field
+                    <PasswordInput
                       name="newPassword"
                       type="password"
                       className={`form-control ${
@@ -619,7 +627,7 @@ function Users() {
                     <label htmlFor="confirmNewPassword">
                       Confirm New Password
                     </label>
-                    <Field
+                    <PasswordInput
                       name="confirmNewPassword"
                       type="password"
                       className={`form-control ${

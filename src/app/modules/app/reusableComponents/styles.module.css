@@ -1,0 +1,19 @@
+.passwordInputgroup {
+  position: relative;
+}
+
+.togglePassword {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.togglePasswordInvalid {
+  position: absolute;
+  right: 40px;
+  top: 30%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}

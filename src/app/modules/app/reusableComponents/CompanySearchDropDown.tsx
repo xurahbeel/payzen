@@ -4,7 +4,7 @@ import Select from "react-select";
 interface iProps {
   companies: ICompany[];
   onChange: any;
-  value: string;
+  value: string | null;
 }
 const CompanySearchDropDown = ({ companies, onChange, value }: iProps) => {
   const getCompanyOptions = () => {
@@ -31,9 +31,15 @@ const CompanySearchDropDown = ({ companies, onChange, value }: iProps) => {
       placeholder="Select Company"
       isSearchable={true}
       id="company-search"
-      value={getCompanyOptions().find((company) =>
-        value ? Number(company.value) === Number(value) : company.value === ""
-      )}
+      value={
+        value
+          ? getCompanyOptions().find((company) =>
+              value
+                ? Number(company.value) === Number(value)
+                : company.value === ""
+            )
+          : undefined
+      }
     />
   );
 };
