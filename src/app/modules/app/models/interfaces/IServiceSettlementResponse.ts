@@ -4,4 +4,5 @@ export interface IServiceSettlementResponse {
     challanAmount: string
     pitbCharges: string
     serviceId: number
+    transactionDate?: string;
 }

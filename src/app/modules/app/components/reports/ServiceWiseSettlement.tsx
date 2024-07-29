@@ -27,12 +27,12 @@ function ServiceWiseSettlement() {
   const [companies, setCompanies] = useState<ICompany[]>([]);
   const initialFilter = {
     toDate: _newDate,
-    companyId: "0",
+    companyId: "",
     transactionType: "1BILL",
   };
   const [filter, setFilter] = useState<IServiceSettlementFilter>({
     toDate: _newDate,
-    companyId: "0",
+    companyId: "",
     transactionType: "1BILL",
   });
   const [serviceSettlement, setServiceSettlement] =
@@ -115,6 +115,7 @@ function ServiceWiseSettlement() {
           <td>{index + 1}</td>
           <td>{row.serviceName}</td>
           <td>{row.settlementMode}</td>
+          <td>{row.transactionDate}</td>
           <td>{Number(row.challanAmount).toLocaleString()}</td>
           <td>{Number(row.pitbCharges).toLocaleString()}</td>
         </tr>
@@ -147,7 +148,7 @@ function ServiceWiseSettlement() {
               <CompanySearchDropDown
                 companies={companies}
                 onChange={companyChangeHandler}
-                value={filter.companyId}
+                value={filter.companyId ? filter.companyId : null}
               />
             </div>
           )}
@@ -167,6 +168,7 @@ function ServiceWiseSettlement() {
               className="mt-8 dashboard-filter-buttonblue"
               onClick={() => getReportData()}
               style={{ width: "100%" }}
+              disabled={filter.companyId === "0"}
             >
               Filter
             </button>
@@ -197,6 +199,7 @@ function ServiceWiseSettlement() {
                   <th>Sr. No</th>
                   <th>Service Name</th>
                   <th>Settlement Mode</th>
+                  <th>Transaction Date</th>
                   <th>Challan Amount</th>
                   <th>PITB Charges</th>
                 </tr>

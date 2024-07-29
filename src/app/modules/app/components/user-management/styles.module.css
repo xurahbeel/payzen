@@ -1,0 +1,10 @@
+.dropdownToggleAfter::after {
+  display: none;
+  border: none;
+}
+
+.dropdownToggleAfter {
+  background-color: transparent !important;
+  border: none;
+    outline: none !important;
+}
