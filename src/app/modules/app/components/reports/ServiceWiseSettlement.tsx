@@ -168,7 +168,7 @@ function ServiceWiseSettlement() {
               className="mt-8 dashboard-filter-buttonblue"
               onClick={() => getReportData()}
               style={{ width: "100%" }}
-              disabled={filter.companyId === "0"}
+              disabled={filter.companyId === ""}
             >
               Filter
             </button>
