@@ -190,7 +190,7 @@ function TransactionSummary() {
               style={{ cursor: "pointer" }}
             >
               {/* <td></td> */}
-              <td colSpan={4}>
+              <td>
                 <b className="mr-4">{row.companyName}</b>
                 {show && activeDetailServiceId === row.companyId ? (
                   <i className="fa fa-angle-up" aria-hidden="true"></i>

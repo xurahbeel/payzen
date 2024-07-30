@@ -1,28 +1,31 @@
 table {
-    font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-    border-collapse: collapse;
-    width: 100%;
-    font-size: small;
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 10px;
+  background-color: #f9f9f9;
 }
 
-table td,
-table th {
-border: 1px solid #ddd;
-padding: 8px;
+table tr th {
+  background-color: #eae8f3;
+  color: #0f0f0f;
+  font-weight: 700;
+  font-size: 13px;
+  border: none !important;
+  text-align: center;
+  padding: 8px;
 }
-
-table tr:nth-child(even) {
-background-color: #f2f2f2;
+table tbody tr {
+  box-shadow: 3px 3px 3px 3px #e8e8e8;
+  border-bottom: 1px solid rgba(224, 226, 231, 1);
+}
+table tr td {
+  border: none !important;
+  text-align: center;
+  font-weight: 400;
+  font-size: 13px;
+  padding: 8px;
 }
 
 table tr:hover {
-background-color: #ddd;
-}
-
-table th, tfoot td {
-padding-top: 12px;
-padding-bottom: 12px;
-text-align: center;
-background-color: #738bd6;
-color: white;
+  background-color: #ddd;
 }

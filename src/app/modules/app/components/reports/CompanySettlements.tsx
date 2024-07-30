@@ -167,7 +167,7 @@ function CompanySettlements() {
               }}
               style={{ cursor: "pointer" }}
             >
-              <td colSpan={4}>
+              <td>
                 <b className="mr-4">{row.companyName}</b>
                 {show && serviceBifurcation === String(row.companyId) ? (
                   <i className="fa fa-angle-up" aria-hidden="true"></i>
