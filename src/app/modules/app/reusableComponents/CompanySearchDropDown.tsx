@@ -5,22 +5,35 @@ interface iProps {
   companies: ICompany[];
   onChange: any;
   value: string | null;
+  allCompanies?: boolean;
 }
-const CompanySearchDropDown = ({ companies, onChange, value }: iProps) => {
+const CompanySearchDropDown = ({
+  companies,
+  onChange,
+  value,
+  allCompanies = true,
+}: iProps) => {
   const getCompanyOptions = () => {
     const mappedCompanies = companies?.map((c: ICompany) => ({
       value: c.getId(),
       label: c.getCompanyName(),
     }));
-
-    return [
-      {
-        value: "",
-        label: "All Companies",
-      },
-      ...(mappedCompanies || []),
-    ];
+    return allCompanies
+      ? [
+          {
+            value: "all",
+            label: "All Companies",
+          },
+          ...(mappedCompanies || []),
+        ]
+      : mappedCompanies || [];
   };
+  if (value === "") {
+    const selectElement = document.getElementById("selectCompany");
+    if (selectElement instanceof HTMLSelectElement) {
+      selectElement.value = "";
+    }
+  }
   return (
     <Select
       options={getCompanyOptions()}
@@ -28,6 +41,7 @@ const CompanySearchDropDown = ({ companies, onChange, value }: iProps) => {
         const companyServiceId = selectedOption ? selectedOption?.value : "0";
         onChange({ target: { value: companyServiceId } });
       }}
+      name="selectCompany"
       placeholder="Select Company"
       isSearchable={true}
       id="company-search"
@@ -38,7 +52,7 @@ const CompanySearchDropDown = ({ companies, onChange, value }: iProps) => {
                 ? Number(company.value) === Number(value)
                 : company.value === ""
             )
-          : undefined
+          : "Select Company"
       }
     />
   );

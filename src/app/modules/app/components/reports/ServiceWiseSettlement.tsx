@@ -43,10 +43,9 @@ function ServiceWiseSettlement() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    getReportData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companies]);
+  // useEffect(() => {
+  //   getReportData();
+  // }, [companies]);
 
   // useEffect(()=> {
   //     console.log(auth?.role?.roleType);
@@ -148,13 +147,18 @@ function ServiceWiseSettlement() {
               <CompanySearchDropDown
                 companies={companies}
                 onChange={companyChangeHandler}
-                value={filter.companyId ? filter.companyId : null}
+                value={filter.companyId ? filter.companyId : ""}
+                allCompanies={false}
               />
             </div>
           )}
           <div className="col-md-2">
             <label className="filter-label">Transaction Type</label>
-            <select className="form-control" onChange={statusChangeHandler}>
+            <select
+              className="form-control"
+              onChange={statusChangeHandler}
+              value={filter.transactionType}
+            >
               {transactionType.map((ps: string) => (
                 <option key={ps} value={ps}>
                   {ps}
@@ -168,7 +172,7 @@ function ServiceWiseSettlement() {
               className="mt-8 dashboard-filter-buttonblue"
               onClick={() => getReportData()}
               style={{ width: "100%" }}
-              disabled={filter.companyId === "0"}
+              disabled={filter.companyId === ""}
             >
               Filter
             </button>

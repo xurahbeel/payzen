@@ -30,6 +30,7 @@ import {
 } from "react-bootstrap";
 import { getPsidStatusDetail } from "../../../../services/PsidStatusDetail";
 import { Header } from "react-bootstrap/lib/Modal";
+import classes from "./style.module.css";
 
 function PaymentTransaction() {
   const { auth } = useAuth();
@@ -167,9 +168,12 @@ function PaymentTransaction() {
   // }, [paymentTransaction])
 
   const showCompanyDropdown = (): boolean => {
-    return ["ROLE_PITB_ADMIN", "ROLE_ADMIN", "PITB_FINANCE", "ROLE_PITB_OPERATIONS"].includes(
-      auth?.role?.roleType
-    );
+    return [
+      "ROLE_PITB_ADMIN",
+      "ROLE_ADMIN",
+      "PITB_FINANCE",
+      "ROLE_PITB_OPERATIONS",
+    ].includes(auth?.role?.roleType);
   };
 
   const isDepartmentAdmin = (): boolean => {
@@ -527,46 +531,66 @@ function PaymentTransaction() {
             pageItemChangeHandler={onLoadPageItems}
           />
           <div className="row no___margin">
-            <div className="col-md-6">
+            <div className="d-flex w-100 justify-content-between">
               {showCompanyDropdown() && (
-                <div>
-                  <span>
-                    <b>Transaction Amount : </b>
+                <div
+                  style={{
+                    backgroundColor: "rgba(233, 248, 242, 1)",
+                  }}
+                  className="p-2 text-center rounded col-md-3"
+                >
+                  <span className={classes.textStyle}>
+                    <b className={classes.textStyleBold}>Transaction Amount </b>
                     {Number(totalAmount).toLocaleString()} PKR
                   </span>
                 </div>
               )}
-              <div>
-                <span>
-                  <b>Company Collection : </b>
+              <div
+                style={{
+                  backgroundColor: "rgba(236, 241, 255, 1)",
+                }}
+                className="p-2 text-center rounded col-md-3"
+              >
+                <span className={classes.textStyle}>
+                  <b className={classes.textStyleBold}>Company Collection </b>
                   {Number(
                     paymentTransaction?.companyTotalAmount
-                  ).toLocaleString()}{" "}
+                  ).toLocaleString()}
                   PKR
                 </span>
               </div>
               {!isDepartmentAdmin() && (
-                <div>
-                  <div>
-                    <span>
-                      <b>PITB Total Charges :</b>{" "}
-                      {Number(
-                        paymentTransaction?.pitbTotalAmount
-                      ).toLocaleString()}{" "}
-                      PKR
-                    </span>
-                  </div>
-                  {filter.transactionType !== "CARD" && (
-                    <div>
-                      <span>
-                        <b>1-Link Total Charges :</b>{" "}
-                        {Number(
-                          paymentTransaction?.link1TotalAmount
-                        ).toLocaleString()}{" "}
-                        PKR{" "}
-                      </span>
-                    </div>
-                  )}
+                <div
+                  style={{
+                    backgroundColor: "rgba(208, 149, 255, 0.12)",
+                  }}
+                  className="p-2 text-center rounded col-md-3"
+                >
+                  <span className={classes.textStyle}>
+                    <b className={classes.textStyleBold}>PITB Total Charges</b>{" "}
+                    {Number(
+                      paymentTransaction?.pitbTotalAmount
+                    ).toLocaleString()}{" "}
+                    PKR
+                  </span>
+                </div>
+              )}
+              {filter.transactionType !== "CARD" && (
+                <div
+                  style={{
+                    backgroundColor: "rgba(82, 245, 255, 0.12)",
+                  }}
+                  className="p-2 text-center rounded"
+                >
+                  <span className={classes.textStyle}>
+                    <b className={classes.textStyleBold}>
+                      1-Link Total Charges
+                    </b>{" "}
+                    {Number(
+                      paymentTransaction?.link1TotalAmount
+                    ).toLocaleString()}{" "}
+                    PKR{" "}
+                  </span>
                 </div>
               )}
             </div>
