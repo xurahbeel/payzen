@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import "../../assets/css/dashboard.css";
 import { useAuth } from "../modules/auth/core/Auth";
 import { HeaderContext, HeaderProvider } from "../contexts/HeaderContext";
+import classes from "./style.module.css"
 // import axios from 'axios';
 // import { setupAxios } from '../modules/auth/core/AuthHelpers';
 
@@ -288,6 +289,7 @@ export default function AppLayout() {
               animate="in"
               variants={pageVariants}
               transition={pageTransition}
+              className={classes.parentNode}
             >
               <Outlet />
             </motion.div>

@@ -370,7 +370,13 @@ function Users() {
                             "form-control w-100" +
                             (errors.cnic && touched.cnic ? " is-invalid" : "")
                           }
-                          type="text"
+                          type="number"
+                          maxLength={13}
+                          onInput={(e: any) => {
+                            e.target.value = e.target.value
+                              .replace(/[^0-9]/g, "")
+                              .slice(0, 13);
+                          }}
                           id="cnic"
                           name="cnic"
                           autoComplete="off"
@@ -392,10 +398,16 @@ function Users() {
                               ? " is-invalid"
                               : "")
                           }
-                          type="text"
+                          type="number"
                           id="mobile"
                           name="mobile"
                           autoComplete="off"
+                          maxLength={11}
+                          onInput={(e: any) => {
+                            e.target.value = e.target.value
+                              .replace(/[^0-9]/g, "")
+                              .slice(0, 11);
+                          }}
                         />
                         <ErrorMessage
                           name="mobile"
