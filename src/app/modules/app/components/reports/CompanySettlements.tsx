@@ -237,8 +237,6 @@ function CompanySettlements() {
                     <b>Company Total</b>
                   </td>
                   <td>{row.companyTotalChallanAmount.toLocaleString()}</td>
-                  <td>{row.companyTotalPitbCharges.toLocaleString()}</td>
-                  <td></td>
                 </tr>
               )}
           </>
