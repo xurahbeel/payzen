@@ -51,6 +51,7 @@ function CompanySettlements() {
   }, []);
 
   const getReportData = async (init: boolean = false) => {
+    setShow(false);
     setCompanyTransactionSummary([]);
     setTotalChallanAmount(0);
     const response = await getCompanyTransactionsSummary(
@@ -313,7 +314,6 @@ function CompanySettlements() {
                   <th>Company Name</th>
                   <th>Service Name</th>
                   <th>Company Charges</th>
-                  <th>Detail</th>
                 </tr>
               </thead>
               <tbody>
@@ -329,7 +329,6 @@ function CompanySettlements() {
                       <b>Grand Total</b>
                     </td>
                     <td>{totalChallanAmount.toLocaleString()}</td>
-                    <td></td>
                   </tr>
                 )}
                 {companyTransactionSummary?.length == 0 && (
