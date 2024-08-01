@@ -265,6 +265,9 @@ function Users() {
     setCurrentPage(page);
   };
 
+  const onInput = (e: any, digits: number) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, digits);
+  };
   return (
     <div className="dashboard-middle-content">
       <h3>Users</h3>
@@ -370,13 +373,9 @@ function Users() {
                             "form-control w-100" +
                             (errors.cnic && touched.cnic ? " is-invalid" : "")
                           }
-                          type="text" // Changed from "number" to "text" to remove the updown arrow
+                          type="text"
                           maxLength={13}
-                          onInput={(e: any) => {
-                            e.target.value = e.target.value
-                              .replace(/[^0-9]/g, "") 
-                              .slice(0, 13);
-                          }}
+                          onInput={(e: any) => onInput(e, 13)}
                           id="cnic"
                           name="cnic"
                           autoComplete="off"
@@ -403,11 +402,7 @@ function Users() {
                           name="mobile"
                           autoComplete="off"
                           maxLength={11}
-                          onInput={(e: any) => {
-                            e.target.value = e.target.value
-                              .replace(/[^0-9]/g, "")
-                              .slice(0, 11);
-                          }}
+                          onInput={(e: any) => onInput(e, 11)}
                         />
                         <ErrorMessage
                           name="mobile"
