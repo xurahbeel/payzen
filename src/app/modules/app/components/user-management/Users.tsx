@@ -370,11 +370,11 @@ function Users() {
                             "form-control w-100" +
                             (errors.cnic && touched.cnic ? " is-invalid" : "")
                           }
-                          type="number"
+                          type="text" // Changed from "number" to "text" to remove the updown arrow
                           maxLength={13}
                           onInput={(e: any) => {
                             e.target.value = e.target.value
-                              .replace(/[^0-9]/g, "")
+                              .replace(/[^0-9]/g, "") 
                               .slice(0, 13);
                           }}
                           id="cnic"
@@ -398,7 +398,7 @@ function Users() {
                               ? " is-invalid"
                               : "")
                           }
-                          type="number"
+                          type="text"
                           id="mobile"
                           name="mobile"
                           autoComplete="off"
