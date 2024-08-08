@@ -24,6 +24,7 @@ import {
   LinkConformationResponse,
 } from "../../models/interfaces/ILinkConfirmation";
 import { getLinkConfirmationDetails } from "../../../../services/LinkConfirmation";
+import FilterBox from "../../reusableComponents/FilterBox";
 
 function LinkConfirmation() {
   const updateHeaderContext = useUpdateHeaderContext();
@@ -61,40 +62,27 @@ function LinkConfirmation() {
 
   return (
     <div className="dashboard-middle-content">
-      <div className="card mb-5 p-3">
-        <h6>Filters</h6>
-        <div className="row">
-          <div className="col-md-3">
-            <label className="filter-label">Consumer Number</label>
-            <input
-              className="form-control"
-              type="text"
-              value={filter?.consumerNumber || ""}
-              onChange={onChangeConsumerNumber}
-              placeholder="Consumer Number"
-              maxLength={14}
-            />
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">Bill Type</label>
-            <select className="form-control" onChange={statusChangeHandler}>
-              {billType.map((ps: string) => (
-                <option key={ps} value={ps}>
-                  {ps}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="col-md-3">
-            <button
-              className="mt-8 dashboard-filter-buttonblue"
-              onClick={getReportData}
-            >
-              Get Details
-            </button>
-          </div>
+      <FilterBox getReportData={getReportData}>
+        <div className="w-100">
+          <input
+            className="form-control"
+            type="text"
+            value={filter?.consumerNumber || ""}
+            onChange={onChangeConsumerNumber}
+            placeholder="Consumer Number"
+            maxLength={14}
+          />
         </div>
-      </div>
+        <div className="w-100">
+          <select className="form-control" onChange={statusChangeHandler}>
+            {billType.map((ps: string) => (
+              <option key={ps} value={ps}>
+                {ps}
+              </option>
+            ))}
+          </select>
+        </div>
+      </FilterBox>
       {linkDetails && (
         <div className="col-md-6">
           <div className="card">

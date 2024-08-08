@@ -63,7 +63,7 @@ function ActivateIntimation() {
         <input
           type="text"
           className="form-control"
-          placeholder="Search for a company or service"
+          placeholder="Search for any service"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
         />

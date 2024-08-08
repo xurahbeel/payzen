@@ -61,7 +61,7 @@ function ActivatePayment() {
         <input
           type="text"
           className="form-control"
-          placeholder="Search for a company or service"
+          placeholder="Search for any service"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
         />
@@ -77,7 +77,7 @@ function ActivatePayment() {
         </div>
       </div>
       <div style={{ width: "100%" }}>
-      {services?.map((company: any) => {
+        {services?.map((company: any) => {
           const filteredServices = company?.services?.filter((service: any) =>
             service?.title
               ?.toLocaleLowerCase()

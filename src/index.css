@@ -78,3 +78,12 @@ input[type="checkbox"].switch_1:checked:after {
 .box_1 {
   background: #eee;
 }
+
+*::-webkit-scrollbar {
+  display: none; /* for Chrome, Safari, and Opera */
+}
+
+* {
+  -ms-overflow-style: none; /* for Internet Explorer, Edge */
+  scrollbar-width: none; /* for Firefox */
+}

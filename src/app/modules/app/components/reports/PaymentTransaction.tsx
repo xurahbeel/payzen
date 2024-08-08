@@ -31,6 +31,7 @@ import {
 import { getPsidStatusDetail } from "../../../../services/PsidStatusDetail";
 import { Header } from "react-bootstrap/lib/Modal";
 import classes from "./style.module.css";
+import FilterBox from "../../reusableComponents/FilterBox";
 
 function PaymentTransaction() {
   const { auth } = useAuth();
@@ -375,154 +376,102 @@ function PaymentTransaction() {
 
   return (
     <div className="dashboard-middle-content">
-      <div className="card mb-5 p-3">
-        <h6>Filters</h6>
-        <div className="row">
-          <div className="col-md-3">
-            <label className="filter-label">Search</label>
-            <input
-              className="form-control"
-              type="text"
-              value={filter?.search || ""}
-              onChange={(e) => {
-                const value = e.target.value.trim();
-                if (
-                  value === "" ||
-                  (/^\d+$/.test(value) && value.length <= 14)
-                ) {
-                  onSearchChange(value);
-                }
-              }}
-              placeholder="Consumer Number"
-              maxLength={14}
-            />
-          </div>
-
-          {showCompanyDropdown() && (
-            <div className="col-md-3">
-              <label className="filter-label">Company</label>
-              {/* <select className="form-control" onChange={companyChangeHandler}>
-                <option value="">All Companies</option>
-                {companies.map((c: ICompany) => (
-                  <option key={c.getId()} value={c.getId()}>
-                    {c.getCompanyName()}
-                  </option>
-                ))}
-              </select> */}
-              <CompanySearchDropDown
-                companies={companies}
-                onChange={companyChangeHandler}
-                value={filter.companyId}
-              />
-            </div>
-          )}
-
-          {!showCompanyDropdown() && <div className="col-md-3"></div>}
-
-          <div className="col-md-3">
-            <label className="filter-label">Services</label>
-            {/* <select className="form-control" onChange={serviceChangeHandler}>
-              <option value="">All Services</option>
-              {companyServices.map((cs: ICompanyService) => (
-                <option key={cs.getId()} value={cs.getId()}>
-                  {cs.getServiceName()}
-                </option>
-              ))}
-            </select> */}
-            <ServicesSearchDropDown
-              companyServices={companyServices}
-              onChange={serviceChangeHandler}
-              value={filter.serviceId}
-            />
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">Transaction Type</label>
-            <select
-              className="form-control"
-              onChange={statusChangeHandler}
-              value={filter.transactionType}
-              id="transactionType"
-            >
-              {transactionType.map((ps: string) => (
-                <option key={ps} value={ps}>
-                  {ps}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">Start date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.startDate || ""}
-              onChange={onChangeStartDate}
-            />
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">End date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.endDate || ""}
-              onChange={onChangeEndDate}
-            />
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttonblue"
-              onClick={() => getReportData()}
-              style={{ width: "100%" }}
-            >
-              Filter
-            </button>
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttongrey"
-              onClick={_initFilters}
-              style={{ width: "100%" }}
-            >
-              Reset
-            </button>
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttongrey"
-              onClick={exportExcel}
-              style={{ width: "100%" }}
-            >
-              Download Excel
-            </button>
-          </div>
-        </div>
-      </div>
-      {pageData?.rowData && (
-        <div className="card p-3">
-          <AppTable
-            columns={columns}
-            data={pageData.rowData.map((row: any) => ({
-              ...row,
-              consumerNumber: (
-                <div
-                  onClick={() => onConsumerNumberClick(row?.consumerNumber)}
-                  style={{
-                    color: "#007bff",
-                    cursor: "pointer",
-                  }}
-                  onMouseOver={(e) =>
-                    (e.currentTarget.style.textDecoration = "underline")
-                  }
-                  onMouseOut={(e) =>
-                    (e.currentTarget.style.textDecoration = "none")
-                  }
-                >
-                  {row.consumerNumber}
-                </div>
-              ),
-            }))}
-            isLoading={pageData.isLoading || loader}
+      <FilterBox
+        _initFilters={_initFilters}
+        getReportData={getReportData}
+        exportExcel={exportExcel}
+      >
+        <div className="w-100">
+          <input
+            className="form-control"
+            type="text"
+            value={filter?.search || ""}
+            onChange={(e) => {
+              const value = e.target.value.trim();
+              if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
+                onSearchChange(value);
+              }
+            }}
+            placeholder="Consumer Number"
+            maxLength={14}
           />
+        </div>
+        {showCompanyDropdown() && (
+          <div className="w-100">
+            <CompanySearchDropDown
+              companies={companies}
+              onChange={companyChangeHandler}
+              value={filter.companyId}
+            />
+          </div>
+        )}
+        <div className="w-100">
+          <ServicesSearchDropDown
+            companyServices={companyServices}
+            onChange={serviceChangeHandler}
+            value={filter.serviceId}
+          />
+        </div>
+        <div className="w-100">
+          <select
+            className="form-control"
+            onChange={statusChangeHandler}
+            value={filter.transactionType}
+            id="transactionType"
+          >
+            {transactionType.map((ps: string) => (
+              <option key={ps} value={ps}>
+                {ps}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="w-100">
+          <input
+            className="dashboard-top-filter-input"
+            type="date"
+            value={filter?.startDate || ""}
+            onChange={onChangeStartDate}
+          />
+        </div>
+        <div className="w-100">
+          <input
+            className="dashboard-top-filter-input"
+            type="date"
+            value={filter?.endDate || ""}
+            onChange={onChangeEndDate}
+          />
+        </div>
+      </FilterBox>
+
+      {pageData?.rowData && (
+        <>
+          <div className="card p-3">
+            <AppTable
+              columns={columns}
+              data={pageData.rowData.map((row: any) => ({
+                ...row,
+                consumerNumber: (
+                  <div
+                    onClick={() => onConsumerNumberClick(row?.consumerNumber)}
+                    style={{
+                      color: "#007bff",
+                      cursor: "pointer",
+                    }}
+                    onMouseOver={(e) =>
+                      (e.currentTarget.style.textDecoration = "underline")
+                    }
+                    onMouseOut={(e) =>
+                      (e.currentTarget.style.textDecoration = "none")
+                    }
+                  >
+                    {row.consumerNumber}
+                  </div>
+                ),
+              }))}
+              isLoading={pageData.isLoading || loader}
+            />
+          </div>
           <Pagination
             totalRows={pageData.totalRows}
             pageChangeHandler={setPageIndex}
@@ -530,8 +479,10 @@ function PaymentTransaction() {
             currentPage={currentPage}
             pageItemChangeHandler={onLoadPageItems}
           />
+
+          <div className="mb-4" />
           <div className="row no___margin">
-            <div className="d-flex w-100 justify-content-between">
+            <div className=" d-flex w-100 justify-content-between">
               {showCompanyDropdown() && (
                 <div
                   style={{
@@ -620,7 +571,7 @@ function PaymentTransaction() {
               </div>
             )}
           </div>
-        </div>
+        </>
       )}
       <Modal
         show={showModal}

@@ -8,3 +8,9 @@
   border: none;
     outline: none !important;
 }
+
+.addUserButtonRow {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 55px;
+}

@@ -28,6 +28,7 @@ import {
 } from "react-bootstrap";
 import { numberWithCommas } from "../../../../utils/Utility";
 import SelectSearchDropDown from "../../reusableComponents/SelectSearchDropDown";
+import FilterBox from "../../reusableComponents/FilterBox";
 
 function IntimationFailiure() {
   const updateHeaderContext = useUpdateHeaderContext();
@@ -302,127 +303,91 @@ function IntimationFailiure() {
     getCompanyList();
   }, []);
 
+  console.log("Intimation Failure report generation started.");
+
   return (
     <div className="dashboard-middle-content">
-      <div className="card mb-5 p-3">
-        <h6>Filters</h6>
-        <div className="row">
-          <div className="col-md-3">
-            <label className="filter-label">From Date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.startDate || ""}
-              onChange={onChangeStartDate}
-            />
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">To Date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.endDate || ""}
-              onChange={onChangeEndDate}
-            />
-          </div>
-
-          <div className="col-md-3">
-            <label className="filter-label">Company Service</label>
-            <SelectSearchDropDown
-              setFilter={(companyServiceId: string) =>
-                setFilter((filter: any) => ({ ...filter, companyServiceId }))
-              }
-              companies={companies}
-              setCurrentPage={setCurrentPage}
-              selectedValue={filter.companyServiceId}
-            />
-          </div>
-          <div className="col-md-3" />
-          <div className="col-md-3">
-            <label className="filter-label">Consumer Number</label>
-            <input
-              className="form-control"
-              type="text"
-              value={filter?.consumerNumber || ""}
-              onChange={(e) => {
-                const value = e.target.value.trim();
-                if (
-                  value === "" ||
-                  (/^\d+$/.test(value) && value.length <= 14)
-                ) {
-                  onSearchChange(value);
-                }
-              }}
-              placeholder="Consumer Number"
-              maxLength={14}
-            />
-          </div>
-          <div className="col-md-1" />
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttonblue"
-              onClick={() => getReportData()}
-              style={{ width: "100%" }}
-            >
-              Filter
-            </button>
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttongrey"
-              onClick={_initFilters}
-              style={{ width: "100%" }}
-            >
-              Reset
-            </button>
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttonblue"
-              onClick={resetIntimation}
-              style={{ width: "100%" }}
-            >
-              Reset Intimation
-            </button>
-          </div>
-          {/* <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttonblue"
-              onClick={undefined}
-              style={{ width: "100%" }}
-            >
-              Download Excel
-            </button>
-          </div> */}
-        </div>
-      </div>
-      {pageData?.rowData && (
-        <div className="card p-3">
-          <AppTable
-            columns={columns}
-            data={pageData.rowData.map((row: any) => ({
-              ...row,
-              consumerNumber: (
-                <div
-                  onClick={() => onConsumerNumberClick(row?.id)}
-                  style={{
-                    color: "#007bff",
-                    cursor: "pointer",
-                  }}
-                  onMouseOver={(e) =>
-                    (e.currentTarget.style.textDecoration = "underline")
-                  }
-                  onMouseOut={(e) =>
-                    (e.currentTarget.style.textDecoration = "none")
-                  }
-                >
-                  {row.consumerNumber}
-                </div>
-              ),
-              transactionAmount: numberWithCommas(row.transactionAmount),
-            }))}
-            isLoading={pageData.isLoading || loader}
+      <FilterBox _initFilters={_initFilters} getReportData={getReportData}>
+        <div className="w-100">
+          <input
+            className="dashboard-top-filter-input mb-2"
+            type="date"
+            value={filter?.startDate || ""}
+            onChange={onChangeStartDate}
           />
+        </div>
+        <div className="w-100">
+          <input
+            className="dashboard-top-filter-input mb-2"
+            type="date"
+            value={filter?.endDate || ""}
+            onChange={onChangeEndDate}
+          />
+        </div>
+        <div className="w-100">
+          <SelectSearchDropDown
+            setFilter={(companyServiceId: string) =>
+              setFilter((filter: any) => ({ ...filter, companyServiceId }))
+            }
+            companies={companies}
+            setCurrentPage={setCurrentPage}
+            selectedValue={filter.companyServiceId}
+          />
+        </div>
+        <div className="w-100">
+          <input
+            className="form-control"
+            type="text"
+            value={filter?.consumerNumber || ""}
+            onChange={(e) => {
+              const value = e.target.value.trim();
+              if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
+                onSearchChange(value);
+              }
+            }}
+            placeholder="Consumer Number"
+            maxLength={14}
+          />
+        </div>
+        <div className="w-100 mb-2">
+          <button
+            className="filterButton"
+            onClick={resetIntimation}
+            style={{ width: "100%" }}
+          >
+            Reset Intimation
+          </button>
+        </div>
+      </FilterBox>
+      {pageData?.rowData && (
+        <>
+          <div className="card">
+            <AppTable
+              columns={columns}
+              data={pageData.rowData.map((row: any) => ({
+                ...row,
+                consumerNumber: (
+                  <div
+                    onClick={() => onConsumerNumberClick(row?.id)}
+                    style={{
+                      color: "#007bff",
+                      cursor: "pointer",
+                    }}
+                    onMouseOver={(e) =>
+                      (e.currentTarget.style.textDecoration = "underline")
+                    }
+                    onMouseOut={(e) =>
+                      (e.currentTarget.style.textDecoration = "none")
+                    }
+                  >
+                    {row.consumerNumber}
+                  </div>
+                ),
+                transactionAmount: numberWithCommas(row.transactionAmount),
+              }))}
+              isLoading={pageData.isLoading || loader}
+            />
+          </div>
           <Pagination
             totalRows={pageData.totalRows}
             pageChangeHandler={setPageIndex}
@@ -430,7 +395,7 @@ function IntimationFailiure() {
             currentPage={currentPage}
             pageItemChangeHandler={onLoadPageItems}
           />
-        </div>
+        </>
       )}
       <Modal
         show={showModal}

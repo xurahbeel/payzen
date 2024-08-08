@@ -13,6 +13,7 @@ import {
 } from "../../models/interfaces";
 import { useAuth } from "../../../auth/core/Auth";
 import CompanySearchDropDown from "../../reusableComponents/CompanySearchDropDown";
+import FilterBox from "../../reusableComponents/FilterBox";
 
 function ServiceWiseSettlement() {
   const { auth } = useAuth();
@@ -123,71 +124,39 @@ function ServiceWiseSettlement() {
 
   return (
     <div className="dashboard-middle-content">
-      <div className="card mb-5 p-3">
-        <h6>Filters</h6>
-        <div className="row">
-          <div className="col-md-3">
-            <label className="filter-label">Date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.toDate || ""}
-              onChange={onChangeToDate}
+      <FilterBox _initFilters={_initFilters} getReportData={getReportData}>
+        <div className="w-100">
+          <input
+            className="dashboard-top-filter-input mb-2"
+            type="date"
+            value={filter?.toDate || ""}
+            onChange={onChangeToDate}
+          />
+        </div>
+        {showCompanyDropdown() && (
+          <div className="w-100">
+            <CompanySearchDropDown
+              companies={companies}
+              onChange={companyChangeHandler}
+              value={filter.companyId ? filter.companyId : ""}
+              allCompanies={false}
             />
           </div>
-          {showCompanyDropdown() && (
-            <div className="col-md-3">
-              <label className="filter-label">Company</label>
-              {/* <select className='form-control' onChange={companyChangeHandler}>
-                                <option value="">Select Company</option>
-                                {
-                                    companies.map((c: ICompany) =>(<option key={c.getId()} value={c.getId()}>{c.getCompanyName()}</option>))
-                                }
-                            </select> */}
-              <CompanySearchDropDown
-                companies={companies}
-                onChange={companyChangeHandler}
-                value={filter.companyId ? filter.companyId : ""}
-                allCompanies={false}
-              />
-            </div>
-          )}
-          <div className="col-md-2">
-            <label className="filter-label">Transaction Type</label>
-            <select
-              className="form-control"
-              onChange={statusChangeHandler}
-              value={filter.transactionType}
-            >
-              {transactionType.map((ps: string) => (
-                <option key={ps} value={ps}>
-                  {ps}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttonblue"
-              onClick={() => getReportData()}
-              style={{ width: "100%" }}
-              disabled={filter.companyId === ""}
-            >
-              Filter
-            </button>
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttongrey"
-              onClick={_initFilters}
-              style={{ width: "100%" }}
-            >
-              Reset
-            </button>
-          </div>
+        )}
+        <div className="w-100 mb-2">
+          <select
+            className="form-control"
+            onChange={statusChangeHandler}
+            value={filter.transactionType}
+          >
+            {transactionType.map((ps: string) => (
+              <option key={ps} value={ps}>
+                {ps}
+              </option>
+            ))}
+          </select>
         </div>
-      </div>
+      </FilterBox>
       {serviceSettlement?.length != undefined && (
         <div className="card p-3">
           <div
@@ -195,7 +164,6 @@ function ServiceWiseSettlement() {
             data-aos="fade-up"
             data-aos-easing="ease-out-cubic"
             data-aos-duration="1000"
-            style={{ margin: "20px" }}
           >
             <table>
               <thead>

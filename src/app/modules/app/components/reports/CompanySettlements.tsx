@@ -16,6 +16,7 @@ import { useAuth } from "../../../auth/core/Auth";
 import { Button, Modal } from "react-bootstrap";
 import { IServiceBifurcationResponse } from "../../models/interfaces/IServiceBifurcationResponse";
 import { getCompanyTransactionsSummary } from "../../../../services/CompanySettlement";
+import FilterBox from "../../reusableComponents/FilterBox";
 
 function CompanySettlements() {
   const updateHeaderContext = useUpdateHeaderContext();
@@ -246,66 +247,29 @@ function CompanySettlements() {
 
   return (
     <div className="dashboard-middle-content">
-      <div className="card mb-5 p-3">
-        <h6>Filters</h6>
-        <div className="row">
-          <div className="col-md-3">
-            <label className="filter-label">From Date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.startDate || ""}
-              onChange={onChangeStartDate}
-            />
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">To Date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.endDate || ""}
-              onChange={onChangeEndDate}
-            />
-          </div>
-          <div className="col-md-2">
-            {/* <label className="filter-label">Transaction Type</label>
-            <select className="form-control" onChange={statusChangeHandler}>
-              {transactionType.map((ps: string) => (
-                <option key={ps} value={ps}>
-                  {ps}
-                </option>
-              ))}
-            </select> */}
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttonblue"
-              onClick={() => getReportData()}
-              style={{ width: "100%" }}
-            >
-              Filter
-            </button>
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttongrey"
-              onClick={_initFilters}
-              style={{ width: "100%" }}
-            >
-              Reset
-            </button>
-          </div>
+      <FilterBox _initFilters={_initFilters} getReportData={getReportData}>
+        <div className="w-100">
+          <label className="filter-label">From Date</label>
+          <input
+            className="dashboard-top-filter-input mb-2"
+            type="date"
+            value={filter?.startDate || ""}
+            onChange={onChangeStartDate}
+          />
         </div>
-      </div>
+        <div className="w-100">
+          <label className="filter-label">To Date</label>
+          <input
+            className="dashboard-top-filter-input mb-2"
+            type="date"
+            value={filter?.endDate || ""}
+            onChange={onChangeEndDate}
+          />
+        </div>
+      </FilterBox>
       {companyTransactionSummary?.length != undefined && (
         <div className="card p-3">
-          <div
-            className="mt-5"
-            data-aos="fade-up"
-            data-aos-easing="ease-out-cubic"
-            data-aos-duration="1000"
-            style={{ margin: "20px" }}
-          >
+          <div>
             <table>
               <thead>
                 <tr>

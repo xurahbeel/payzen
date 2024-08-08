@@ -1,3 +1,49 @@
 .parentNode {
-    min-height: 90vh;
+  min-height: 90vh;
+}
+
+.sidebarDiv1 {
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+}
+
+.sidebardiv2 {
+  background-color: #7261ae;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+.profileIcon {
+  background-color: pink;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.sidBarCloseIcons {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 25px;
+}
+
+.nestedDiv {
+  position: absolute;
+  background-color: white;
+  color: black;
+  left: 400;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  border-radius: 10px;
+}
+
+.nestedDiv1 {
+  margin-left: 173px;
+  margin-top: 40px;
+  cursor: pointer;
 }

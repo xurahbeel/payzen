@@ -12,3 +12,11 @@ export function dateFormat(date: string): string {
 export function numberWithCommas(x: string) {
     return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
+
+export const icons = [
+    "bi bi-table",
+    "bi bi-file-bar-graph-fill",
+    "bi bi-wrench-adjustable",
+    "bi bi-sliders",
+    "bi bi-person-fill-gear",
+  ];

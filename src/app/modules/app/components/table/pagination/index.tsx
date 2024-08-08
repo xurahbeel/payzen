@@ -2,15 +2,15 @@ import React, { useState, useEffect } from "react";
 import styles from "./styles.module.css";
 
 const Pagination = ({
-    pageChangeHandler,
-    totalRows,
-    rowsPerPage,
-    currentPage,
-    pageItemChangeHandler
-  }: any) => {
-    // Calculating max number of pages
+  pageChangeHandler,
+  totalRows,
+  rowsPerPage,
+  currentPage,
+  pageItemChangeHandler,
+}: any) => {
+  // Calculating max number of pages
   const noOfPages = Math.ceil(totalRows / rowsPerPage);
-  
+
   // Creating an array with length equal to no.of pages
   const pagesArr = [...new Array(noOfPages)];
 
@@ -30,9 +30,13 @@ const Pagination = ({
   // Onclick handlers for the butons
   const onNextPage = () => pageChangeHandler(currentPage + 1);
   const onPrevPage = () => pageChangeHandler(currentPage - 1);
-  const onPageSelect = (pageNo:number) => pageChangeHandler(pageNo);
-  const pageItemsChange = (event: any) => { pageItemChangeHandler(event.target.value) }
+  const onPageSelect = (pageNo: number) => pageChangeHandler(pageNo);
+  const pageItemsChange = (event: any) => {
+    pageItemChangeHandler(event.target.value);
+  };
 
+  const startPage = Math.max(1, currentPage - 2);
+  const endPage = Math.min(startPage + 4, noOfPages);
   // Disable previous and next buttons in the first and last page
   // respectively
   useEffect(() => {
@@ -46,7 +50,7 @@ const Pagination = ({
     } else {
       setCanGoBack(true);
     }
-    
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [noOfPages, currentPage]);
 
@@ -72,64 +76,56 @@ const Pagination = ({
       {noOfPages > 0 ? (
         <div className={styles.pagination}>
           <div className={styles.pageInfo}>
-            <select id="pageItems" onChange={pageItemsChange}>
+            <select
+              id="pageItems"
+              onChange={pageItemsChange}
+              className={styles.hreSelect}
+            >
               <option value="10">10</option>
               <option value="25">25</option>
               <option value="50">50</option>
               <option value="100">100</option>
             </select>
-            &nbsp;
-            Showing {pageFirstRecord} - {totalRows < (currentPage * rowsPerPage) ? totalRows : (currentPage * rowsPerPage)} of {totalRows}
+            &nbsp; Showing {pageFirstRecord} -{" "}
+            {totalRows < currentPage * rowsPerPage
+              ? totalRows
+              : currentPage * rowsPerPage}{" "}
+            of {totalRows}
           </div>
           <div className={styles.pagebuttons}>
-            <button
-                className={styles.pageBtn}
-                onClick={() => onPageSelect(1)}
-                disabled={!canGoBack}
-              >
-              {'<<'}
-            </button>
             <button
               className={styles.pageBtn}
               onClick={onPrevPage}
               disabled={!canGoBack}
             >
-              {'<'}
+              {"<"}
             </button>
-            {/* {pagesArr.map((num, index) => (
+            {Array.from(
+              { length: endPage - startPage + 1 },
+              (_, i) => startPage + i
+            ).map((page) => (
               <button
-                onClick={() => onPageSelect(index + 1)}
-                className={`${styles.pageBtn}  ${
-                  index + 1 === currentPage ? styles.activeBtn : ""
+                key={page}
+                onClick={() => onPageSelect(page)}
+                className={`${styles.pageBtn} ${
+                  page === currentPage ? styles.activeBtn : ""
                 }`}
               >
-                {index + 1}
+                {page}
               </button>
-            ))} */}
-            <button
-              className={styles.pageBtn}
-            >
-              {currentPage}
-            </button>
+            ))}
             <button
               className={styles.pageBtn}
               onClick={onNextPage}
               disabled={!canGoNext}
             >
-              {'>'}
-            </button>
-            <button
-              className={styles.pageBtn}
-              onClick={() => onPageSelect(pagesArr.length)}
-              disabled={!canGoNext}
-            >
-              {'>>'}
+              {">"}
             </button>
           </div>
         </div>
       ) : null}
     </>
   );
-}
+};
 
-export default Pagination
+export default Pagination;

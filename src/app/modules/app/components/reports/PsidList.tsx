@@ -19,6 +19,7 @@ import { useAuth } from "../../../auth/core/Auth";
 import CompanySearchDropDown from "../../reusableComponents/CompanySearchDropDown";
 import ServicesSearchDropDown from "../../reusableComponents/ServicesSearchDropDown";
 import { searchUtility } from "../../../../utils/searchUtility";
+import FilterBox from "../../reusableComponents/FilterBox";
 
 function PsidList() {
   const { auth } = useAuth();
@@ -249,128 +250,81 @@ function PsidList() {
 
   return (
     <div className="dashboard-middle-content">
-      <div className="card mb-5 p-3">
-        <h6>Filters</h6>
-        <div className="row">
-          <div className="col-md-3">
-            <label className="filter-label">Search</label>
-            <input
-              className="form-control"
-              type="text"
-              value={filter?.search || ""}
-              onChange={(e) => {
-                const value = e.target.value.trim();
-                if (
-                  value === "" ||
-                  (/^\d+$/.test(value) && value.length <= 14)
-                ) {
-                  onSearchChange(value);
-                }
-              }}
-              placeholder="Consumer Number"
-              maxLength={14}
-            />
-          </div>
-
-          <div
-            className="col-md-3"
-            v-if="getUserRole == 'ROLE_ADMIN' || getUserRole == 'PITB_FINANCE'"
-          >
-            <label className="filter-label">Company</label>
-            {/* <select className="form-control" onChange={companyChangeHandler}>
-              <option value="">All Companies</option>
-              {companies.map((c: ICompany) => (
-                <option key={c.getId()} value={c.getId()}>
-                  {c.getCompanyName()}
-                </option>
-              ))}
-            </select> */}
-            <CompanySearchDropDown
-              companies={companies}
-              onChange={companyChangeHandler}
-              value={filter.companyId}
-            />
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">Services</label>
-            {/* <select className="form-control" onChange={serviceChangeHandler}>
-              <option value="">All Services</option>
-              {companyServices.map((cs: ICompanyService) => (
-                <option key={cs.getId()} value={cs.getId()}>
-                  {cs.getServiceName()}
-                </option>
-              ))}
-            </select> */}
-            <ServicesSearchDropDown
-              companyServices={companyServices}
-              onChange={serviceChangeHandler}
-              value={filter.serviceId}
-            />
-          </div>
-
-          <div className="col-md-3">
-            <label className="filter-label">Transaction Type</label>
-            <select
-              className="form-control"
-              onChange={statusChangeHandler}
-              value={filter?.transactionType}
-            >
-              {transactionType.map((ps: string) => (
-                <option key={ps} value={ps}>
-                  {ps}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">Start date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.startDate || ""}
-              onChange={onChangeStartDate}
-            />
-          </div>
-          <div className="col-md-3">
-            <label className="filter-label">End date</label>
-            <input
-              className="dashboard-top-filter-input mb-2"
-              type="date"
-              value={filter?.endDate || ""}
-              onChange={onChangeEndDate}
-            />
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttonblue"
-              onClick={() => getReportData()}
-              style={{ width: "100%" }}
-            >
-              Filter
-            </button>
-          </div>
-          <div className="col-md-2">
-            <button
-              className="mt-8 dashboard-filter-buttongrey"
-              onClick={_initFilters}
-              style={{ width: "100%" }}
-            >
-              Reset
-            </button>
-          </div>
-          {/* Download button */}
-          {/* <div className="col-md-3">
-                        <button className="mt-8 dashboard-filter-buttongrey" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000" onClick={exportExcel}>Download Excel</button>
-                    </div> */}
-        </div>
-      </div>
-      {pageData?.rowData && (
-        <div className="card p-3">
-          <AppTable
-            columns={columns}
-            data={pageData.rowData}
-            isLoading={pageData.isLoading || loader}
+      <FilterBox _initFilters={_initFilters} getReportData={getReportData}>
+        <div className="w-100">
+          <input
+            className="form-control"
+            type="text"
+            value={filter?.search || ""}
+            onChange={(e) => {
+              const value = e.target.value.trim();
+              if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
+                onSearchChange(value);
+              }
+            }}
+            placeholder="Consumer Number"
+            maxLength={14}
           />
+        </div>
+        <div
+          className="w-100"
+          v-if="getUserRole == 'ROLE_ADMIN' || getUserRole == 'PITB_FINANCE'"
+        >
+          <CompanySearchDropDown
+            companies={companies}
+            onChange={companyChangeHandler}
+            value={filter.companyId}
+          />
+        </div>
+        <div className="w-100">
+          <ServicesSearchDropDown
+            companyServices={companyServices}
+            onChange={serviceChangeHandler}
+            value={filter.serviceId}
+          />
+        </div>
+        <div className="w-100">
+          <select
+            className="form-control"
+            onChange={statusChangeHandler}
+            value={filter?.transactionType}
+          >
+            {transactionType.map((ps: string) => (
+              <option key={ps} value={ps}>
+                {ps}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="w-100">
+          <input
+            className="dashboard-top-filter-input"
+            type="date"
+            value={filter?.startDate || ""}
+            onChange={onChangeStartDate}
+            onClick={(e: React.MouseEvent<HTMLInputElement>) => {
+              e.currentTarget.focus();
+            }}
+          />
+        </div>
+        <div className="w-100">
+          <input
+            className="dashboard-top-filter-input"
+            type="date"
+            value={filter?.endDate || ""}
+            onChange={onChangeEndDate}
+          />
+        </div>
+      </FilterBox>
+      {pageData?.rowData && (
+        <>
+          <div className="card p-3">
+            <AppTable
+              columns={columns}
+              data={pageData.rowData}
+              isLoading={pageData.isLoading || loader}
+            />
+          </div>
           <Pagination
             totalRows={pageData.totalRows}
             pageChangeHandler={setPageIndex}
@@ -378,7 +332,7 @@ function PsidList() {
             currentPage={currentPage}
             pageItemChangeHandler={onLoadPageItems}
           />
-        </div>
+        </>
       )}
     </div>
   );

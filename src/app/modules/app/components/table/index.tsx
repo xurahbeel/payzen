@@ -1,27 +1,24 @@
-import React, { useMemo } from 'react'
-import { useTable } from 'react-table';
-import Loader from './loader';
-import "./styles.module.css";
+import React, { useMemo } from "react";
+import { useTable } from "react-table";
+import Loader from "./loader";
+import styles from "./styles.module.css";
 
 const AppTable = ({ columns, data, isLoading }: any) => {
-    const columnData: any = useMemo(() => columns, [columns]);
-    const rowData = useMemo(() => data, [data]);
-    const {
-        getTableProps,
-        getTableBodyProps,
-        headerGroups,
-        rows,
-        prepareRow,
-      } = useTable({
-        columns: columnData,
-        data: rowData,
-      });
-    return (
-        <>
+  const columnData: any = useMemo(() => columns, [columns]);
+  const rowData = useMemo(() => data, [data]);
+  const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
+    useTable({
+      columns: columnData,
+      data: rowData,
+    });
+  return (
+    <div className={styles.scrollable}>
       {isLoading ? (
-        <Loader />
+        <div className="p-auto w-100" style={{ textAlign: "center" }}>
+          <Loader />
+        </div>
       ) : (
-        <div className='table-responsive'>
+        <div className="table-responsive">
           <table {...getTableProps()}>
             <thead>
               {headerGroups.map((headerGroup) => (
@@ -51,8 +48,8 @@ const AppTable = ({ columns, data, isLoading }: any) => {
           </table>
         </div>
       )}
-    </>
-    )
-}
+    </div>
+  );
+};
 
-export default AppTable
+export default AppTable;

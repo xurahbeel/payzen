@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Outlet, Link, useLocation } from "react-router-dom";
+import { Outlet, Link, useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import "../../assets/css/dashboard.css";
 import { useAuth } from "../modules/auth/core/Auth";
 import { HeaderContext, HeaderProvider } from "../contexts/HeaderContext";
-import classes from "./style.module.css"
+import classes from "./style.module.css";
+import { icons } from "../utils/Utility";
 // import axios from 'axios';
 // import { setupAxios } from '../modules/auth/core/AuthHelpers';
 
@@ -14,9 +15,8 @@ export default function AppLayout() {
   const { auth, logout } = useAuth();
   const [menuIndexes, setMenuIndexes] = useState<number>();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const router = useNavigate();
 
-
-  // const pageTitle = 'Page Title';
   const { pathname } = useLocation();
   const pageVariants = {
     initial: {
@@ -30,9 +30,9 @@ export default function AppLayout() {
     },
   };
   const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
+    if (!isSidebarOpen) setMenuIndexes(undefined)
+    setIsSidebarOpen(prev => !prev);
   };
-
 
   const pageTransition = {
     type: "tween",
@@ -42,7 +42,6 @@ export default function AppLayout() {
 
   const [menuLinks, setMenuLinks] = useState<any[]>([]);
 
-  // Effects
   useEffect(() => {
     perpareMenus();
   }, []);
@@ -53,6 +52,7 @@ export default function AppLayout() {
 
   const perpareMenus = () => {
     const role: any = auth?.role;
+
     const rolePermissions: any = role.rolePermissions;
     const interfaces: any[] =
       rolePermissions &&
@@ -96,7 +96,6 @@ export default function AppLayout() {
     index: number,
     pid = 0
   ) => {
-    // console.log(menuType);
 
     if (menuType === "parent") {
       if (index === menuIndexes) setMenuIndexes(undefined);
@@ -114,114 +113,180 @@ export default function AppLayout() {
       );
       menuLinkList[parentMenuIndex].submenus[index] = menu;
     }
-    // console.log(menuLinkList)
     setMenuLinks(menuLinkList);
-    // const nAuth: any = auth;
-    // nAuth.role.menuLinks = menuLinkList
-    // setCurrentUser(nAuth);
   };
 
-  const links = menuLinks && menuLinks.length && (
+  const links = menuLinks && menuLinks.length > 0 && (
     <div className="list-group-flush">
       {menuLinks.map((m: any, mindex: number) => (
-        <div key={m.interfaceId}>
-          {!m.haveSubMenu ? (
-            <Link
-              className="list-group-item-action-main"
-              to={"/app/" + m.interfaceLink}
-            >
-              {" "}
-              {m.interfaceType}{" "}
-            </Link>
+        <>
+          {!isSidebarOpen ? (
+            <div key={m.interfaceId}>
+              {!m.haveSubMenu ? (
+                <div className={classes.sidebarDiv1}>
+                  <div className={classes.sidebarDiv2}>
+                    <i
+                      className={icons?.[mindex] ?? ""}
+                      style={{ color: "#fff" }}
+                    ></i>
+                  </div>
+
+                  <Link
+                    className="list-group-item-action-main"
+                    to={"/app/" + m.interfaceLink}
+                  >
+                    {m.interfaceType}
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  <div className={classes.sidebarDiv1}>
+                    <div className={classes.sidebarDiv2}>
+                      <i
+                        className={icons?.[mindex] ?? ""}
+                        style={{ color: "#fff" }}
+                      ></i>
+                    </div>
+                    <div
+                      data-toggle="collapse"
+                      data-target={"#demo" + m.interfaceId}
+                      className="list-group-item-action-main cp"
+                      onClick={() => menuClick("parent", m, mindex)}
+                      style={{ width: "90%" }}
+                    >
+                      {m.interfaceType}
+                      {mindex === menuIndexes ? (
+                        <i className="fa fa-angle-up" aria-hidden="true"></i>
+                      ) : (
+                        <i className="fa fa-angle-down" aria-hidden="true"></i>
+                      )}
+                    </div>
+                  </div>
+                  {m.haveSubMenu && menuIndexes === mindex && (
+                    <div
+                      id={"demo" + m.interfaceId}
+                      className="collapsed left-bar-main-collapse"
+                    >
+                      {m.submenus.map((sm: any, smindex: number) => (
+                        <>
+                          <Link
+                            key={sm.interfaceId}
+                            className="left-bar-submenu"
+                            to={"/app/" + sm.interfaceLink}
+                            onClick={() =>
+                              menuClick("child", sm, smindex, m.interfaceId)
+                            }
+                            style={{
+                              color:
+                                pathname === `/app/${sm.interfaceLink}`
+                                  ? "#ffff"
+                                  : "",
+                              borderLeftColor:
+                                pathname === `/app/${sm.interfaceLink}`
+                                  ? "white"
+                                  : "",
+                            }}
+                          >
+                            {sm.interfaceType}
+                          </Link>
+                        </>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
           ) : (
             <>
-              <div
-                data-toggle="collapse"
-                data-target={"#demo" + m.interfaceId}
-                className="list-group-item-action-main cp"
-                onClick={() => menuClick("parent", m, mindex)}
-              >
-                {" "}
-                {m.interfaceType}{" "}
-                {mindex === menuIndexes ? (
-                  <i className="fa fa-angle-up" aria-hidden="true"></i>
-                ) : (
-                  <i className="fa fa-angle-down" aria-hidden="true"></i>
+              <div className={classes.sidBarCloseIcons}>
+                <div />
+                <i
+                  className={icons?.[mindex] ?? ""}
+                  style={{ color: "#fff", cursor: "pointer" }}
+                  onClick={() => {
+                    menuClick("parent", m, mindex);
+                    if (mindex === 0) router(`/app/${m.interfaceLink}`);
+                  }}
+                ></i>
+                {m.haveSubMenu && menuIndexes === mindex && (
+                  <div
+                    id={"demo" + m.interfaceId}
+                    className={`collapsed left-bar-main-collapse ${classes.nestedDiv}`}
+                    style={{
+                      position: "absolute",
+                      left: 250,
+                      padding: 20,
+                    }}
+                  >
+                    {m.submenus.map((sm: any, smindex: number) => (
+                      <>
+                        <Link
+                          key={sm.interfaceId}
+                          to={"/app/" + sm.interfaceLink}
+                          onClick={(e: any) => {
+                            menuClick("child", sm, smindex, m.interfaceId);
+                            e.stopPropagation();
+                          }}
+                          style={{
+                            color:
+                              pathname === `/app/${sm.interfaceLink}`
+                                ? ""
+                                : "black",
+                            borderLeft:
+                              pathname === `/app/${sm.interfaceLink}`
+                                ? "2px solid black"
+                                : "2px solid #dbd6ea",
+                            backgroundColor: "white",
+                            paddingLeft: "10px",
+                            padding: "10px",
+                          }}
+                        >
+                          <div onClick={() => setMenuIndexes(undefined)}>
+                            {sm.interfaceType}
+                          </div>
+                        </Link>
+                      </>
+                    ))}
+                  </div>
                 )}
               </div>
-              {m.haveSubMenu && menuIndexes === mindex && (
-                <div
-                  id={"#demo" + m.interfaceId}
-                  className="collapsed left-bar-main-collapse"
-                >
-                  {m.submenus.map((sm: any, smindex: number) => (
-                    <Link
-                      key={sm.interfaceId}
-                      className="left-bar-submenu"
-                      to={"/app/" + sm.interfaceLink}
-                      onClick={() =>
-                        menuClick("child", sm, smindex, m.interfaceId)
-                      }
-                      style={{
-                        color:
-                          pathname === `/app/${sm.interfaceLink}`
-                            ? "#ffff"
-                            : "",
-                        backgroundColor:
-                          pathname === `/app/${sm.interfaceLink}`
-                            ? "#B1AEDD"
-                            : "",
-                      }}
-                    >
-                      {sm.interfaceType}
-                    </Link>
-                  ))}
-                </div>
-              )}
             </>
           )}
-        </div>
+        </>
       ))}
     </div>
   );
   return (
     <HeaderProvider>
-      <div style={{ background: "#f4f4f4" }}>
-        <div className={`wrapper ${isSidebarOpen ? 'toggled' : ''}`}>
-          <div className="sidebar-wrapper">
+      <div style={{ backgroundColor: "#56419e" }}>
+        <div className={`wrapper ${isSidebarOpen ? "toggled" : ""}`}>
+          <div className={`sidebar-wrapper`}>
             <div className="sidebar-heading clearfix">
               <div>
                 <Link to="/app/dashboard">
-                  <img
-                    src="../../images/Logo.png"
-                    alt="logo"
-                    className="img-responsive"
-                  />
+                  {!isSidebarOpen ? (
+                    <img
+                      src="../../images/Logo_up.png"
+                      alt="logo"
+                      className="img-responsive"
+                      width={137}
+                      height={27}
+                    />
+                  ) : (
+                    <div className={classes.nestedDiv1}>
+                      <img
+                        src="../../favicon.png"
+                        alt="logo"
+                        className="img-responsive"
+                        width={29}
+                        height={27}
+                      />
+                    </div>
+                  )}
                 </Link>
               </div>
             </div>
             {links}
-            {/* <div className="list-group-flush">
-                        <Link className="list-group-item-action-main" to="/dashboard" v-if="showOnlyDashboard()"> Dashboard</Link>
-                        <div data-toggle="collapse" data-target="#demo3" className="list-group-item-action-main cp"> Utilities <i data-aos="fade-right" data-aos-duration="2000" className="fa fa-angle-down" aria-hidden="true"></i></div>
-                        <div id="demo3" className="collapse left-bar-main-collapse">
-                            <Link className="left-bar-submenu" to="/app/generate-psids">Generate Psids</Link>
-                            <Link className="left-bar-submenu" to="/app/psid-list">Generated Psid List</Link>
-                            <Link className="left-bar-submenu" to="/app/registered-requests">Registered Requests</Link>
-                            <Link className="left-bar-submenu" to="/app/compnay-services">Company Services</Link>
-                        </div>
-                        <div data-toggle="collapse" data-target="#report" className="list-group-item-action-main cp"> Report <i data-aos="fade-right" data-aos-duration="2000" className="fa fa-angle-down" aria-hidden="true"></i></div>
-                        <div id="report" className="collapse left-bar-main-collapse">
-                            <Link className="left-bar-submenu" to="/app/payment-transaction">Payment Transactions</Link>
-                        </div>
-                        <div data-toggle="collapse" data-target="#usermanagement" className="list-group-item-action-main cp"> User Management <i data-aos="fade-right" data-aos-duration="2000" className="fa fa-angle-down" aria-hidden="true"></i></div>
-                        <div id="usermanagement" className="collapse left-bar-main-collapse">
-                            <Link className="left-bar-submenu" to="/app/users">Users</Link>
-                            <Link className="left-bar-submenu" to="/app/permissions">Permissions</Link>
-                            <Link className="left-bar-submenu" to="/app/interfaces">Interfaces</Link>
-                            <Link className="left-bar-submenu" to="/app/roles">Roles</Link>
-                        </div>
-                    </div> */}
           </div>
           <div className="page-content-wrapper">
             <HeaderContext.Consumer>
@@ -232,16 +297,20 @@ export default function AppLayout() {
                     data-aos-duration="2000"
                     className="trapezoid"
                     id="menu-toggle"
-                    onClick={toggleSidebar} 
+                    onClick={toggleSidebar}
                   >
-                    <i className="fa fa-bars" aria-hidden="true"></i>
+                    {isSidebarOpen ? (
+                      <i className="fa fa-angle-right" aria-hidden="true"></i>
+                    ) : (
+                      <i className="fa fa-angle-left" aria-hidden="true"></i>
+                    )}
                   </div>
                   <div
                     data-aos="fade-left"
                     data-aos-duration="2000"
                     className="dashboard-header"
                   >
-                    {value.pageTitle}{" "}
+                    {value.pageTitle}
                   </div>
 
                   <div className="navbar-collapse" id="navbarSupportedContent">
@@ -256,9 +325,12 @@ export default function AppLayout() {
                           data-toggle="dropdown"
                           aria-haspopup="true"
                           aria-expanded="false"
+                          style={{ display: "flex", alignItems: "center" }}
                         >
-                          Welcome {auth?.fullName}
-                          <i className="fa fa-user" aria-hidden="true"></i>
+                          <div className={classes.profileIcon}>
+                            <i className="fa fa-user" aria-hidden="true"></i>
+                          </div>
+                          <div>{auth?.fullName}</div>
                         </div>
                         <div
                           className="dropdown-menu dropdown-menu-right"
@@ -266,13 +338,13 @@ export default function AppLayout() {
                         >
                           <Link
                             to="/app/profile/update-password"
-                            className="list-group-item-action-main"
+                            className="list-group-item-action-main cp"
                           >
                             Change Password
                           </Link>
                           <span
                             onClick={logout}
-                            className="list-group-item-action-main"
+                            className="list-group-item-action-main cp"
                           >
                             Logout
                           </span>

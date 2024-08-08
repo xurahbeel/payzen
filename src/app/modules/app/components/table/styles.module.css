@@ -1,4 +1,4 @@
-/* table {
+table {
   border-collapse: collapse;
   width: 100%;
   margin-bottom: 10px;
@@ -15,7 +15,7 @@ table tr th {
   padding: 8px;
 }
 table tbody tr {
-  box-shadow: 3px 3px 3px 3px #e8e8e8;
+  box-shadow: 1px 1px 1px 1px #e8e8e8;
   border-bottom: 1px solid rgba(224, 226, 231, 1);
 }
 table tr td {
@@ -28,9 +28,14 @@ table tr td {
 
 table tr:hover {
   background-color: #ddd;
-} */
+}
 
-table {
+.scrollable {
+  height: 53vh;
+  overflow-y: scroll;
+}
+
+/* table {
   font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
   border-collapse: collapse;
   width: 100%;
@@ -57,5 +62,4 @@ padding-bottom: 12px;
 text-align: center;
 background-color: #738bd6;
 color: white;
-}
-
+} */
