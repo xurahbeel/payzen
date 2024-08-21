@@ -39,7 +39,7 @@ function LinkConfirmation() {
 
   useEffect(() => {
     updateHeaderContext({ pageTitle: "1Link Confirmation" });
-  }, [updateHeaderContext]);
+  }, []);
 
   return (
     <div className="dashboard-middle-content">

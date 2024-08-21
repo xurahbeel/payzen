@@ -10,7 +10,6 @@ import Dashboard1 from "../../../../assets/images/dashboard1.png";
 import Dashboard2 from "../../../../assets/images/dashboard2.png";
 import DashboardServiceBox from "../reusableComponents/DashboardServiceBox";
 import FilterBox from "../reusableComponents/FilterBox";
-import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 
 export default function Dashbord() {
   const { auth } = useAuth();
@@ -24,16 +23,6 @@ export default function Dashbord() {
   const [totalTransactions, setTotalTransactions] = useState<Number>(0);
   const [totalRevenue, setTotalRevenue] = useState<Number>(0);
   const [stats, setStats] = useState([]);
-
-  useEffect(() => {
-    getStats();
-    updateHeaderContext({ pageTitle: "Dashboard" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    prepareStats();
-  }, [stats]);
 
   const _initFilters = () => {
     setFilter({
@@ -79,7 +68,7 @@ export default function Dashbord() {
     let totalTransactions = 0;
     let totalRevenue = 0;
     if (stats.length > 0) {
-      stats.forEach((s: any) => {
+      stats.map((s: any) => {
         totalTransactions += Number(s.transactionCount);
         totalRevenue += parseFloat(s.transactionAmount);
       });
@@ -88,24 +77,15 @@ export default function Dashbord() {
     setTotalRevenue(totalRevenue);
   };
 
-  const onDragEnd = (result: any) => {
-    const { destination, source } = result;
-    if (!destination) {
-      return;
-    }
-    if (
-      destination.droppableId === source.droppableId &&
-      destination.index === source.index
-    ) {
-      return;
-    }
+  useEffect(() => {
+    getStats();
+    updateHeaderContext({ pageTitle: "Dashboard" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-    const newStats = Array.from(stats);
-    const [removed] = newStats.splice(source.index, 1);
-    newStats.splice(destination.index, 0, removed);
-
-    setStats(newStats);
-  };
+  useEffect(() => {
+    prepareStats();
+  }, [stats]);
 
   return (
     <div className="dashboard-middle-content">
@@ -161,7 +141,7 @@ export default function Dashbord() {
           <div className="col-md-4"></div>
           <div className=" mt-4 row">
             {stats.map((s: any, index) => (
-              <div className="col-md-4 mb-4">
+              <div className="col-md-4 mb-4" key={index}>
                 <DashboardServiceBox
                   key={index}
                   title={s.serviceName}

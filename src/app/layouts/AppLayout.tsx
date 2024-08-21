@@ -110,7 +110,7 @@ export default function AppLayout() {
   const links = menuLinks && menuLinks.length > 0 && (
     <div className="list-group-flush">
       {menuLinks.map((m: any, mindex: number) => (
-        <>
+        <div key={mindex}>
           {!isSidebarOpen ? (
             <div key={m.interfaceId}>
               {!m.haveSubMenu ? (
@@ -244,14 +244,14 @@ export default function AppLayout() {
               </div>
             </>
           )}
-        </>
+        </div>
       ))}
     </div>
   );
 
   useEffect(() => {
     perpareMenus();
-  }, [perpareMenus]);
+  }, []);
 
   return (
     <HeaderProvider>
