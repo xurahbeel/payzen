@@ -1,24 +1,5 @@
-import moment from "moment";
-import React, { useMemo, useState, useEffect } from "react";
-import {
-  ICompany,
-  ICompanyService,
-  IPsidFilter,
-} from "../../models/interfaces";
-import { dt } from "../../../../helpers/AppHelpers";
-import { IPsidResponse } from "../../models/interfaces/IPsidResponse";
-import {
-  getCompanies,
-  getCompanyServices,
-  getPsidList,
-} from "../../../../services/PsidService";
-import AppTable from "../table";
-import Pagination from "../table/pagination";
+import { useMemo, useState, useEffect } from "react";
 import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
-import { useAuth } from "../../../auth/core/Auth";
-import CompanySearchDropDown from "../../reusableComponents/CompanySearchDropDown";
-import ServicesSearchDropDown from "../../reusableComponents/ServicesSearchDropDown";
-import { searchUtility } from "../../../../utils/searchUtility";
 import {
   ILinkConfirmation,
   LinkConformationResponse,
@@ -58,7 +39,7 @@ function LinkConfirmation() {
 
   useEffect(() => {
     updateHeaderContext({ pageTitle: "1Link Confirmation" });
-  }, []);
+  }, [updateHeaderContext]);
 
   return (
     <div className="dashboard-middle-content">
@@ -83,7 +64,7 @@ function LinkConfirmation() {
           </select>
         </div>
       </FilterBox>
-      {linkDetails && (
+      {
         <div className="col-md-6">
           <div className="card">
             <div className="card-header">1Link Confirmation details</div>
@@ -100,7 +81,7 @@ function LinkConfirmation() {
             </div>
           </div>
         </div>
-      )}
+      }
     </div>
   );
 }

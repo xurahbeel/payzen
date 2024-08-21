@@ -1,5 +1,5 @@
 import { ICompany } from "../models/interfaces";
-import Select from "react-select";
+import Select, { components } from "react-select";
 
 interface iProps {
   companies: ICompany[];
@@ -13,6 +13,15 @@ const CompanySearchDropDown = ({
   value,
   allCompanies = true,
 }: iProps) => {
+  const ValueContainer = ({ children, ...props }: any) => (
+    <components.ValueContainer {...props}>
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <i className="bi bi-briefcase" aria-hidden="true" />{" "}
+        {children}
+      </div>
+    </components.ValueContainer>
+  );
+
   const getCompanyOptions = () => {
     const mappedCompanies = companies?.map((c: ICompany) => ({
       value: c.getId(),
@@ -44,6 +53,7 @@ const CompanySearchDropDown = ({
       name="selectCompany"
       placeholder="Select Company"
       isSearchable={true}
+      components={{ ValueContainer }} 
       id="company-search"
       value={
         value

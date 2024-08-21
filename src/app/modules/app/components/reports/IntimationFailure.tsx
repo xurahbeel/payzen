@@ -1,7 +1,7 @@
 import moment from "moment";
 import { useMemo, useState, useEffect, useRef } from "react";
 import Swal from "sweetalert2";
-import { ICompany, ICompanyService } from "../../models/interfaces";
+import { ICompany } from "../../models/interfaces";
 import { dt } from "../../../../helpers/AppHelpers";
 import { getCompanies } from "../../../../services/PsidService";
 import AppTable from "../table";

@@ -1,5 +1,5 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Dropdown } from "react-bootstrap";
 import * as Yup from "yup";
 import {
@@ -17,15 +17,8 @@ import { Modal } from "react-bootstrap";
 import Swal from "sweetalert2";
 import classes from "./styles.module.css";
 import PasswordInput from "../../reusableComponents/PasswordInput";
+import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
 
-// @Styles
-let styleObj = {
-  fontSize: 14,
-  color: "#4a54f1",
-  // paddingTop: "100px"
-};
-
-// @Schema
 const userCreateScheme = Yup.object().shape({
   username: Yup.string()
     .min(4, "Minimum 4 character")
@@ -68,7 +61,6 @@ const userUpdateScheme = Yup.object().shape({
   roleId: Yup.number().required("Role type is required"),
 });
 
-// Initial Values
 const initialFormValues = {
   username: "",
   fullName: "",
@@ -85,12 +77,11 @@ const initialFormData: any = {
 };
 
 function Users() {
-  // @States
-  const [users, setUsers] = useState<any[]>([]);
   const [roles, setRoles] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [showForm, setShowForm] = useState<boolean>(false);
   const [formData, setFormData] = useState<any>(initialFormData);
+  const updateHeaderContext = useUpdateHeaderContext();
 
   const [isPasswordModalVisible, setIsPasswordModalVisible] = useState(false);
   const [selectedUserForPasswordUpdate, setSelectedUserForPasswordUpdate] =
@@ -162,14 +153,12 @@ function Users() {
     totalRows: 0,
   });
 
-  // @Effects
   useEffect(() => {
     PasswordMeterComponent.bootstrap();
     getUserList();
     getRoleList();
   }, []);
 
-  // API Calling
   const getUserList = async () => {
     const response = await getUsers();
     setPageData((prevState: any) => ({
@@ -179,7 +168,6 @@ function Users() {
       totalPages: 10,
       totalRows: response.data.content.length,
     }));
-    setUsers(response.data.content);
   };
 
   const getRoleList = async () => {
@@ -225,11 +213,11 @@ function Users() {
       id: id,
       activated: status,
     };
-    const { data } = await updateUserStatus(postData);
-    getUserList();
+    updateUserStatus(postData).then(() => {
+      getUserList();
+    });
   };
 
-  // Component Methods
   const updateValues = (row: any) => {
     const _formData = formData;
     _formData.user = row;
@@ -268,290 +256,26 @@ function Users() {
   const onInput = (e: any, digits: number) => {
     e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, digits);
   };
+
+  useEffect(() => {
+    updateHeaderContext({ pageTitle: "Users" });
+  }, [updateHeaderContext]);
   return (
     <div className="dashboard-middle-content">
       <div className={classes.addUserButtonRow}>
-        <h3>Users</h3>
-        <div className="col-md-12">
+        <div />
+        <div className="">
           <div className="white-bg">
             <div className="float-right">
               {!showForm && (
                 <button
-                  className="btn btn-sm btn-info mb-3"
+                  className={`mb-3 ${classes.addRoleButton}`}
                   onClick={addNewUser}
                 >
-                  Add User
+                  + Add Users
                 </button>
               )}
             </div>
-            {showForm && (
-              <div
-                data-aos="fade-up"
-                data-aos-easing="ease-out-cubic"
-                data-aos-duration="1000"
-                style={{ backgroundColor: "white", padding: "20px" }}
-              >
-                <Formik
-                  initialValues={formData.values}
-                  validationSchema={
-                    formData.isUserUpdate ? userUpdateScheme : userCreateScheme
-                  }
-                  onSubmit={handleSubmit}
-                  enableReinitialize
-                >
-                  {({ errors, touched, resetForm }) => (
-                    <Form>
-                      <div className="row">
-                        <div className="col-md-6 mb-3">
-                          <div>
-                            <label className="labelName">Username</label>
-                          </div>
-                          <Field
-                            className={
-                              "form-control w-100" +
-                              (errors.username && touched.username
-                                ? " is-invalid"
-                                : "")
-                            }
-                            type="text"
-                            id="username"
-                            name="username"
-                            disabled={formData.isRoleUpdate}
-                            autoComplete="off"
-                          />
-                          <ErrorMessage
-                            name="username"
-                            component="div"
-                            className="invalid-feedback"
-                          />
-                        </div>
-                        <div className="col-md-6 mb-3">
-                          <div>
-                            <label className="labelName">Email</label>
-                          </div>
-                          <Field
-                            className={
-                              "form-control w-100" +
-                              (errors.email && touched.email
-                                ? " is-invalid"
-                                : "")
-                            }
-                            type="text"
-                            id="email"
-                            name="email"
-                            disabled={formData.isRoleUpdate}
-                            autoComplete="off"
-                          />
-                          <ErrorMessage
-                            name="email"
-                            component="div"
-                            className="invalid-feedback"
-                          />
-                        </div>
-                        <div className="col-md-6 mb-3">
-                          <div>
-                            <label className="labelName">Full Name</label>
-                          </div>
-                          <Field
-                            className={
-                              "form-control w-100" +
-                              (errors.fullName && touched.fullName
-                                ? " is-invalid"
-                                : "")
-                            }
-                            type="text"
-                            id="fullName"
-                            name="fullName"
-                            autoComplete="off"
-                          />
-                          <ErrorMessage
-                            name="fullName"
-                            component="div"
-                            className="invalid-feedback"
-                          />
-                        </div>
-                        <div className="col-md-6 mb-3">
-                          <div>
-                            <label className="labelName">CNIC</label>
-                          </div>
-                          <Field
-                            className={
-                              "form-control w-100" +
-                              (errors.cnic && touched.cnic ? " is-invalid" : "")
-                            }
-                            type="text"
-                            maxLength={13}
-                            onInput={(e: any) => onInput(e, 13)}
-                            id="cnic"
-                            name="cnic"
-                            autoComplete="off"
-                          />
-                          <ErrorMessage
-                            name="cnic"
-                            component="div"
-                            className="invalid-feedback"
-                          />
-                        </div>
-                        <div className="col-md-6 mb-3">
-                          <div>
-                            <label className="labelName">Mobile</label>
-                          </div>
-                          <Field
-                            className={
-                              "form-control w-100" +
-                              (errors.mobile && touched.mobile
-                                ? " is-invalid"
-                                : "")
-                            }
-                            type="text"
-                            id="mobile"
-                            name="mobile"
-                            autoComplete="off"
-                            maxLength={11}
-                            onInput={(e: any) => onInput(e, 11)}
-                          />
-                          <ErrorMessage
-                            name="mobile"
-                            component="div"
-                            className="invalid-feedback"
-                          />
-                        </div>
-                        <div className="col-md-6 mb-3">
-                          <div>
-                            <label className="labelName">Role</label>
-                          </div>
-                          <Field
-                            className={
-                              "form-control" +
-                              (errors.roleId && touched.roleId
-                                ? " is-invalid"
-                                : "")
-                            }
-                            as="select"
-                            id="roleId"
-                            name="roleId"
-                          >
-                            <option value="">Select Role</option>
-                            {roles.map(
-                              (role: any) =>
-                                role.roleType && (
-                                  <option key={role.id} value={role.id}>
-                                    {role.roleType}
-                                  </option>
-                                )
-                            )}
-                          </Field>
-                          <ErrorMessage
-                            name="roleId"
-                            component="div"
-                            className="invalid-feedback"
-                          />
-                        </div>
-                        {!formData.isUserUpdate && (
-                          <>
-                            <div className="col-md-6 mb-3">
-                              <div>
-                                <label className="labelName">Password</label>
-                              </div>
-                              <PasswordInput
-                                className={
-                                  "form-control w-100" +
-                                  (errors.password && touched.password
-                                    ? " is-invalid"
-                                    : "")
-                                }
-                                type="password"
-                                id="password"
-                                name="password"
-                                autoComplete="off"
-                              />
-                              <ErrorMessage
-                                name="password"
-                                component="div"
-                                className="invalid-feedback"
-                              />
-                              {/* begin::Meter */}
-                              <div
-                                className="d-flex align-items-center mb-3"
-                                data-kt-password-meter-control="highlight"
-                              >
-                                <div className="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
-                                <div className="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
-                                <div className="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
-                                <div className="flex-grow-1 bg-secondary bg-active-success rounded h-5px"></div>
-                              </div>
-                              {/* end::Meter */}
-                              <div className="text-muted">
-                                Use 8 or more characters with a mix of letters,
-                                numbers & symbols.
-                              </div>
-                            </div>
-                            <div className="col-md-6 mb-3">
-                              <div>
-                                <label className="labelName">
-                                  Confirm Password
-                                </label>
-                              </div>
-                              <PasswordInput
-                                className={
-                                  "form-control w-100" +
-                                  (errors.confirmPassword &&
-                                  touched.confirmPassword
-                                    ? " is-invalid"
-                                    : "")
-                                }
-                                type="password"
-                                id="confirmPassword"
-                                name="confirmPassword"
-                                autoComplete="off"
-                              />
-                              <ErrorMessage
-                                name="confirmPassword"
-                                component="div"
-                                className="invalid-feedback"
-                              />
-                            </div>
-                          </>
-                        )}
-                        <div className="clearfix"></div>
-                        <div className="col-md-6"></div>
-                        <div className="col-md-6">
-                          <div className="float-right mt-4">
-                            <button
-                              type="submit"
-                              id="sign_in_submit"
-                              className="btn btn-sm btn-info"
-                            >
-                              {!loading && (
-                                <span className="indicator-label">
-                                  {formData.isUserUpdate ? "Update" : "Save"}
-                                </span>
-                              )}
-                              {loading && (
-                                <span
-                                  className="indicator-progress"
-                                  style={{ display: "block" }}
-                                >
-                                  Please wait...
-                                  <span className="spinner-border spinner-border-sm align-middle ms-2"></span>
-                                </span>
-                              )}
-                            </button>
-                            <button
-                              className="btn btn-sm btn-danger ml-4"
-                              type="button"
-                              onClick={cancelRequest}
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </Form>
-                  )}
-                </Formik>
-              </div>
-            )}
           </div>
         </div>
       </div>
@@ -664,6 +388,276 @@ function Users() {
                 </Form>
               )}
             </Formik>
+          </div>
+        </Modal>
+      )}
+      {showForm && (
+        <Modal
+          size="lg"
+          style={{ width: "800px", margin: "auto" }}
+          show={showForm}
+          onHide={() => setShowForm(false)}
+        >
+          <div className="modal-content p-2">
+            <div style={{ backgroundColor: "white", padding: "20px" }}>
+              <Formik
+                initialValues={formData.values}
+                validationSchema={
+                  formData.isUserUpdate ? userUpdateScheme : userCreateScheme
+                }
+                onSubmit={handleSubmit}
+                enableReinitialize
+              >
+                {({ errors, touched, resetForm }) => (
+                  <Form>
+                    <div className="row">
+                      <div className="col-md-6 mb-3">
+                        <div>
+                          <label className="labelName">Username</label>
+                        </div>
+                        <Field
+                          className={
+                            "form-control w-100" +
+                            (errors.username && touched.username
+                              ? " is-invalid"
+                              : "")
+                          }
+                          type="text"
+                          id="username"
+                          name="username"
+                          disabled={formData.isRoleUpdate}
+                          autoComplete="off"
+                        />
+                        <ErrorMessage
+                          name="username"
+                          component="div"
+                          className="invalid-feedback"
+                        />
+                      </div>
+                      <div className="col-md-6 mb-3">
+                        <div>
+                          <label className="labelName">Email</label>
+                        </div>
+                        <Field
+                          className={
+                            "form-control w-100" +
+                            (errors.email && touched.email ? " is-invalid" : "")
+                          }
+                          type="text"
+                          id="email"
+                          name="email"
+                          disabled={formData.isRoleUpdate}
+                          autoComplete="off"
+                        />
+                        <ErrorMessage
+                          name="email"
+                          component="div"
+                          className="invalid-feedback"
+                        />
+                      </div>
+                      <div className="col-md-6 mb-3">
+                        <div>
+                          <label className="labelName">Full Name</label>
+                        </div>
+                        <Field
+                          className={
+                            "form-control w-100" +
+                            (errors.fullName && touched.fullName
+                              ? " is-invalid"
+                              : "")
+                          }
+                          type="text"
+                          id="fullName"
+                          name="fullName"
+                          autoComplete="off"
+                        />
+                        <ErrorMessage
+                          name="fullName"
+                          component="div"
+                          className="invalid-feedback"
+                        />
+                      </div>
+                      <div className="col-md-6 mb-3">
+                        <div>
+                          <label className="labelName">CNIC</label>
+                        </div>
+                        <Field
+                          className={
+                            "form-control w-100" +
+                            (errors.cnic && touched.cnic ? " is-invalid" : "")
+                          }
+                          type="text"
+                          maxLength={13}
+                          onInput={(e: any) => onInput(e, 13)}
+                          id="cnic"
+                          name="cnic"
+                          autoComplete="off"
+                        />
+                        <ErrorMessage
+                          name="cnic"
+                          component="div"
+                          className="invalid-feedback"
+                        />
+                      </div>
+                      <div className="col-md-6 mb-3">
+                        <div>
+                          <label className="labelName">Mobile</label>
+                        </div>
+                        <Field
+                          className={
+                            "form-control w-100" +
+                            (errors.mobile && touched.mobile
+                              ? " is-invalid"
+                              : "")
+                          }
+                          type="text"
+                          id="mobile"
+                          name="mobile"
+                          autoComplete="off"
+                          maxLength={11}
+                          onInput={(e: any) => onInput(e, 11)}
+                        />
+                        <ErrorMessage
+                          name="mobile"
+                          component="div"
+                          className="invalid-feedback"
+                        />
+                      </div>
+                      <div className="col-md-6 mb-3">
+                        <div>
+                          <label className="labelName">Role</label>
+                        </div>
+                        <Field
+                          className={
+                            "form-control" +
+                            (errors.roleId && touched.roleId
+                              ? " is-invalid"
+                              : "")
+                          }
+                          as="select"
+                          id="roleId"
+                          name="roleId"
+                        >
+                          <option value="">Select Role</option>
+                          {roles.map(
+                            (role: any) =>
+                              role.roleType && (
+                                <option key={role.id} value={role.id}>
+                                  {role.roleType}
+                                </option>
+                              )
+                          )}
+                        </Field>
+                        <ErrorMessage
+                          name="roleId"
+                          component="div"
+                          className="invalid-feedback"
+                        />
+                      </div>
+                      {!formData.isUserUpdate && (
+                        <>
+                          <div className="col-md-6 mb-3">
+                            <div>
+                              <label className="labelName">Password</label>
+                            </div>
+                            <PasswordInput
+                              className={
+                                "form-control w-100" +
+                                (errors.password && touched.password
+                                  ? " is-invalid"
+                                  : "")
+                              }
+                              type="password"
+                              id="password"
+                              name="password"
+                              autoComplete="off"
+                            />
+                            <ErrorMessage
+                              name="password"
+                              component="div"
+                              className="invalid-feedback"
+                            />
+                            {/* begin::Meter */}
+                            <div
+                              className="d-flex align-items-center mb-3"
+                              data-kt-password-meter-control="highlight"
+                            >
+                              <div className="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+                              <div className="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+                              <div className="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+                              <div className="flex-grow-1 bg-secondary bg-active-success rounded h-5px"></div>
+                            </div>
+                            {/* end::Meter */}
+                            <div className="text-muted">
+                              Use 8 or more characters with a mix of letters,
+                              numbers & symbols.
+                            </div>
+                          </div>
+                          <div className="col-md-6 mb-3">
+                            <div>
+                              <label className="labelName">
+                                Confirm Password
+                              </label>
+                            </div>
+                            <PasswordInput
+                              className={
+                                "form-control w-100" +
+                                (errors.confirmPassword &&
+                                touched.confirmPassword
+                                  ? " is-invalid"
+                                  : "")
+                              }
+                              type="password"
+                              id="confirmPassword"
+                              name="confirmPassword"
+                              autoComplete="off"
+                            />
+                            <ErrorMessage
+                              name="confirmPassword"
+                              component="div"
+                              className="invalid-feedback"
+                            />
+                          </div>
+                        </>
+                      )}
+                      <div className="clearfix"></div>
+                      <div className="col-md-6"></div>
+                      <div className="col-md-6">
+                        <div className="float-right mt-4">
+                          <button
+                            type="submit"
+                            id="sign_in_submit"
+                            className="btn btn-sm btn-info"
+                          >
+                            {!loading && (
+                              <span className="indicator-label">
+                                {formData.isUserUpdate ? "Update" : "Save"}
+                              </span>
+                            )}
+                            {loading && (
+                              <span
+                                className="indicator-progress"
+                                style={{ display: "block" }}
+                              >
+                                Please wait...
+                                <span className="spinner-border spinner-border-sm align-middle ms-2"></span>
+                              </span>
+                            )}
+                          </button>
+                          <button
+                            className="btn btn-sm btn-danger ml-4"
+                            type="button"
+                            onClick={cancelRequest}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </Form>
+                )}
+              </Formik>
+            </div>
           </div>
         </Modal>
       )}

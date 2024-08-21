@@ -20,7 +20,6 @@ code {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  width: 100px;
   height: 20px;
   -webkit-box-pack: center;
   -ms-flex-pack: center;
@@ -40,10 +39,10 @@ input[type="checkbox"].switch_1 {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  width: 3.5em;
-  height: 1.5em;
+  width: 4.5em; /* Updated width */
+  height: 2em;
   background: #ddd;
-  border-radius: 3em;
+  border-radius: 1em;
   position: relative;
   cursor: pointer;
   outline: none;
@@ -52,14 +51,14 @@ input[type="checkbox"].switch_1 {
 }
 
 input[type="checkbox"].switch_1:checked {
-  background: #0ebeff;
+  background: #6583e8;
 }
 
 input[type="checkbox"].switch_1:after {
   position: absolute;
   content: "";
-  width: 1.5em;
-  height: 1.5em;
+  width: 2em; /* Updated width */
+  height: 2em;
   border-radius: 50%;
   background: #fff;
   -webkit-box-shadow: 0 0 0.25em rgba(0, 0, 0, 0.3);
@@ -72,7 +71,7 @@ input[type="checkbox"].switch_1:after {
 }
 
 input[type="checkbox"].switch_1:checked:after {
-  left: calc(100% - 1.5em);
+  left: calc(100% - 2.0em);
 }
 
 .box_1 {

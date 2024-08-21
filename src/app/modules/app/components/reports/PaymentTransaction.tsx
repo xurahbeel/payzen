@@ -32,6 +32,7 @@ import { getPsidStatusDetail } from "../../../../services/PsidStatusDetail";
 import { Header } from "react-bootstrap/lib/Modal";
 import classes from "./style.module.css";
 import FilterBox from "../../reusableComponents/FilterBox";
+import ConsumerNumber from "../../reusableComponents/ConsumerNumber";
 
 function PaymentTransaction() {
   const { auth } = useAuth();
@@ -131,12 +132,12 @@ function PaymentTransaction() {
       )
     ) {
       columns.push({
-        Header: "PITB charges",
+        Header: "PITB Charges",
         accessor: "pitbAmount",
       });
       if (filter.transactionType !== "CARD") {
         columns.push({
-          Header: "1-link charges",
+          Header: "1LINK Charges",
           accessor: "link1Amount",
         });
       }
@@ -382,18 +383,9 @@ function PaymentTransaction() {
         exportExcel={exportExcel}
       >
         <div className="w-100">
-          <input
-            className="form-control"
-            type="text"
-            value={filter?.search || ""}
-            onChange={(e) => {
-              const value = e.target.value.trim();
-              if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
-                onSearchChange(value);
-              }
-            }}
-            placeholder="Consumer Number"
-            maxLength={14}
+          <ConsumerNumber
+            search={filter?.search}
+            onSearchChange={onSearchChange}
           />
         </div>
         {showCompanyDropdown() && (
@@ -446,7 +438,7 @@ function PaymentTransaction() {
 
       {pageData?.rowData && (
         <>
-          <div className="card p-3">
+          <div className="card">
             <AppTable
               columns={columns}
               data={pageData.rowData.map((row: any) => ({

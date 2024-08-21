@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, Link, useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import "../../assets/css/dashboard.css";
@@ -6,10 +6,6 @@ import { useAuth } from "../modules/auth/core/Auth";
 import { HeaderContext, HeaderProvider } from "../contexts/HeaderContext";
 import classes from "./style.module.css";
 import { icons } from "../utils/Utility";
-// import axios from 'axios';
-// import { setupAxios } from '../modules/auth/core/AuthHelpers';
-
-// setupAxios(axios)
 
 export default function AppLayout() {
   const { auth, logout } = useAuth();
@@ -30,8 +26,8 @@ export default function AppLayout() {
     },
   };
   const toggleSidebar = () => {
-    if (!isSidebarOpen) setMenuIndexes(undefined)
-    setIsSidebarOpen(prev => !prev);
+    if (!isSidebarOpen) setMenuIndexes(undefined);
+    setIsSidebarOpen((prev) => !prev);
   };
 
   const pageTransition = {
@@ -41,10 +37,6 @@ export default function AppLayout() {
   };
 
   const [menuLinks, setMenuLinks] = useState<any[]>([]);
-
-  useEffect(() => {
-    perpareMenus();
-  }, []);
 
   useEffect(() => {
     if (pathname === `/app/dashboard`) setMenuIndexes(undefined);
@@ -96,7 +88,6 @@ export default function AppLayout() {
     index: number,
     pid = 0
   ) => {
-
     if (menuType === "parent") {
       if (index === menuIndexes) setMenuIndexes(undefined);
       else setMenuIndexes(index);
@@ -134,6 +125,7 @@ export default function AppLayout() {
                   <Link
                     className="list-group-item-action-main"
                     to={"/app/" + m.interfaceLink}
+                    style={{ fontWeight: 500 }}
                   >
                     {m.interfaceType}
                   </Link>
@@ -152,7 +144,7 @@ export default function AppLayout() {
                       data-target={"#demo" + m.interfaceId}
                       className="list-group-item-action-main cp"
                       onClick={() => menuClick("parent", m, mindex)}
-                      style={{ width: "90%" }}
+                      style={{ width: "90%", fontWeight: 500 }}
                     >
                       {m.interfaceType}
                       {mindex === menuIndexes ? (
@@ -256,6 +248,11 @@ export default function AppLayout() {
       ))}
     </div>
   );
+
+  useEffect(() => {
+    perpareMenus();
+  }, [perpareMenus]);
+
   return (
     <HeaderProvider>
       <div style={{ backgroundColor: "#56419e" }}>
@@ -330,7 +327,12 @@ export default function AppLayout() {
                           <div className={classes.profileIcon}>
                             <i className="fa fa-user" aria-hidden="true"></i>
                           </div>
-                          <div>{auth?.fullName}</div>
+                          <div style={{ marginRight: "8px" }}>
+                            <div>{auth?.fullName}</div>
+                            <div className={classes?.roleStyles}>
+                              {auth?.role?.roleType.split("_")?.[1]}
+                            </div>
+                          </div>
                         </div>
                         <div
                           className="dropdown-menu dropdown-menu-right"

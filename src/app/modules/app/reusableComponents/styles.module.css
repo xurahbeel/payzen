@@ -66,3 +66,40 @@
     right: 2.5%;
   }
 }
+
+.consumerNumber1 {
+  background: transparent;
+  border-right-width: 0;
+  outline: none;
+}
+
+.dashboardBox1 {
+  display: flex;
+  justify-content: space-between;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.dashboardBox2 {
+  font-size: 24px;
+  color: #76787f;
+  font-weight: 500;
+}
+
+.dashboardServiceBox1 {
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+}
+
+.dashboardServiceBox2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboardServiceBox3 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}

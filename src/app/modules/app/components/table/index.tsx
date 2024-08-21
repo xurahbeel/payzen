@@ -44,6 +44,21 @@ const AppTable = ({ columns, data, isLoading }: any) => {
                   </tr>
                 );
               })}
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={headerGroups?.[0]?.headers?.length}>
+                    <div
+                      style={{
+                        textAlign: "center",
+                        marginTop: "20px",
+                        margin: "auto",
+                      }}
+                    >
+                      No record found.
+                    </div>
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

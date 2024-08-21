@@ -6,11 +6,24 @@
 .dropdownToggleAfter {
   background-color: transparent !important;
   border: none;
-    outline: none !important;
+  outline: none !important;
 }
 
 .addUserButtonRow {
   display: flex;
   justify-content: space-between;
-  padding-right: 55px;
+  padding-right: 0px;
+  padding-left: auto;
+}
+
+.addRoleButton {
+  background-color: #48c499;
+  outline: none;
+  border: none;
+  padding: 12px 8px;
+  border-radius: 5px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
 }

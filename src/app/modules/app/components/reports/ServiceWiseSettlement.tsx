@@ -157,14 +157,9 @@ function ServiceWiseSettlement() {
           </select>
         </div>
       </FilterBox>
-      {serviceSettlement?.length != undefined && (
-        <div className="card p-3">
-          <div
-            className="mt-5"
-            data-aos="fade-up"
-            data-aos-easing="ease-out-cubic"
-            data-aos-duration="1000"
-          >
+      {
+        <div className="card">
+          <div>
             <table>
               <thead>
                 <tr>
@@ -176,11 +171,28 @@ function ServiceWiseSettlement() {
                   <th>PITB Charges</th>
                 </tr>
               </thead>
-              <tbody>{rows}</tbody>
+              <tbody>
+                {serviceSettlement && serviceSettlement?.length > 0 ? (
+                  rows
+                ) : (
+                  <tr>
+                    <td colSpan={6}>
+                      <div
+                        style={{
+                          textAlign: "center",
+                          marginTop: "20px",
+                        }}
+                      >
+                        No record found.
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
             </table>
           </div>
         </div>
-      )}
+      }
     </div>
   );
 }

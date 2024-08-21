@@ -30,7 +30,7 @@ function RevertTransaction() {
     totalPages: 10,
     totalRows: 0,
   });
-  const [loader, setLoader] = useState(false);
+  const [loader, _] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const initialFilter: RevertedTransactionFilter = {
@@ -136,7 +136,7 @@ function RevertTransaction() {
         selectedRowData?.psidId,
         selectedRowData?.consumerNumber
       )
-        .then((response) => {
+        .then(() => {
           setShowConfirmationModal(false);
           getReportData();
           Swal.fire({
@@ -145,7 +145,7 @@ function RevertTransaction() {
             text: "Transaction is reveted successfully",
           });
         })
-        .catch((error) => {
+        .catch(() => {
           Swal.fire({
             icon: "error",
             title: "Transaction Reverted Failed",
@@ -252,7 +252,7 @@ function RevertTransaction() {
       </FilterBox>
       {pageData?.rowData && (
         <>
-          <div className="card p-3">
+          <div className="card">
             <AppTable
               columns={columns}
               data={pageData.rowData.map((row: any) => ({

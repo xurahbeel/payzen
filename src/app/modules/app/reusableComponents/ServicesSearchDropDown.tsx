@@ -1,5 +1,5 @@
 import { ICompanyService } from "../models/interfaces";
-import Select from "react-select";
+import Select, { components } from "react-select";
 
 interface iProps {
   companyServices: ICompanyService[];
@@ -26,6 +26,15 @@ const ServicesSearchDropDown = ({
     ];
   };
 
+  const ValueContainer = ({ children, ...props }: any) => (
+    <components.ValueContainer {...props}>
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <i className="bi bi-grid" aria-hidden="true" />
+        {children}
+      </div>
+    </components.ValueContainer>
+  );
+
   return (
     <Select
       options={getCompanyOptions()}
@@ -35,6 +44,7 @@ const ServicesSearchDropDown = ({
       }}
       placeholder="Select Service"
       isSearchable={true}
+      components={{ ValueContainer }}
       value={getCompanyOptions().find((company) =>
         value ? Number(company.value) === Number(value) : company.value === ""
       )}

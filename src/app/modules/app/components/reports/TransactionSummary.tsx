@@ -1,21 +1,18 @@
 import moment from "moment";
-import React, { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useUpdateHeaderContext } from "../../../../contexts/HeaderContext";
 import { dt } from "../../../../helpers/AppHelpers";
 import {
   getTransactionSummary,
   getTransactionSummaryAccountWise,
-  getTransactionSummaryDetail,
 } from "../../../../services/PsidService";
 import {
-  ICompany,
   ITransactionSummaryResponse,
   ITransactionSummaryFilter,
   ICompanyTransactionSummary,
   IServiceSettlementResponse,
 } from "../../models/interfaces";
 import { useAuth } from "../../../auth/core/Auth";
-import { Button, Modal } from "react-bootstrap";
 import { IServiceBifurcationResponse } from "../../models/interfaces/IServiceBifurcationResponse";
 import FilterBox from "../../reusableComponents/FilterBox";
 
@@ -31,13 +28,11 @@ function TransactionSummary() {
   const initialFilter = {
     startDate: _newDate,
     endDate: _newDate,
-    // transactionType: "1BILL",
   };
 
   const [filter, setFilter] = useState<ITransactionSummaryFilter>({
     startDate: _newDate,
     endDate: _newDate,
-    // transactionType: "1BILL",
   });
 
   const [transactionSummary, setTransactionSummary] =
@@ -48,10 +43,8 @@ function TransactionSummary() {
   const [totalPitbCharges, setTotalPitbCharges] = useState<Number>(0);
   const [transactionBifurcation, setTransactionBifurcation] =
     useState<IServiceBifurcationResponse[]>();
-  const transactionType: any = useMemo(() => ["1BILL", "CARD"], []);
-  const [serviceBifurcation, setServiceBifurcation] = useState<string>("");
+  const [_, setServiceBifurcation] = useState<string>("");
   const [show, setShow] = useState(false);
-  const handleClose = () => setShow(false);
   const [activeDetailServiceId, setActiveDetailServiceId] = useState<
     number | null
   >(null);
@@ -59,12 +52,7 @@ function TransactionSummary() {
   useEffect(() => {
     updateHeaderContext({ pageTitle: "Transactions Summary" });
     getReportData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // const isDepartmentAdmin = (): boolean => {
-  //     return auth?.role?.roleType == 'ROLE_DEPARTMENT_ADMIN';
-  // }
 
   const getReportData = async (init: boolean = false) => {
     setCompanyTransactionSummary([]);
@@ -147,13 +135,6 @@ function TransactionSummary() {
     }
   };
 
-  // const getSummaryBifurcation = async (serviceId: number) {
-  //     const response = await getTransactionSummaryDetail({startDate: filter.startDate, endDate: filter.endDate, companyServiceId: serviceId})
-  //     console.log(response);
-  // }
-
-  // OnChange Handler
-
   const _initFilters = () => {
     setFilter(initialFilter);
     getReportData(true);
@@ -190,7 +171,6 @@ function TransactionSummary() {
               }}
               style={{ cursor: "pointer" }}
             >
-              {/* <td></td> */}
               <td>
                 <b className="mr-4">{row.companyName}</b>
                 {show && activeDetailServiceId === row.companyId ? (
@@ -207,7 +187,6 @@ function TransactionSummary() {
                   return (
                     <>
                       <tr key={cindex}>
-                        {/* <td>{cindex + 1}</td> */}
                         <td></td>
                         <td>{crow.serviceName}</td>
                         <td>{Number(crow.challanAmount).toLocaleString()}</td>
@@ -272,7 +251,6 @@ function TransactionSummary() {
             {row.serviceTransactionSummary &&
               row.serviceTransactionSummary.length > 1 && (
                 <tr key={index}>
-                  {/* <td></td> */}
                   <td colSpan={2} className="text-right">
                     <b>Company Total</b>
                   </td>
@@ -306,7 +284,7 @@ function TransactionSummary() {
         </div>
       </FilterBox>
       {companyTransactionSummary?.length != undefined && (
-        <div className="card p-3">
+        <div className="card">
           <div>
             <table>
               <thead>

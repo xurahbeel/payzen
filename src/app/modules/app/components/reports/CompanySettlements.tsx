@@ -268,7 +268,7 @@ function CompanySettlements() {
         </div>
       </FilterBox>
       {companyTransactionSummary?.length != undefined && (
-        <div className="card p-3">
+        <div className="card">
           <div>
             <table>
               <thead>

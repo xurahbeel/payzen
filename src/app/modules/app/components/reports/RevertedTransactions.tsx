@@ -13,6 +13,7 @@ import {
   RevertedTransactionResponse,
 } from "../../models/interfaces/RevertTransaction";
 import FilterBox from "../../reusableComponents/FilterBox";
+import ConsumerNumber from "../../reusableComponents/ConsumerNumber";
 
 function RevertedTransaction() {
   const updateHeaderContext = useUpdateHeaderContext();
@@ -167,18 +168,9 @@ function RevertedTransaction() {
     <div className="dashboard-middle-content">
       <FilterBox _initFilters={_initFilters} getReportData={getReportData}>
         <div className="w-100">
-          <input
-            className="form-control"
-            type="text"
-            value={filter?.consumerNumber || ""}
-            onChange={(e) => {
-              const value = e.target.value.trim();
-              if (value === "" || (/^\d+$/.test(value) && value.length <= 14)) {
-                onSearchChange(value);
-              }
-            }}
-            placeholder="Consumer Number"
-            maxLength={14}
+          <ConsumerNumber
+            search={filter?.consumerNumber}
+            onSearchChange={onSearchChange}
           />
         </div>
         <div className="w-100">
@@ -200,7 +192,7 @@ function RevertedTransaction() {
       </FilterBox>
       {pageData?.rowData && (
         <>
-          <div className="card p-3">
+          <div className="card">
             <AppTable
               columns={columns}
               data={pageData.rowData.map((row: any) => ({
