@@ -139,7 +139,7 @@ export default function Dashbord() {
             />
           </div>
           <div className="col-md-4"></div>
-          <div className=" mt-4 row">
+          <div className="w-100 mt-4">
             {stats.map((s: any, index) => (
               <div className="col-md-4 mb-4" key={index}>
                 <DashboardServiceBox

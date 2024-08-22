@@ -341,7 +341,7 @@ function UserRole() {
 
   useEffect(() => {
     updateHeaderContext({ pageTitle: "User Roles" });
-  }, [updateHeaderContext]);
+  }, []);
 
   return (
     <div className="dashboard-middle-content">
