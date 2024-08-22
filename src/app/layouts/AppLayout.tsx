@@ -125,7 +125,7 @@ export default function AppLayout() {
                   <Link
                     className="list-group-item-action-main"
                     to={"/app/" + m.interfaceLink}
-                    style={{ fontWeight: 500 }}
+                    style={{ fontWeight: 400 }}
                   >
                     {m.interfaceType}
                   </Link>
@@ -144,13 +144,13 @@ export default function AppLayout() {
                       data-target={"#demo" + m.interfaceId}
                       className="list-group-item-action-main cp"
                       onClick={() => menuClick("parent", m, mindex)}
-                      style={{ width: "90%", fontWeight: 500 }}
+                      style={{ width: "90%", fontWeight: 400 }}
                     >
                       {m.interfaceType}
                       {mindex === menuIndexes ? (
-                        <i className="fa fa-angle-up" aria-hidden="true"></i>
+                        <i className="fa fa-angle-up mt-2" aria-hidden="true"></i>
                       ) : (
-                        <i className="fa fa-angle-down" aria-hidden="true"></i>
+                        <i className="fa fa-angle-down mt-2" aria-hidden="true"></i>
                       )}
                     </div>
                   </div>
