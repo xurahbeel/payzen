@@ -170,7 +170,7 @@ function UserPermissions() {
 
   useEffect(() => {
     getPermissionsList();
-  }, [getPermissionsList]);
+  }, []);
 
   return (
     <div className="dashboard-middle-content">
@@ -283,12 +283,16 @@ function UserPermissions() {
                       <div className="col-md-6">
                         <div className="float-right mt-4">
                           <button
-                            data-aos="flip-left"
-                            data-aos-easing="ease-out-cubic"
-                            data-aos-duration="2000"
+                            className={`${classes.cancelButton} mr-4`}
+                            type="button"
+                            onClick={collapseAbleHandler}
+                          >
+                            Cancel
+                          </button>
+                          <button
                             type="submit"
                             id="sign_in_submit"
-                            className="btn btn-info"
+                            className={`${classes.saveButton}`}
                             disabled={formik.isSubmitting || !formik.isValid}
                           >
                             {!loading && (
@@ -303,13 +307,6 @@ function UserPermissions() {
                                 <span className="spinner-border spinner-border-sm align-middle ms-2"></span>
                               </span>
                             )}
-                          </button>
-                          <button
-                            className="btn btn-danger ml-4"
-                            type="button"
-                            onClick={collapseAbleHandler}
-                          >
-                            Cancel
                           </button>
                         </div>
                       </div>

@@ -509,7 +509,7 @@ function UserRole() {
                       <div className="col-md-6">
                         <div className="float-right mt-4">
                           <button
-                            className="btn btn-sm btn-danger mr-4"
+                            className={classes.cancelButton}
                             type="button"
                             onClick={cancelForm}
                           >
@@ -518,7 +518,7 @@ function UserRole() {
                           <button
                             type="submit"
                             id="sign_in_submit"
-                            className="btn btn-sm btn-info"
+                            className={`${classes.saveButton} ml-4`}
                             disabled={formik.isSubmitting || !formik.isValid}
                           >
                             <span className="indicator-label">Add Role</span>

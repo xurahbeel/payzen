@@ -48,19 +48,23 @@ function ActivateIntimation() {
 
   useEffect(() => {
     if (oldOne) {
-      const newVisibleServices = services.reduce((acc: any, company: any) => {
-        const isVisible = company.services.some((service: any) =>
-          service.title.toLowerCase().includes(searchInput.toLowerCase())
-        );
-        if (isVisible) {
-          acc[company.id] = true;
-        }
-        return acc;
-      }, {});
-      setVisibleServices((prevState) => ({
-        ...prevState,
-        ...newVisibleServices,
-      }));
+      if (searchInput === "") {
+        setVisibleServices({});
+      } else {
+        const newVisibleServices = services.reduce((acc: any, company: any) => {
+          const isVisible = company.services.some((service: any) =>
+            service.title.toLowerCase().includes(searchInput.toLowerCase())
+          );
+          if (isVisible) {
+            acc[company.id] = true;
+          }
+          return acc;
+        }, {});
+        setVisibleServices((prevState) => ({
+          ...prevState,
+          ...newVisibleServices,
+        }));
+      }
     }
   }, [searchInput, services]);
 

@@ -9,3 +9,26 @@
   font-weight: 500;
   width: 100%;
 }
+
+
+.saveButton {
+  padding: 10px 23px;
+  background-color: #48C499;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 14px;
+  font-weight: 700; 
+  border-radius: 5px;
+}
+
+.cancelButton {
+  padding: 10px 23px;
+  background-color: white;
+  color: black;
+  outline: none;
+  border: 1px solid #b3b3b3;
+  font-size: 14px;
+  font-weight: 400;
+  border-radius: 5px;
+}

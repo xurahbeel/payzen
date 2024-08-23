@@ -130,7 +130,7 @@ export default function Dashbord() {
               iconPath={Dashboard1}
             />
           </div>
-          <div className="col-md-4">
+          <div className="col-md-4 mb-4">
             <DashboardBox
               title={"Revenue Collected"}
               value={totalRevenue.toLocaleString()}
@@ -138,19 +138,17 @@ export default function Dashbord() {
               backgroundColor={`#e9f8f2`}
             />
           </div>
-          <div className="col-md-4"></div>
-          <div className="w-100 mt-4">
-            {stats.map((s: any, index) => (
-              <div className="col-md-4 mb-4" key={index}>
-                <DashboardServiceBox
-                  key={index}
-                  title={s.serviceName}
-                  amountCollected={Number(s.transactionAmount).toLocaleString()}
-                  nOfTransactions={Number(s.transactionCount).toLocaleString()}
-                />
-              </div>
-            ))}
-          </div>
+          <div className="col-md-4" />
+          {stats.map((s: any, index) => (
+            <div className="col-md-4 mb-4" key={index}>
+              <DashboardServiceBox
+                key={index}
+                title={s.serviceName}
+                amountCollected={Number(s.transactionAmount).toLocaleString()}
+                nOfTransactions={Number(s.transactionCount).toLocaleString()}
+              />
+            </div>
+          ))}
         </div>
       )}
     </div>

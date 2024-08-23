@@ -625,9 +625,16 @@ function Users() {
                       <div className="col-md-6">
                         <div className="float-right mt-4">
                           <button
+                            className={`${classes.cancelButton} mr-4`}
+                            type="button"
+                            onClick={cancelRequest}
+                          >
+                            Cancel
+                          </button>
+                          <button
                             type="submit"
                             id="sign_in_submit"
-                            className="btn btn-sm btn-info"
+                            className={`${classes.saveButton}`}
                           >
                             {!loading && (
                               <span className="indicator-label">
@@ -643,13 +650,6 @@ function Users() {
                                 <span className="spinner-border spinner-border-sm align-middle ms-2"></span>
                               </span>
                             )}
-                          </button>
-                          <button
-                            className="btn btn-sm btn-danger ml-4"
-                            type="button"
-                            onClick={cancelRequest}
-                          >
-                            Cancel
                           </button>
                         </div>
                       </div>
