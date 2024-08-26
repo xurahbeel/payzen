@@ -431,6 +431,10 @@
   border-color: #b1aedd !important;
 }
 
+.dropdown-toggle > .newChanges{
+  margin-top: -20px;
+}
+
 .dashboard-fixed-top {
   position: fixed;
   top: 0;

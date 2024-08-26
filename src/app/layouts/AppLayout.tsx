@@ -148,9 +148,15 @@ export default function AppLayout() {
                     >
                       {m.interfaceType}
                       {mindex === menuIndexes ? (
-                        <i className="fa fa-angle-up mt-2" aria-hidden="true"></i>
+                        <i
+                          className="fa fa-angle-up mt-2"
+                          aria-hidden="true"
+                        ></i>
                       ) : (
-                        <i className="fa fa-angle-down mt-2" aria-hidden="true"></i>
+                        <i
+                          className="fa fa-angle-down mt-2"
+                          aria-hidden="true"
+                        ></i>
                       )}
                     </div>
                   </div>
@@ -316,7 +322,7 @@ export default function AppLayout() {
                         <div
                           data-aos="fade-right"
                           data-aos-duration="2000"
-                          className="nav-link dropdown-toggle cp welcome-message"
+                          className="nav-link dropdown-toggle cp welcome-message newChanges"
                           id="navbarDropdown"
                           role="button"
                           data-toggle="dropdown"

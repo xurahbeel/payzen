@@ -7,6 +7,8 @@ import {
 import { getLinkConfirmationDetails } from "../../../../services/LinkConfirmation";
 import FilterBox from "../../reusableComponents/FilterBox";
 
+import { Card } from "react-bootstrap";
+
 function LinkConfirmation() {
   const updateHeaderContext = useUpdateHeaderContext();
   const [filter, setFilter] = useState<ILinkConfirmation>({
@@ -43,28 +45,40 @@ function LinkConfirmation() {
 
   return (
     <div className="dashboard-middle-content">
-      <FilterBox getReportData={getReportData}>
-        <div className="w-100">
-          <input
-            className="form-control"
-            type="text"
-            value={filter?.consumerNumber || ""}
-            onChange={onChangeConsumerNumber}
-            placeholder="Consumer Number"
-            maxLength={14}
-          />
+      {/* <FilterBox getReportData={getReportData}></FilterBox> */}
+      <Card className="mb-4">
+        <div className="row p-4">
+          <div className="w-10">
+            <select className="form-control" onChange={statusChangeHandler}>
+              {billType.map((ps: string) => (
+                <option key={ps} value={ps}>
+                  {ps}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="col-md-2">
+            <input
+              className="form-control"
+              type="text"
+              value={filter?.consumerNumber || ""}
+              onChange={onChangeConsumerNumber}
+              placeholder="Consumer Number"
+              maxLength={14}
+            />
+          </div>
+          <div className="col-md-2">
+            <button
+              className="filterButton"
+              onClick={getReportData}
+              style={{ width: "100%" }}
+            >
+              Search
+            </button>
+          </div>
         </div>
-        <div className="w-100">
-          <select className="form-control" onChange={statusChangeHandler}>
-            {billType.map((ps: string) => (
-              <option key={ps} value={ps}>
-                {ps}
-              </option>
-            ))}
-          </select>
-        </div>
-      </FilterBox>
-      {
+      </Card>
+      {linkDetails && Object.keys(linkDetails).length && (
         <div className="col-md-6">
           <div className="card">
             <div className="card-header">1Link Confirmation details</div>
@@ -81,7 +95,7 @@ function LinkConfirmation() {
             </div>
           </div>
         </div>
-      }
+      )}
     </div>
   );
 }

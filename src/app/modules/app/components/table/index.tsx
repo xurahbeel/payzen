@@ -14,7 +14,10 @@ const AppTable = ({ columns, data, isLoading }: any) => {
   return (
     <div className={styles.scrollable}>
       {isLoading ? (
-        <div className="p-auto w-100" style={{ textAlign: "center" }}>
+        <div
+          className="p-auto w-100"
+          style={{ textAlign: "center", marginTop: "100px" }}
+        >
           <Loader />
         </div>
       ) : (
