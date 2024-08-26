@@ -117,7 +117,6 @@ function Users() {
               style={{ color: "green" }}
             ></i>
           </Dropdown.Toggle>
-
           <Dropdown.Menu>
             <Dropdown.Item onClick={() => updateValues(row.original)}>
               Edit
@@ -259,7 +258,7 @@ function Users() {
 
   useEffect(() => {
     updateHeaderContext({ pageTitle: "Users" });
-  }, [updateHeaderContext]);
+  }, []);
   return (
     <div className="dashboard-middle-content">
       <div className={classes.addUserButtonRow}>

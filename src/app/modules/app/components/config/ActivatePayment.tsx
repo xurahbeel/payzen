@@ -168,16 +168,19 @@ function ActivatePayment() {
           </div>
         </div>
         <div className="col-md-4 p-0">
-          <input
-            type="text"
-            className="form-control"
-            placeholder="Search for any service"
-            value={searchInput}
-            onChange={(e) => {
-              setOldOne(true);
-              setSearchInput(e.target.value);
-            }}
-          />
+          <div className={`form-group has-search`}>
+            <span className="fa fa-search form-control-feedback"></span>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search for any service"
+              value={searchInput}
+              onChange={(e) => {
+                setOldOne(true);
+                setSearchInput(e.target.value);
+              }}
+            />
+          </div>
         </div>
       </div>
       {loading ? (
