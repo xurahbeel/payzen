@@ -1,4 +1,3 @@
-import classes from "./styles.module.css";
 
 const ConsumerNumber = ({ search, onSearchChange }: any) => {
   const onChange = (e: any) => {
@@ -8,23 +7,15 @@ const ConsumerNumber = ({ search, onSearchChange }: any) => {
     }
   };
   return (
-    <div className="input-group">
-      <div className="input-group-prepend">
-        <span
-          className={`input-group-text ${classes.consumerNumber1}`}
-          id="basic-addon1"
-        >
-          #
-        </span>
-      </div>
+    <div className={`form-group has-search`}>
+      <i className="bi bi-hash form-control-feedback"></i>
       <input
-        className="form-control"
         type="text"
-        value={search || ""}
+        className="form-control"
+        placeholder="Search for any service"
+        value={search}
         onChange={onChange}
-        placeholder="Consumer Number"
         maxLength={14}
-        style={{ borderLeftWidth: "0px", outline: "none" }}
       />
     </div>
   );

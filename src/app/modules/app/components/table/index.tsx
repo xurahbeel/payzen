@@ -21,7 +21,7 @@ const AppTable = ({ columns, data, isLoading }: any) => {
           <Loader />
         </div>
       ) : (
-        <div className="table-responsive">
+        <div className={`table-responsive ${styles.tableFixHead}`}>
           <table {...getTableProps()}>
             <thead>
               {headerGroups.map((headerGroup) => (

@@ -63,3 +63,12 @@ text-align: center;
 background-color: #738bd6;
 color: white;
 } */
+.tableFixHead {
+  overflow: auto;
+  height: 53vh;
+}
+.tableFixHead thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
