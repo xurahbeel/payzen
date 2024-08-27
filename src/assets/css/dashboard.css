@@ -431,6 +431,10 @@
   border-color: #b1aedd !important;
 }
 
+.dropdown-toggle::after {
+  margin-top: -15px;
+}
+
 .dropdown-toggle > .newChanges {
   margin-top: -20px;
 }
