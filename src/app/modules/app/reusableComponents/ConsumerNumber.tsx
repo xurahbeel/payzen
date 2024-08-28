@@ -12,7 +12,7 @@ const ConsumerNumber = ({ search, onSearchChange }: any) => {
       <input
         type="text"
         className="form-control"
-        placeholder="Search for any service"
+        placeholder="Search"
         value={search}
         onChange={onChange}
         maxLength={14}

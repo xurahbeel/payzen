@@ -62,7 +62,7 @@ const FilterBox = ({
             onClick={onFilterBoxClick}
             style={{ width: "100%" }}
           >
-            Filter
+            Apply Filter
           </button>
         </div>
         {_initFilters && (
